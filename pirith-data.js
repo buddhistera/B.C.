@@ -747,8 +747,12 @@
    "en": "May all who use this collection of Pirith be well, under the refuge of the Triple Gem! May all beings be well and happy! 🙏"
   },
   "thanks": {
-   "si": "ඉදං මේ පුඤ්ඤං සබ්බසත්තානං හෝතු",
+   "si": "ඉදං මෙ පුඤ්ඤං සබ්බසත්තානං හොතු",
    "en": "Idaṃ me puññaṃ sabbasattānaṃ hotu"
+  },
+  "credit": {
+   "si": "පිරිත් සූත්‍රවල සිංහල තේරුම: OpenTipitaka (© Sunanda 2026) — CC BY-NC-SA 4.0 · පිරිත් පොතට පමණක් අයත් ගාථාවල තේරුම: නව අනුවාදය",
+   "en": "Sinhala meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0"
   }
  }
 };
