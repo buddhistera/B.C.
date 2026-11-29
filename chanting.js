@@ -857,7 +857,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     if (ft && ft.bless) html += '<p>' + br(L(ft.bless)) + '</p>';
     else html += '<p>' + T('සියලු සත්ත්වයෝ නිවනින් සැනසීම ලබත්වා! ', 'May all beings be well and happy! ') + '</p>';
     html += '<div class="th">' + esc(ft && ft.thanks ? LP(ft.thanks) : PAL('බුද්ධ සාසනං චිරං තිට්ඨතු !', 'Buddha Sāsanaṃ ciraṃ tiṭṭhatu!')) + '</div>' +
-      (ft && ft.credit ? '<div class="cr">' + esc(L(ft.credit)) + '</div>' : '') + '</div>';
+      (ft && ft.credit && L(ft.credit) ? '<div class="cr">' + esc(L(ft.credit)) + '</div>' : '') + '</div>';
     return html;
   }
 
