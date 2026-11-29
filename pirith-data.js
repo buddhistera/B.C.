@@ -19,7 +19,11 @@
  "meaningSrc": "pirith-meaning.js",
  "meaningLangs": {
   "en": "pirith-meaning-en.js",
-  "hi": "pirith-meaning-hi.js"
+  "hi": "pirith-meaning-hi.js",
+  "zh": "pirith-meaning-zh.js",
+  "my": "pirith-meaning-my.js",
+  "th": "pirith-meaning-th.js",
+  "vi": "pirith-meaning-vi.js"
  },
  "hidePaliLabel": true,
  "title": {
@@ -757,7 +761,11 @@
   "credit": {
    "si": "පිරිත් සූත්‍රවල සිංහල තේරුම: OpenTipitaka (© Sunanda 2026) — CC BY-NC-SA 4.0 · පිරිත් පොතට පමණක් අයත් ගාථාවල තේරුම: නව අනුවාදය",
    "en": "Meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · Verses found only in the Pirith book: new translation",
-   "hi": "पालि सुत्तों के हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · केवल पिरित-ग्रंथ की गाथाएँ: नया अनुवाद"
+   "hi": "पालि सुत्तों के हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · केवल पिरित-ग्रंथ की गाथाएँ: नया अनुवाद",
+   "zh": "巴利经文中文释义：OpenTipitaka（© Sunanda 2026），CC BY-NC-SA 4.0 · 仅见于护卫经书中的偈颂：新译",
+   "my": "ပါဠိသုတ်တော်တို့၏ မြန်မာအနက်: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · ပရိတ်စာအုပ်၌သာ ပါသော ဂါထာများ: ဘာသာပြန်အသစ်",
+   "th": "คำแปลพระสูตรภาษาไทย: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · คาถาที่มีเฉพาะในหนังสือพระปริตร: แปลใหม่",
+   "vi": "Nghĩa tiếng Việt của các kinh Pāli: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · Các bài kệ chỉ có trong sách Paritta: bản dịch mới"
   }
  }
 };
