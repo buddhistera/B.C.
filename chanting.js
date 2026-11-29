@@ -695,6 +695,11 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       body += linksHtml(it);
       return '<article class="ch-card" data-a="' + esc(it.id) + '" data-k="' + esc(key) + '">' + head + body + '</article>';
     }
+    /* පාළි නැති උපදෙස් පමණක් ඇති අයිතම (උදා: "… සජ්ඣායනා කරන්න.") — සඟවා නොතබා කෙලින්ම පෙන්වයි */
+    if (mod.meaningInline && mean) {
+      body += '<div class="ch-box ch-mean ' + (si ? 'si' : 'en') + '">' + splitParasHtml(mean) + '</div>' + linksHtml(it);
+      return '<article class="ch-card" data-a="' + esc(it.id) + '" data-k="' + esc(key) + '">' + head + body + '</article>';
+    }
     var mbtn = (mean && mod.meaningToggle) ? '<button type="button" class="pm-more ch-mbtn" aria-expanded="false" onclick="chPmToggle(this)">' +
       T('තේරුම', 'Meaning') + ' <span class="pm-arr">&#9660;</span></button>' : '';
     if (main) {
