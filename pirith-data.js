@@ -18,7 +18,8 @@
  "meaningInline": true,
  "meaningSrc": "pirith-meaning.js",
  "meaningLangs": {
-  "en": "pirith-meaning-en.js"
+  "en": "pirith-meaning-en.js",
+  "hi": "pirith-meaning-hi.js"
  },
  "hidePaliLabel": true,
  "title": {
@@ -755,7 +756,8 @@
   },
   "credit": {
    "si": "පිරිත් සූත්‍රවල සිංහල තේරුම: OpenTipitaka (© Sunanda 2026) — CC BY-NC-SA 4.0 · පිරිත් පොතට පමණක් අයත් ගාථාවල තේරුම: නව අනුවාදය",
-   "en": "Meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · Verses found only in the Pirith book: new translation"
+   "en": "Meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · Verses found only in the Pirith book: new translation",
+   "hi": "पालि सुत्तों के हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · केवल पिरित-ग्रंथ की गाथाएँ: नया अनुवाद"
   }
  }
 };

@@ -275,8 +275,11 @@
    "en": "May all beings be well and happy! "
   },
   "thanks": {
-   "si": "ඉදං මේ පුඤ්ඤං සබ්බසත්තානං හෝතු",
+   "si": "ඉදං මෙ පුඤ්ඤං සබ්බසත්තානං හොතු",
    "en": "Idaṃ me puññaṃ sabbasattānaṃ hotu"
+  },
+  "credit": {
+   "hi": "हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — पालि अनुच्छेदों के अनुसार; संक्षिप्त अंश पूर्ण किए गए"
   }
  },
  "title": {
@@ -293,5 +296,8 @@
  },
  "chipNum": true,
  "meaningToggle": true,
- "meaningInline": true
+ "meaningInline": true,
+ "meaningLangs": {
+  "hi": "satipatthana-meaning-hi.js"
+ }
 };
