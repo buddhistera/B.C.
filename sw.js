@@ -31,7 +31,7 @@ const CORE_FILES = {
   '/script.js': '721a069a78',
   '/calculation.js': '8d27a903c8',
   '/info.js': '69721954cc',
-  '/chanting.js': '54b2674930',
+  '/chanting.js': '6128aef94b',
   '/visuals3d.js': 'b1aa31c929',
   '/sunpage.js': 'f05d9d0162',
   '/uposatha.js': 'd0e88ab5a3',
@@ -41,10 +41,10 @@ const CORE_FILES = {
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත
 const OPTIONAL_FILES = {
   '/patthana-data.js': '7093f05955',
-  '/pirith-data.js': '5886c3d8be',
+  '/pirith-data.js': '673d3cfc18',
   '/buddha-recitation.js': 'cc5f00f346',
-  '/buddha-vandana-data.js': '88a1586430',
-  '/satipatthana-data.js': '17cf3675fd',
+  '/buddha-vandana-data.js': '8d1afbfdf2',
+  '/satipatthana-data.js': '125627ab9d',
   '/patimokkha-data.js': '2f271186af',
   '/three.min.js': 'a9d81ea63f',
   '/sky-data.js': 'cd76eb0578',
@@ -63,7 +63,13 @@ const OPTIONAL_FILES = {
   '/fonts/NotoSans-Latin.woff2': '9774902da9',
   '/fonts/NotoSerif-Latin.woff2': '6fbce23951',
   '/fonts/NotoSansSinhala.woff2': 'ae4880f390',
-  '/fonts/NotoSerifSinhala.woff2': '3ab31d7d4b'
+  '/fonts/NotoSerifSinhala.woff2': '3ab31d7d4b',
+  '/pirith-meaning.js': '2c770ffa6e',
+  '/vandana-meaning-hi.js': '185fb32307',
+  '/vandana-meaning-my.js': 'c781356950',
+  '/vandana-meaning-th.js': 'd0261e1dad',
+  '/vandana-meaning-vi.js': 'ce8541c314',
+  '/vandana-meaning-zh.js': '17160da825'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
