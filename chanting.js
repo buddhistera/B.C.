@@ -57,18 +57,32 @@
      - ගද්‍ය ඡේදයක් : තුළ තනි \n නොමැති, එක් අඛණ්ඩ පෙළක්  → indent ලැබේ
      - ගාථා පදයක්   : තුළ තනි \n ඇති, පේළි කිහිපයක්         → indent නොලැබේ
      --------------------------------------------------------------------- */
+  function paras(text) { return String(text || '').split(/\n\n+/).filter(function (p) { return p.length > 0; }); }
+  function paraHtml(p, extra) {
+    extra = extra || '';
+    /* 【~】 = "හෝ" (විකල්ප පාඨ දෙකක් අතර) — භාෂාව අනුව */
+    if (p.trim() === '【~】') return '<p class="c ch-or' + extra + '">— ' + esc(T('හෝ', 'or')) + ' —</p>';
+    /* 【…】 පමණක් ඇති ඡේදය (ඡක්කං / පබ්බං / නිද්දෙසො වැනි අවසාන සටහන්) මැදට පෙන්වයි */
+    if (/^【[^】\n]+】(\n【[^】\n]+】)*$/.test(p)) {
+      return '<p class="c' + extra + '">' + esc(p.replace(/【([^】]+)】/g, '($1)')) + '</p>';
+    }
+    var isVerse = /\n/.test(p);
+    var cls = isVerse ? 'v' : 'p';
+    return '<p class="' + cls + extra + '">' + esc(p) + '</p>';
+  }
   function splitParasHtml(text) {
     if (!text) return '';
-    return String(text).split(/\n\n+/).filter(function (p) { return p.length > 0; }).map(function (p) {
-      /* 【~】 = "හෝ" (විකල්ප පාඨ දෙකක් අතර) — භාෂාව අනුව */
-      if (p.trim() === '【~】') return '<p class="c ch-or">— ' + esc(T('හෝ', 'or')) + ' —</p>';
-      /* 【…】 පමණක් ඇති ඡේදය (ඡක්කං / පබ්බං / නිද්දෙසො වැනි අවසාන සටහන්) මැදට පෙන්වයි */
-      if (/^【[^】\n]+】(\n【[^】\n]+】)*$/.test(p)) {
-        return '<p class="c">' + esc(p.replace(/【([^】]+)】/g, '($1)')) + '</p>';
-      }
-      var isVerse = /\n/.test(p);
-      var cls = isVerse ? 'v' : 'p';
-      return '<p class="' + cls + '">' + esc(p) + '</p>';
+    return paras(text).map(function (p) { return paraHtml(p); }).join('');
+  }
+  /* --- පාළි ඡේදය යටින්ම එහි තේරුම (පිරිත්) ---------------------------------
+     දත්ත: it.sinhala (හෝ english) හි \n\n වලින් වෙන් කළ ඡේද, පාළි ඡේද හා එකින් එක ගැළපේ.
+     "-" = එම පාළි ඡේදයට තේරුමක් නැත. ඡේද ගණන නොගැළපේ නම් null (→ පෙළ අවසානයේ එකවර). */
+  function interleaveHtml(pali, mean) {
+    var P = paras(pali), M = paras(mean);
+    if (!P.length || P.length !== M.length) return null;
+    return P.map(function (p, i) {
+      var m = M[i].trim();
+      return paraHtml(p) + (m && m !== '-' ? paraHtml(m, ' ch-im') : '');
     }).join('');
   }
 
@@ -361,6 +375,7 @@ function attachChPinch(ov) {
       var o = {}, k;
       for (k in by[x.ref]) o[k] = by[x.ref][k];
       for (k in x) if (k !== 'ref') o[k] = x[k];
+      o.__ref = x.ref;
       return o;
     });
     m.__refs = 1;
@@ -582,6 +597,27 @@ body.dark-mode #chOverlay .pm-cat span{color:var(--g400)}\
 #chOverlay .ch-mean-wrap.open{display:block}\
 #chOverlay .pm-meaning.en{font-family:Noto Serif,serif;font-size:.97rem;line-height:1.85}\
 #chOverlay .pm-meaning p{margin:0 0 .7em;white-space:pre-line}\
+/* පිරිත්: පාළි ඡේදය යටින් තේරුම + පාවෙන "තේරුම" බොත්තම */\
+#chOverlay .ch-pali p.ch-im,#chOverlay .ch-im-box{display:none}\
+#chOverlay.ch-mon .ch-pali p.ch-im{display:block}\
+#chOverlay.ch-mon .ch-im-box{display:block}\
+#chOverlay.ch-mon .ch-pali p.p,#chOverlay.ch-mon .ch-pali p.v{margin-bottom:.3em}\
+#chOverlay .ch-pali p.ch-im{font-family:var(--sans);font-weight:400;font-size:.9em;line-height:1.9;color:var(--tx2);text-indent:0;text-align:justify;margin:0 0 1.1em;padding:.4em .7em .4em .85em;border-left:3px solid var(--g500);background:rgba(255,255,255,.6);border-radius:0 9px 9px 0}\
+#chOverlay .ch-pali p.ch-im.c{text-align:center;border-left:0;background:none;font-weight:600;padding:0}\
+#chOverlay .ch-pali p.ch-im:last-child{margin-bottom:0}\
+body.dark-mode #chOverlay .ch-pali p.ch-im{background:rgba(0,0,0,.22);color:var(--tx2)}\
+#chOverlay .ch-mfab{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:5050;display:none;align-items:center;gap:7px;padding:9px 17px 9px 13px;border-radius:30px;border:2px solid var(--g500);background:linear-gradient(135deg,var(--m700),var(--m500));color:#fff;font-family:var(--sans);font-weight:800;font-size:.92rem;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .15s}\
+#chOverlay .ch-mfab:active{transform:scale(.94)}\
+#chOverlay .ch-mfab.busy{opacity:.7;pointer-events:none}\
+#chOverlay .ch-mfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}\
+#chOverlay .ch-mfab .on{display:none}\
+#chOverlay.ch-hasm .ch-mfab{display:inline-flex}\
+#chOverlay.ch-hasm .ch-main{padding-bottom:84px}\
+#chOverlay.ch-mon .ch-mfab{background:var(--card);color:var(--m700);border-color:var(--m700)}\
+#chOverlay.ch-mon .ch-mfab .on{display:block}\
+#chOverlay.ch-mon .ch-mfab .off{display:none}\
+body.dark-mode #chOverlay .ch-mfab{background:#22a06b;color:#061410}\
+body.dark-mode #chOverlay.ch-mon .ch-mfab{background:var(--card);color:var(--g400);border-color:var(--g600)}\
 /* overlay විවෘතව ඇති විට පිටුව පිටුපස ඇති animation නවතයි (ඒවා සෑම frame එකකම repaint වී ධර්ම චක්‍රයත් සමඟ තරග කරයි) */\
 body.ch-open::before,body.ch-open .app-container::before{animation-play-state:paused!important}\
 #chOverlay .ch-hero.v3d .ch-flame,#chOverlay .ch-hero.v3d .ch-glow{animation:none}\
@@ -613,7 +649,11 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       '<div class="ch-subnav"><button type="button" class="ch-tocb" aria-expanded="false" aria-label="' + esc(T('පටුන', 'Contents')) + '" title="' + esc(T('පටුන', 'Contents')) + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>' +
         '<div class="ch-subnav-in"></div><div class="ch-toc" role="menu"></div></div>' +
-      '<main class="ch-main"></main>';
+      '<main class="ch-main"></main>' +
+      '<button type="button" class="ch-mfab" aria-pressed="false">' +
+        '<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>' +
+        '<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>' +
+        '<span>' + esc(T('තේරුම', 'Meaning')) + '</span></button>';
   }
 
   function itemHtml(mod, it) {
@@ -646,6 +686,15 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     var body = '';
     /* "තේරුම" බොත්තම: පාළි කොටුවේ අවසාන පේළියේ දකුණු කෙළවරේ (float) — එම පේළියේ ඉඩ නැත්නම් ඊට යටින්.
        ඒ නිසා කොටුව සහ ඊළඟ කාඩ්පත අතර වෙනම පේළියක් අවශ්‍ය නොවේ. */
+    /* පිරිත්: තේරුම එක් එක් පාළි ඡේදය යටින් — පාවෙන "තේරුම" බොත්තමෙන් පෙන්වයි / සඟවයි */
+    if (mod.meaningInline && main) {
+      var lblA = mod.hidePaliLabel ? '' : ' data-l="' + esc(T('📜 පාළි', '📜 Pāḷi')) + '"';
+      var il = mean ? interleaveHtml(main, mean) : null;
+      body += '<div class="ch-box ch-pali' + (mod.hidePaliLabel ? ' no-lbl' : '') + '"' + lblA + '>' + (il || splitParasHtml(main)) + '</div>';
+      if (mean && !il) body += '<div class="ch-box ch-mean ch-im-box ' + (si ? 'si' : 'en') + '" data-l="' + esc(T('🇱🇰 සිංහල අර්ථය', '🌐 Meaning')) + '">' + splitParasHtml(mean) + '</div>';
+      body += linksHtml(it);
+      return '<article class="ch-card" data-a="' + esc(it.id) + '" data-k="' + esc(key) + '">' + head + body + '</article>';
+    }
     var mbtn = (mean && mod.meaningToggle) ? '<button type="button" class="pm-more ch-mbtn" aria-expanded="false" onclick="chPmToggle(this)">' +
       T('තේරුම', 'Meaning') + ' <span class="pm-arr">&#9660;</span></button>' : '';
     if (main) {
@@ -717,6 +766,9 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       peek.querySelector('.ch-pk-t').textContent = LP(it.name) || LP(tab.title);
       body.innerHTML = itemHtml(mod, it);
       body.scrollTop = 0;
+      if (ov.classList.contains('ch-mon') && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+        loadMeaning(mod).then(function () { if (peekOpen()) refreshCards(body, mod); }, function () {});
+      }
     }).catch(function () {
       if (!peekOpen()) return;
       body.innerHTML = '<div class="ch-load"><b>⚠️</b>' + T('පූරණය කළ නොහැකි විය. නැවත උත්සාහ කරන්න.', 'Could not load. Try again.') + '</div>';
@@ -936,8 +988,98 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     })();
   }
 
+  /* --- පාවෙන "තේරුම" බොත්තම (පිරිත්) -------------------------------------
+     ඔබන විට සියලු පාළි ඡේද යටින් තේරුම පෙන්වයි / සඟවයි; කියවමින් සිටි ඡේදය තිරයේ එම ස්ථානයේම රඳවයි. */
+  var MEAN_KEY = 'chMeanOn';
+  function modHasMean(mod) {
+    if (!mod || !mod.meaningInline) return false;
+    var si = lang() === 'si';
+    if (si && mod.meaningSrc) return true;
+    return (mod.items || []).some(function (it) { return si ? !!it.sinhala : !!(it.english || it.hindi); });
+  }
+  /* තේරුම් ගොනුව (උදා: pirith-meaning.js) — අවශ්‍ය වූ විට පමණක් එක් වරක් load කර අයිතමවලට එක් කරයි */
+  var MLOAD = {};
+  function loadMeaning(mod) {
+    if (!mod || !mod.meaningSrc || mod.__mean) return Promise.resolve(false);
+    if (MLOAD[mod.id]) return MLOAD[mod.id];
+    var p = new Promise(function (resolve, reject) {
+      function apply() {
+        var m = window.ChantingMeanings && window.ChantingMeanings[mod.id];
+        if (!m) return reject(new Error('empty'));
+        var si = m.si || {};
+        (mod.items || []).forEach(function (it) {
+          var t = si[it.id] || (it.__ref && si[it.__ref]);
+          if (t) it.sinhala = t;
+        });
+        mod.__mean = 1; resolve(true);
+      }
+      if (window.ChantingMeanings && window.ChantingMeanings[mod.id]) return apply();
+      var sc = document.createElement('script');
+      sc.src = mod.meaningSrc;
+      sc.onload = apply;
+      sc.onerror = function () { reject(new Error('load')); };
+      document.head.appendChild(sc);
+    });
+    MLOAD[mod.id] = p;
+    p.catch(function () { delete MLOAD[mod.id]; });
+    return p;
+  }
+  /* දැනට පෙන්වන කාඩ්පත් නැවත සාදයි (තේරුම load වූ පසු) */
+  function refreshCards(root, mod) {
+    if (!root) return;
+    var by = {};
+    (mod.items || []).forEach(function (it) { by[it.id] = it; });
+    root.querySelectorAll('article.ch-card[data-a]').forEach(function (c) {
+      var it = by[c.getAttribute('data-a')];
+      if (!it || it.pm) return;
+      var t = document.createElement('div'); t.innerHTML = itemHtml(mod, it);
+      var n = t.firstElementChild; if (n) c.parentNode.replaceChild(n, c);
+    });
+    if (root.classList && root.classList.contains('ch-main')) observeNew(root);
+  }
+  /* තිරයේ ඉහළින්ම පෙනෙන පාළි ඡේදය — කාඩ්පත් id + ඡේද අංකය ලෙස (කාඩ්පත නැවත සෑදුවත් සොයාගත හැක) */
+  function readAnchor(ov) {
+    var top = ov.querySelector('.ch-subnav').getBoundingClientRect().bottom;
+    var ps = ov.querySelectorAll('.ch-main .ch-pali > p:not(.ch-im)');
+    for (var i = 0; i < ps.length; i++) {
+      var r = ps[i].getBoundingClientRect();
+      if (r.bottom > top + 4) {
+        var card = ps[i].closest('.ch-card'), list = card.querySelectorAll('.ch-pali > p:not(.ch-im)');
+        return { id: card.getAttribute('data-a'), n: Array.prototype.indexOf.call(list, ps[i]), y: r.top };
+      }
+    }
+    return null;
+  }
+  function keepAnchor(ov, a) {
+    if (!a) return;
+    var card = ov.querySelector('.ch-main .ch-card[data-a="' + a.id + '"]');
+    var p = card && card.querySelectorAll('.ch-pali > p:not(.ch-im)')[a.n];
+    if (p) ov.scrollTop += p.getBoundingClientRect().top - a.y;
+  }
+  /* පාවෙන "තේරුම" බොත්තම: සියලු පාළි ඡේද යටින් තේරුම පෙන්වයි / සඟවයි; කියවමින් සිටි ඡේදය එම ස්ථානයේම රඳවයි */
+  function setMean(ov, on) {
+    var b = ov.querySelector('.ch-mfab'), mod = MODS[cur];
+    try { localStorage.setItem(MEAN_KEY, on ? '1' : '0'); } catch (e) {}
+    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var a = readAnchor(ov);
+    function flip() {
+      ov.classList.toggle('ch-mon', on);
+      keepAnchor(ov, a);
+    }
+    if (on && mod && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+      if (b) b.classList.add('busy');
+      loadMeaning(mod).then(function () {
+        if (b) b.classList.remove('busy');
+        if (MODS[cur] !== mod) { ov.classList.toggle('ch-mon', on); return; }
+        refreshCards(ov.querySelector('.ch-main'), mod);
+        flip();
+      }, function () { if (b) b.classList.remove('busy'); flip(); });
+    } else flip();
+  }
+
   function showTab(ov, id, keepScroll) {
     renderTok++; pending = null;
+    ov.classList.remove('ch-hasm');
     var tab = tabById(id); cur = tab.id;
     try { localStorage.setItem(STORE_KEY, cur); } catch (e) {}
     ov.querySelectorAll('.ch-tab').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-t') === cur); });
@@ -956,6 +1098,10 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       main.innerHTML = parts.head;
       var all = appendChunk(FIRST_BYTES);
       buildNav(ov, mod);
+      ov.classList.toggle('ch-hasm', modHasMean(mod));
+      if (ov.classList.contains('ch-mon') && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+        loadMeaning(mod).then(function () { if (cur === tab.id) { var an = readAnchor(ov); refreshCards(main, mod); keepAnchor(ov, an); } }, function () {});
+      }
       if (!keepScroll) ov.scrollTop = Math.min(ov.scrollTop, ov.querySelector('.ch-hero').offsetHeight);
       setupSpy(ov);
       if (all) prefetchTabs(); else pump(tok);
@@ -990,6 +1136,10 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     ov.querySelector('.ch-main').addEventListener('click', function (e) {
       var l = e.target.closest('.ch-lk'); if (l) openPeek(ov, l.getAttribute('data-lk'));
     });
+    var mOn = false; try { mOn = localStorage.getItem(MEAN_KEY) === '1'; } catch (e) {}
+    ov.classList.toggle('ch-mon', mOn);
+    ov.querySelector('.ch-mfab').setAttribute('aria-pressed', mOn ? 'true' : 'false');
+    ov.querySelector('.ch-mfab').addEventListener('click', function () { setMean(ov, !ov.classList.contains('ch-mon')); });
     attachChPinch(ov);
     var saved = null; try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
     ov.scrollTop = 0;
