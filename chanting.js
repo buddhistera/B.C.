@@ -1020,7 +1020,9 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
      අනෙක් භාෂා → mod.meaningLangs[l] (උදා: vandana-meaning-hi.js) */
   function meanSrc(mod) {
     var l = lang();
-    return mod ? (l === 'si' ? mod.meaningSrc : (mod.meaningLangs && mod.meaningLangs[l])) || '' : '';
+    var ml = mod && mod.meaningLangs;
+    /* අනෙක් භාෂාවකට ගොනුවක් නැත්නම් ඉංග්‍රීසි තේරුම් ගොනුව (ඇත්නම්) */
+    return mod ? (l === 'si' ? mod.meaningSrc : (ml && (ml[l] || ml.en))) || '' : '';
   }
   function needMean(mod) { return !!(mod && meanSrc(mod) && !mod['__mean_' + lang()]); }
   /* තේරුම් ගොනුව අවශ්‍ය වූ විට පමණක් එක් වරක් load කර අයිතමවලට එක් කරයි
@@ -1048,7 +1050,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     if (!src || mod['__mean_' + l]) return Promise.resolve(false);
     if (MLOAD[key]) return MLOAD[key];
     var p = new Promise(function (resolve, reject) {
-      function have() { var m = window.ChantingMeanings && window.ChantingMeanings[mod.id]; return m && m[l]; }
+      function have() { var m = window.ChantingMeanings && window.ChantingMeanings[mod.id]; return m && (m[l] || (l !== 'si' && m.en)); }
       function apply() {
         var d = have();
         if (!d) return reject(new Error('empty'));
