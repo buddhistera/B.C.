@@ -1011,6 +1011,9 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     if (!mod || !mod.meaningInline) return false;
     var si = lang() === 'si';
     if (meanSrc(mod)) return true;
+    /* සිංහල තේරුම් ගොනුවක් පමණක් ඇති මොඩියුල (පිරිත්): අනෙක් භාෂාවල තේරුම් එක් කරන තුරු බොත්තම නොපෙන්වයි
+       (අයිතම කිහිපයකට පමණක් ඉංග්‍රීසි තිබීම නිසා බොත්තම එබූ විට කිසිවක් නොපෙනීම වළක්වයි) */
+    if (!si && mod.meaningSrc) return false;
     return (mod.items || []).some(function (it) { return si ? !!it.sinhala : !!(it.english || it.hindi); });
   }
   /* භාෂාවට අදාළ තේරුම් ගොනුව: si → mod.meaningSrc (උදා: pirith-meaning.js),
