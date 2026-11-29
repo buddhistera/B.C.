@@ -489,7 +489,7 @@ body.dark-mode #chOverlay .ch-group{background:linear-gradient(135deg,#0d5539,#1
 #chOverlay .ch-group h3{margin:0;font-family:var(--serif);font-size:1.15rem;line-height:1.5;color:#f3fcf7}\
 #chOverlay .ch-group span{display:inline-block;margin-top:6px;background:rgba(255,255,255,.22);padding:2px 12px;border-radius:30px;font-size:.76rem;font-weight:700}\
 /* card */\
-#chOverlay .ch-card{background:var(--card);border-radius:14px;padding:18px 15px;margin:16px 0;box-shadow:var(--sh);border:1px solid var(--bd);border-left:5px solid var(--m600)}\
+#chOverlay .ch-card{content-visibility:auto;contain-intrinsic-size:auto 600px;background:var(--card);border-radius:14px;padding:18px 15px;margin:16px 0;box-shadow:var(--sh);border:1px solid var(--bd);border-left:5px solid var(--m600)}\
 #chOverlay .ch-card-h{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px dashed var(--bd2)}\
 #chOverlay .ch-num{display:none;background:linear-gradient(135deg,var(--m800),var(--m500));color:#fff;font-weight:800;font-size:.9rem;min-width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(19,108,72,.3);flex-shrink:0;border:2px solid var(--g500)}\
 body.dark-mode #chOverlay .ch-num{background:linear-gradient(135deg,#136c48,#22a06b);color:#fff}\
@@ -932,8 +932,19 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
     var el = ov.querySelector(sel);
     if (!el) return;
     var off = stickyOffsets(ov);
-    var top = el.getBoundingClientRect().top - ov.getBoundingClientRect().top + ov.scrollTop - off;
-    ov.scrollTo({ top: top, behavior: 'smooth' });
+    function want() { return el.getBoundingClientRect().top - ov.getBoundingClientRect().top + ov.scrollTop - off; }
+    var top = want();
+    /* ආසන්න නම් සුමට ලෙස; දුර නම් (තිරයෙන් පිටත කාඩ්පත්වල උස ඇස්තමේන්තු පමණක් නිසා) කෙලින්ම පැන, උස නිවැරදි වූ පසු නැවත ගළපයි */
+    if (Math.abs(top - ov.scrollTop) < ov.clientHeight * 1.5) return ov.scrollTo({ top: top, behavior: 'smooth' });
+    ov.scrollTop = top;
+    var n = 0;
+    (function fix() {
+      requestAnimationFrame(function () {
+        var t = want();
+        if (Math.abs(t - ov.scrollTop) > 2) ov.scrollTop = t;
+        if (++n < 4) fix();
+      });
+    })();
   }
 
   function setupSpy(ov) {
@@ -1011,7 +1022,24 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
   function needMean(mod) { return !!(mod && meanSrc(mod) && !mod['__mean_' + lang()]); }
   /* තේරුම් ගොනුව අවශ්‍ය වූ විට පමණක් එක් වරක් load කර අයිතමවලට එක් කරයි
      (si → it.sinhala; අනෙක් භාෂා → it.m_<l>) */
-  var MLOAD = {};
+  var MLOAD = {}, MSCR = {};
+  function fetchMeanScript(src) {
+    if (MSCR[src]) return MSCR[src];
+    var p = MSCR[src] = new Promise(function (resolve, reject) {
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.onload = resolve;
+      sc.onerror = function () { delete MSCR[src]; sc.remove(); reject(new Error('load')); };
+      document.head.appendChild(sc);
+    });
+    return p;
+  }
+  /* tab එක විවෘත වී ටික වේලාවකින්, නිදහස් අවස්ථාවක තේරුම් ගොනුව කලින්ම බාගනී — බොත්තම එබූ විට ප්‍රමාදයක් නැත */
+  function prefetchMean(mod) {
+    if (!needMean(mod)) return;
+    var src = meanSrc(mod);
+    setTimeout(function () { idle(function () { if (MODS[cur] === mod) fetchMeanScript(src).catch(function () {}); }); }, 2500);
+  }
   function loadMeaning(mod) {
     var l = lang(), src = meanSrc(mod), key = mod && (mod.id + ':' + l);
     if (!src || mod['__mean_' + l]) return Promise.resolve(false);
@@ -1029,11 +1057,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
         mod['__mean_' + l] = 1; resolve(true);
       }
       if (have()) return apply();
-      var sc = document.createElement('script');
-      sc.src = src;
-      sc.onload = apply;
-      sc.onerror = function () { reject(new Error('load')); };
-      document.head.appendChild(sc);
+      fetchMeanScript(src).then(apply, reject);
     });
     MLOAD[key] = p;
     p.catch(function () { delete MLOAD[key]; });
@@ -1048,19 +1072,24 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       var it = by[c.getAttribute('data-a')];
       if (!it || it.pm) return;
       var t = document.createElement('div'); t.innerHTML = itemHtml(mod, it);
-      var n = t.firstElementChild; if (n) c.parentNode.replaceChild(n, c);
+      var n = t.firstElementChild; if (!n) return;
+      /* content-visibility: තිරයෙන් පිටත නව කාඩ්පතට පැරණි උසම ඇස්තමේන්තුවක් ලෙස දෙයි — නැත්නම් ඉහළ කාඩ්පත් හැකිළී කියවන ස්ථානය පනී */
+      var h = c.offsetHeight; if (h) n.style.containIntrinsicSize = 'auto ' + h + 'px';
+      c.parentNode.replaceChild(n, c);
     });
     if (root.classList && root.classList.contains('ch-main')) observeNew(root);
   }
   /* තිරයේ ඉහළින්ම පෙනෙන පාළි ඡේදය — කාඩ්පත් id + ඡේද අංකය ලෙස (කාඩ්පත නැවත සෑදුවත් සොයාගත හැක) */
   function readAnchor(ov) {
     var top = ov.querySelector('.ch-subnav').getBoundingClientRect().bottom;
-    var ps = ov.querySelectorAll('.ch-main .ch-pali > p:not(.ch-im)');
-    for (var i = 0; i < ps.length; i++) {
-      var r = ps[i].getBoundingClientRect();
-      if (r.bottom > top + 4) {
-        var card = ps[i].closest('.ch-card'), list = card.querySelectorAll('.ch-pali > p:not(.ch-im)');
-        return { id: card.getAttribute('data-a'), n: Array.prototype.indexOf.call(list, ps[i]), y: r.top };
+    /* පළමුව කාඩ්පත සොයයි (තිරයෙන් පිටත කාඩ්පත්වල ඇතුළත layout බලෙන් නොකරවීමට — content-visibility), ඉන්පසු එහි ඡේදය */
+    var cards = ov.querySelectorAll('.ch-main .ch-card[data-a]');
+    for (var c = 0; c < cards.length; c++) {
+      if (cards[c].getBoundingClientRect().bottom <= top + 4) continue;
+      var ps = cards[c].querySelectorAll('.ch-pali > p:not(.ch-im)');
+      for (var i = 0; i < ps.length; i++) {
+        var r = ps[i].getBoundingClientRect();
+        if (r.bottom > top + 4) return { id: cards[c].getAttribute('data-a'), n: i, y: r.top };
       }
     }
     return null;
@@ -1114,6 +1143,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       var all = appendChunk(FIRST_BYTES);
       buildNav(ov, mod);
       ov.classList.toggle('ch-hasm', modHasMean(mod));
+      prefetchMean(mod);
       if (ov.classList.contains('ch-mon') && needMean(mod)) {
         loadMeaning(mod).then(function () { if (cur === tab.id) { var an = readAnchor(ov); refreshCards(main, mod); keepAnchor(ov, an); } }, function () {});
       }
