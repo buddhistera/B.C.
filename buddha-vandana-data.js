@@ -1281,5 +1281,12 @@
    "english": "By body, speech and mind, a fault was committed by me through heedlessness. Venerable Sir, Tathāgata of great wisdom, forgive me my transgression!\n\nBy body, speech and mind, a fault was committed by me through heedlessness. Forgive me my transgression, O Dhamma, visible here and now and timeless!\n\nBy body, speech and mind, a fault was committed by me through heedlessness. Forgive me my transgression, O Saṅgha, the unsurpassed field of merit!"
   }
  ],
- "meaningInline": true
+ "meaningInline": true,
+ "meaningLangs": {
+  "hi": "vandana-meaning-hi.js",
+  "my": "vandana-meaning-my.js",
+  "th": "vandana-meaning-th.js",
+  "zh": "vandana-meaning-zh.js",
+  "vi": "vandana-meaning-vi.js"
+ }
 };

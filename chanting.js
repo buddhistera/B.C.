@@ -682,7 +682,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
         '</div></div>';
     }
     var main = PAL(it.pali, it.translit);
-    var mean = MEAN(it.sinhala, it.english, it.hindi);
+    var mean = it['m_' + lang()] || MEAN(it.sinhala, it.english, it.hindi);
     var body = '';
     /* "තේරුම" බොත්තම: පාළි කොටුවේ අවසාන පේළියේ දකුණු කෙළවරේ (float) — එම පේළියේ ඉඩ නැත්නම් ඊට යටින්.
        ඒ නිසා කොටුව සහ ඊළඟ කාඩ්පත අතර වෙනම පේළියක් අවශ්‍ය නොවේ. */
@@ -771,7 +771,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       peek.querySelector('.ch-pk-t').textContent = LP(it.name) || LP(tab.title);
       body.innerHTML = itemHtml(mod, it);
       body.scrollTop = 0;
-      if (ov.classList.contains('ch-mon') && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+      if (ov.classList.contains('ch-mon') && needMean(mod)) {
         loadMeaning(mod).then(function () { if (peekOpen()) refreshCards(body, mod); }, function () {});
       }
     }).catch(function () {
@@ -999,34 +999,44 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
   function modHasMean(mod) {
     if (!mod || !mod.meaningInline) return false;
     var si = lang() === 'si';
-    if (si && mod.meaningSrc) return true;
+    if (meanSrc(mod)) return true;
     return (mod.items || []).some(function (it) { return si ? !!it.sinhala : !!(it.english || it.hindi); });
   }
-  /* තේරුම් ගොනුව (උදා: pirith-meaning.js) — අවශ්‍ය වූ විට පමණක් එක් වරක් load කර අයිතමවලට එක් කරයි */
+  /* භාෂාවට අදාළ තේරුම් ගොනුව: si → mod.meaningSrc (උදා: pirith-meaning.js),
+     අනෙක් භාෂා → mod.meaningLangs[l] (උදා: vandana-meaning-hi.js) */
+  function meanSrc(mod) {
+    var l = lang();
+    return mod ? (l === 'si' ? mod.meaningSrc : (mod.meaningLangs && mod.meaningLangs[l])) || '' : '';
+  }
+  function needMean(mod) { return !!(mod && meanSrc(mod) && !mod['__mean_' + lang()]); }
+  /* තේරුම් ගොනුව අවශ්‍ය වූ විට පමණක් එක් වරක් load කර අයිතමවලට එක් කරයි
+     (si → it.sinhala; අනෙක් භාෂා → it.m_<l>) */
   var MLOAD = {};
   function loadMeaning(mod) {
-    if (!mod || !mod.meaningSrc || mod.__mean) return Promise.resolve(false);
-    if (MLOAD[mod.id]) return MLOAD[mod.id];
+    var l = lang(), src = meanSrc(mod), key = mod && (mod.id + ':' + l);
+    if (!src || mod['__mean_' + l]) return Promise.resolve(false);
+    if (MLOAD[key]) return MLOAD[key];
     var p = new Promise(function (resolve, reject) {
+      function have() { var m = window.ChantingMeanings && window.ChantingMeanings[mod.id]; return m && m[l]; }
       function apply() {
-        var m = window.ChantingMeanings && window.ChantingMeanings[mod.id];
-        if (!m) return reject(new Error('empty'));
-        var si = m.si || {};
+        var d = have();
+        if (!d) return reject(new Error('empty'));
+        var f = l === 'si' ? 'sinhala' : 'm_' + l;
         (mod.items || []).forEach(function (it) {
-          var t = si[it.id] || (it.__ref && si[it.__ref]);
-          if (t) it.sinhala = t;
+          var t = d[it.id] || (it.__ref && d[it.__ref]);
+          if (t) it[f] = t;
         });
-        mod.__mean = 1; resolve(true);
+        mod['__mean_' + l] = 1; resolve(true);
       }
-      if (window.ChantingMeanings && window.ChantingMeanings[mod.id]) return apply();
+      if (have()) return apply();
       var sc = document.createElement('script');
-      sc.src = mod.meaningSrc;
+      sc.src = src;
       sc.onload = apply;
       sc.onerror = function () { reject(new Error('load')); };
       document.head.appendChild(sc);
     });
-    MLOAD[mod.id] = p;
-    p.catch(function () { delete MLOAD[mod.id]; });
+    MLOAD[key] = p;
+    p.catch(function () { delete MLOAD[key]; });
     return p;
   }
   /* දැනට පෙන්වන කාඩ්පත් නැවත සාදයි (තේරුම load වූ පසු) */
@@ -1071,7 +1081,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       ov.classList.toggle('ch-mon', on);
       keepAnchor(ov, a);
     }
-    if (on && mod && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+    if (on && mod && needMean(mod)) {
       if (b) b.classList.add('busy');
       loadMeaning(mod).then(function () {
         if (b) b.classList.remove('busy');
@@ -1104,7 +1114,7 @@ body.ch-open::before,body.ch-open .app-container::before{animation-play-state:pa
       var all = appendChunk(FIRST_BYTES);
       buildNav(ov, mod);
       ov.classList.toggle('ch-hasm', modHasMean(mod));
-      if (ov.classList.contains('ch-mon') && mod.meaningSrc && !mod.__mean && lang() === 'si') {
+      if (ov.classList.contains('ch-mon') && needMean(mod)) {
         loadMeaning(mod).then(function () { if (cur === tab.id) { var an = readAnchor(ov); refreshCards(main, mod); keepAnchor(ov, an); } }, function () {});
       }
       if (!keepScroll) ov.scrollTop = Math.min(ov.scrollTop, ov.querySelector('.ch-hero').offsetHeight);
