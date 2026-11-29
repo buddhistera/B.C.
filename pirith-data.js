@@ -17,6 +17,9 @@
  "meaningToggle": true,
  "meaningInline": true,
  "meaningSrc": "pirith-meaning.js",
+ "meaningLangs": {
+  "en": "pirith-meaning-en.js"
+ },
  "hidePaliLabel": true,
  "title": {
   "si": "පිරිත් සූත්‍ර සංග්‍රහය",
@@ -752,7 +755,7 @@
   },
   "credit": {
    "si": "පිරිත් සූත්‍රවල සිංහල තේරුම: OpenTipitaka (© Sunanda 2026) — CC BY-NC-SA 4.0 · පිරිත් පොතට පමණක් අයත් ගාථාවල තේරුම: නව අනුවාදය",
-   "en": "Sinhala meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0"
+   "en": "Meanings: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 · Verses found only in the Pirith book: new translation"
   }
  }
 };
