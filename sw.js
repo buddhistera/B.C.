@@ -41,10 +41,10 @@ const CORE_FILES = {
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත
 const OPTIONAL_FILES = {
   '/patthana-data.js': '7093f05955',
-  '/pirith-data.js': '8a8e79055f',
+  '/pirith-data.js': '5f6fc38220',
   '/buddha-recitation.js': 'cc5f00f346',
   '/buddha-vandana-data.js': '8d1afbfdf2',
-  '/satipatthana-data.js': '55b48c3862',
+  '/satipatthana-data.js': 'b47978b446',
   '/patimokkha-data.js': '2f271186af',
   '/three.min.js': 'a9d81ea63f',
   '/sky-data.js': 'cd76eb0578',
@@ -72,7 +72,15 @@ const OPTIONAL_FILES = {
   '/vandana-meaning-zh.js': '17160da825',
   '/pirith-meaning-en.js': 'ea4dce70d2',
   '/pirith-meaning-hi.js': 'e605b5901c',
-  '/satipatthana-meaning-hi.js': 'bc81669b62'
+  '/satipatthana-meaning-hi.js': 'bc81669b62',
+  '/pirith-meaning-my.js': 'db836130df',
+  '/pirith-meaning-th.js': 'db6577c47f',
+  '/pirith-meaning-vi.js': 'dbc7b45af8',
+  '/pirith-meaning-zh.js': '2bad3ee494',
+  '/satipatthana-meaning-my.js': 'fb2148fe3b',
+  '/satipatthana-meaning-th.js': '44d75c097a',
+  '/satipatthana-meaning-vi.js': '58503b0f5b',
+  '/satipatthana-meaning-zh.js': '846db58d58'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
