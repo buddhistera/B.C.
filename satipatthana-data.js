@@ -279,7 +279,11 @@
    "en": "Idaṃ me puññaṃ sabbasattānaṃ hotu"
   },
   "credit": {
-   "hi": "हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — पालि अनुच्छेदों के अनुसार; संक्षिप्त अंश पूर्ण किए गए"
+   "hi": "हिन्दी अर्थ: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — पालि अनुच्छेदों के अनुसार; संक्षिप्त अंश पूर्ण किए गए",
+   "zh": "中文释义：OpenTipitaka（© Sunanda 2026），CC BY-NC-SA 4.0 — 依巴利段落对齐；省略部分已补全",
+   "my": "မြန်မာအနက်: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — ပါဠိစာပိုဒ်အလိုက်; အကျဉ်းချုပ်ထားသော အပိုင်းများကို ပြည့်စုံစွာ ဖြည့်ထားသည်",
+   "th": "คำแปลภาษาไทย: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — จัดตามย่อหน้าบาลี; เติมข้อความที่ย่อไว้ให้ครบ",
+   "vi": "Nghĩa tiếng Việt: OpenTipitaka (© Sunanda 2026), CC BY-NC-SA 4.0 — theo từng đoạn Pāli; các đoạn viết tắt đã được bổ sung đầy đủ"
   }
  },
  "title": {
@@ -298,6 +302,10 @@
  "meaningToggle": true,
  "meaningInline": true,
  "meaningLangs": {
-  "hi": "satipatthana-meaning-hi.js"
+  "hi": "satipatthana-meaning-hi.js",
+  "zh": "satipatthana-meaning-zh.js",
+  "my": "satipatthana-meaning-my.js",
+  "th": "satipatthana-meaning-th.js",
+  "vi": "satipatthana-meaning-vi.js"
  }
 };
