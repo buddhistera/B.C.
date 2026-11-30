@@ -10,5 +10,12 @@
     "page": "https://github.com/buddhistera/B.C./releases/tag/windows-v1.0.5",
     "size": 5631129,
     "date": "2026-11-23"
+  },
+  "mac": {
+    "version": "1.0.0",
+    "url": "https://github.com/buddhistera/B.C./releases/download/mac-v1.0.0/Buddhist-Era.dmg",
+    "page": "https://github.com/buddhistera/B.C./releases/tag/mac-v1.0.0",
+    "size": 12263454,
+    "date": "2026-11-30"
   }
 }
