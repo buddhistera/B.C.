@@ -28,9 +28,9 @@ const CORE_FILES = {
   '/theme.js': '028179ac61',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
-  '/script.js': '721a069a78',
+  '/script.js': '0c8cd4c727',
   '/calculation.js': '8d27a903c8',
-  '/info.js': '69721954cc',
+  '/info.js': 'fcd0c19289',
   '/chanting.js': 'd67d4bee64',
   '/visuals3d.js': 'b1aa31c929',
   '/sunpage.js': 'f05d9d0162',
@@ -87,14 +87,14 @@ const OPTIONAL_FILES = {
 // update එකේදී: hash එක නොවෙනස් නම් පිටපත් කරයි; වෙනස් නම් (එය භාවිත කළ අයට පමණක්) අලුතින් ගනී.
 const LAZY_FILES = {
   '/pali-script.js': '6f33d6f815',
-  '/lang/hi.js': '7603b86398',
-  '/lang/my.js': '93aa449297',
-  '/lang/th.js': '0e126e380a',
+  '/lang/hi.js': '2674d9a3e5',
+  '/lang/my.js': '43d69f6f3d',
+  '/lang/th.js': '4325cf0684',
   '/lang/hi-calc.js': '39cf96b451',
   '/lang/my-calc.js': '28da8427e6',
   '/lang/th-calc.js': '7e3a144cbc',
   '/lang/zh-calc.js': '72607c06a9',
-  '/lang/zh.js': '6b82977db1',
+  '/lang/zh.js': 'bc3e50637b',
   '/fonts/AbhayaUni-Variable.woff2': '07a454c27a',
   '/fonts/OFL.txt': '72c71eb683',
   '/fonts/NotoSansDevanagari.woff2': 'dbec927017',
@@ -109,7 +109,7 @@ const LAZY_FILES = {
   '/fonts/AbhayaLibre-Regular.woff2': '5022b0b4d0',
   '/fonts/AbhayaLibre-SemiBold.woff2': '720e121809',
   '/lang/vi-calc.js': '940144ed00',
-  '/lang/vi.js': '8c1c760598'
+  '/lang/vi.js': '42ab1ff08c'
 };
 
 // ------------------------------------------------------------
