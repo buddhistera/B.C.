@@ -544,12 +544,29 @@ window.HI_INFO_HTML = `
         </div>
       </div>
       <div class="platform-card">
-        <h3>🍎 iPhone / Mac OS के लिए</h3>
+        <h3>🍎 iPhone / iPad के लिए</h3>
         <p>यह वेब पता Safari ब्राउज़र में खोलें और Share → <em>"Add to Home Screen"</em> करें।</p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="लिंक कॉपी करें">📋</button>
         </div>
+      </div>
+      <div class="platform-card mac-card">
+        <h3>💻 Mac के लिए</h3>
+        <p>Mac ऐप (.dmg) डाउनलोड करके इंस्टॉल करें (इंटरनेट के बिना भी काम करता है)। Intel और Apple Silicon (M1–M4) दोनों Mac के लिए; macOS 10.15 या नया।</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ Mac ऐप डाउनलोड करें</a>
+        <p class="platform-alt" data-mac-soon>Mac ऐप जल्द ही उपलब्ध होगा।</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">Mac पर इंस्टॉल कैसे करें</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">डाउनलोड की गई <b>.dmg</b> फ़ाइल खोलें और ऐप आइकन को <b>Applications</b> फ़ोल्डर में खींचें।</li>
+            <li style="margin-bottom:6px">Applications से ऐप खोलें। <i>"Apple could not verify…"</i> संदेश आए तो <b>Done</b> दबाएँ।</li>
+            <li style="margin-bottom:6px"><b>System Settings → Privacy &amp; Security</b> में नीचे स्क्रॉल करें और <b>Open Anyway</b> दबाएँ। पासवर्ड डालकर दोबारा <b>Open Anyway</b> दबाएँ।</li>
+            <li style="margin-bottom:6px">macOS 14 (Sonoma) या पुराने पर: आइकन पर Control-click (राइट-क्लिक) करें → <b>Open</b> → <b>Open</b>।</li>
+          </ol>
+          <p class="platform-alt">यह केवल पहली बार और नया संस्करण इंस्टॉल करने के बाद करना होता है, क्योंकि ऐप Apple से notarize नहीं है।</p>
+          <p class="platform-alt"><i>"is damaged and can’t be opened"</i> संदेश आए तो Terminal में:<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 

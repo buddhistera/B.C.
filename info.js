@@ -73,12 +73,30 @@
       </div>
 
       <div class="platform-card">
-        <h3>🍎 iPhone / Mac OS සඳහා</h3>
+        <h3>🍎 iPhone / iPad සඳහා</h3>
         <p>මෙම web ලිපිනය Safari බ්‍රවුසරයෙන් විවෘත කොට Share → <em>"Add to Home Screen"</em> කරන්න.</p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="Copy link">📋</button>
         </div>
+      </div>
+
+      <div class="platform-card mac-card">
+        <h3>💻 Mac සඳහා</h3>
+        <p>Mac ඇප් එක (.dmg) බාගෙන install කරන්න (අන්තර්ජාලය නැතිවද ක්‍රියා කරයි). Intel සහ Apple Silicon (M1–M4) Mac දෙකටම; macOS 10.15 හෝ ඊට නව.</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ Mac ඇප් එක බාගන්න</a>
+        <p class="platform-alt" data-mac-soon>Mac ඇප් එක ළඟදීම ලබා ගත හැක.</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">Mac හි install කරන ආකාරය</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">බාගත් <b>.dmg</b> ගොනුව විවෘත කර, ඇප් අයිකනය <b>Applications</b> ෆෝල්ඩරයට ඇදගෙන යන්න (drag).</li>
+            <li style="margin-bottom:6px">Applications හි ඇති ඇප් එක විවෘත කරන්න. <i>"Apple could not verify…"</i> පණිවිඩය පෙනුනහොත් <b>Done</b> ඔබන්න.</li>
+            <li style="margin-bottom:6px"><b>System Settings → Privacy &amp; Security</b> වෙත ගොස් පහළට scroll කර <b>Open Anyway</b> ඔබන්න. Mac මුරපදය ඇතුළත් කර නැවත <b>Open Anyway</b> ඔබන්න.</li>
+            <li style="margin-bottom:6px">macOS 14 (Sonoma) හෝ ඊට පරණ නම්: ඇප් අයිකනය මත Control-click (දකුණු ක්ලික්) කර <b>Open</b> → <b>Open</b> ඔබන්න.</li>
+          </ol>
+          <p class="platform-alt">මෙය අවශ්‍ය වන්නේ පළමු වරට සහ අලුත් අනුවාදයක් install කළ පසු පමණි. ඇප් එක Apple වෙත ලියාපදිංචි (notarize) කර නැති නිසා macOS මෙසේ විමසයි.</p>
+          <p class="platform-alt"><i>"is damaged and can’t be opened"</i> පෙනුනහොත් Terminal හි:<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 
@@ -144,12 +162,30 @@
         </div>
       </div>
       <div class="platform-card">
-        <h3>🍎 For iPhone, Mac OS</h3>
+        <h3>🍎 For iPhone / iPad</h3>
         <p>Open this web address in Safari browser and Share → <em>"Add to Home Screen"</em>.</p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="Copy link">📋</button>
         </div>
+      </div>
+
+      <div class="platform-card mac-card">
+        <h3>💻 For Mac</h3>
+        <p>Download the Mac app (.dmg) and install it (works offline). For both Intel and Apple Silicon (M1–M4) Macs; macOS 10.15 or later.</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ Download the Mac app</a>
+        <p class="platform-alt" data-mac-soon>The Mac app will be available soon.</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">How to install on a Mac</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">Open the downloaded <b>.dmg</b> file and drag the app icon into the <b>Applications</b> folder.</li>
+            <li style="margin-bottom:6px">Open the app from Applications. If you see <i>"Apple could not verify…"</i>, click <b>Done</b>.</li>
+            <li style="margin-bottom:6px">Go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Enter your Mac password and click <b>Open Anyway</b> again.</li>
+            <li style="margin-bottom:6px">On macOS 14 (Sonoma) or older: Control-click (right-click) the app icon and choose <b>Open</b> → <b>Open</b>.</li>
+          </ol>
+          <p class="platform-alt">This is needed only the first time and after installing a new version, because the app is not notarized by Apple.</p>
+          <p class="platform-alt">If you see <i>"is damaged and can’t be opened"</i>, run in Terminal:<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 
@@ -1110,6 +1146,22 @@ body.dark-mode #infoOverlay .rate-btn{background:linear-gradient(180deg,#ffd54f,
     box.innerHTML = '<img src="' + siteQrUrl() + '" alt="QR Code" width="176" height="176" style="display:block; width:176px; height:176px; image-rendering:pixelated; border-radius:8px;">';
   }
 
+  /* Mac බාගත කිරීමේ බොත්තම: app-version.json හි "mac" release එකක් ඇත්නම් පමණක් පෙන්වයි (ඊට පෙර "ළඟදීම").
+     Windows සබැඳිය releases/latest මත රඳා පවතින නිසා Mac release එක Latest නොවේ — සබැඳිය මෙතනින් සකසයි. */
+  function initMacDl(ov) {
+    var btns = ov.querySelectorAll('[data-mac-dl]');
+    if (!btns.length || !window.fetch || navigator.onLine === false) return;
+    fetch('https://raw.githubusercontent.com/buddhistera/B.C./main/app-version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        var m = d && d.mac;
+        if (!m || !m.url) return;
+        btns.forEach(function (b) { b.href = m.url; b.style.display = ''; });
+        ov.querySelectorAll('[data-mac-soon]').forEach(function (e) { e.style.display = 'none'; });
+      })
+      .catch(function (e) { console.warn('mac download link:', e && e.message ? e.message : e); });
+  }
+
   function build() {
     var l = lang();
     var ov = document.getElementById('infoOverlay');
@@ -1132,6 +1184,7 @@ body.dark-mode #infoOverlay .rate-btn{background:linear-gradient(180deg,#ffd54f,
     drawQR(ov);
     initMaker(ov, l);
     initRate(ov);
+    initMacDl(ov);
     return ov;
   }
 

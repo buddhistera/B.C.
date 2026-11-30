@@ -601,12 +601,29 @@ window.MY_INFO_HTML = `
         </div>
       </div>
       <div class="platform-card">
-        <h3>🍎 iPhone / Mac OS အတွက်</h3>
+        <h3>🍎 iPhone / iPad အတွက်</h3>
         <p>ဤဝဘ်လိပ်စာကို Safari browser တွင် ဖွင့်ပြီး Share → <em>"Add to Home Screen"</em> ကို ရွေးပါ။</p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="လင့်ခ် ကူးယူရန်">📋</button>
         </div>
+      </div>
+      <div class="platform-card mac-card">
+        <h3>💻 Mac အတွက်</h3>
+        <p>Mac app (.dmg) ကို download လုပ်ပြီး install လုပ်ပါ (အင်တာနက်မရှိလည်း အသုံးပြုနိုင်သည်)။ Intel နှင့် Apple Silicon (M1–M4) Mac နှစ်မျိုးလုံးအတွက်; macOS 10.15 နှင့်အထက်။</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ Mac app ကို download လုပ်ရန်</a>
+        <p class="platform-alt" data-mac-soon>Mac app ကို မကြာမီ ရရှိနိုင်ပါမည်။</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">Mac တွင် install လုပ်နည်း</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">download လုပ်ထားသော <b>.dmg</b> ဖိုင်ကို ဖွင့်ပြီး app icon ကို <b>Applications</b> folder ထဲသို့ ဆွဲထည့်ပါ။</li>
+            <li style="margin-bottom:6px">Applications မှ app ကို ဖွင့်ပါ။ <i>"Apple could not verify…"</i> ပေါ်လာပါက <b>Done</b> ကို နှိပ်ပါ။</li>
+            <li style="margin-bottom:6px"><b>System Settings → Privacy &amp; Security</b> သို့သွား၍ အောက်သို့ scroll ဆွဲပြီး <b>Open Anyway</b> ကို နှိပ်ပါ။ password ထည့်ပြီး <b>Open Anyway</b> ကို ထပ်နှိပ်ပါ။</li>
+            <li style="margin-bottom:6px">macOS 14 (Sonoma) နှင့်အောက်တွင်: icon ပေါ်တွင် Control-click နှိပ်ပြီး <b>Open</b> → <b>Open</b> ကို ရွေးပါ။</li>
+          </ol>
+          <p class="platform-alt">app ကို Apple က notarize မလုပ်ထားသောကြောင့် ဤအဆင့်များကို ပထမအကြိမ်နှင့် ဗားရှင်းအသစ် install လုပ်ပြီးနောက်တွင်သာ လုပ်ရန်လိုသည်။</p>
+          <p class="platform-alt"><i>"is damaged and can’t be opened"</i> ပေါ်လာပါက Terminal တွင်:<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 

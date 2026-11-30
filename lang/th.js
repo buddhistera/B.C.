@@ -614,12 +614,29 @@ window.TH_INFO_HTML = `
         </div>
       </div>
       <div class="platform-card">
-        <h3>🍎 สำหรับ iPhone / Mac OS</h3>
+        <h3>🍎 สำหรับ iPhone / iPad</h3>
         <p>เปิดที่อยู่เว็บนี้ในเบราว์เซอร์ Safari แล้วเลือก Share → <em>"Add to Home Screen"</em></p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="คัดลอกลิงก์">📋</button>
         </div>
+      </div>
+      <div class="platform-card mac-card">
+        <h3>💻 สำหรับ Mac</h3>
+        <p>ดาวน์โหลดแอป Mac (.dmg) แล้วติดตั้ง (ใช้งานได้แม้ไม่มีอินเทอร์เน็ต) รองรับ Mac ทั้ง Intel และ Apple Silicon (M1–M4) ต้องใช้ macOS 10.15 ขึ้นไป</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ ดาวน์โหลดแอป Mac</a>
+        <p class="platform-alt" data-mac-soon>แอป Mac จะพร้อมให้ดาวน์โหลดเร็ว ๆ นี้</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">วิธีติดตั้งบน Mac</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">เปิดไฟล์ <b>.dmg</b> ที่ดาวน์โหลด แล้วลากไอคอนแอปไปไว้ในโฟลเดอร์ <b>Applications</b></li>
+            <li style="margin-bottom:6px">เปิดแอปจาก Applications หากมีข้อความ <i>"Apple could not verify…"</i> ให้กด <b>Done</b></li>
+            <li style="margin-bottom:6px">ไปที่ <b>System Settings → Privacy &amp; Security</b> เลื่อนลงแล้วกด <b>Open Anyway</b> ใส่รหัสผ่าน แล้วกด <b>Open Anyway</b> อีกครั้ง</li>
+            <li style="margin-bottom:6px">macOS 14 (Sonoma) หรือเก่ากว่า: Control-click (คลิกขวา) ที่ไอคอน แล้วเลือก <b>Open</b> → <b>Open</b></li>
+          </ol>
+          <p class="platform-alt">ต้องทำเฉพาะครั้งแรกและหลังติดตั้งเวอร์ชันใหม่ เพราะแอปยังไม่ได้รับการ notarize จาก Apple</p>
+          <p class="platform-alt">หากมีข้อความ <i>"is damaged and can’t be opened"</i> ให้พิมพ์ใน Terminal:<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 

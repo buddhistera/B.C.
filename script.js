@@ -2378,9 +2378,9 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
 }
 
 // ================================================================
-// Windows ඇප් එකේ යාවත්කාලීන දැනුම්දීම (Tauri ඇප් එකේ පමණි — වෙබ් අඩවියට / Android ට බලපෑමක් නැත)
+// Windows / macOS ඇප් එකේ යාවත්කාලීන දැනුම්දීම (Tauri ඇප් එකේ පමණි — වෙබ් අඩවියට / Android ට බලපෑමක් නැත)
 // ----------------------------------------------------------------
-// • ඇප් එක ඇතුළේ ඇති app-build.json → ස්ථාපිත අනුවාදය (build වන විට set-version.mjs මගින් ලියයි)
+// • ඇප් එක ඇතුළේ ඇති app-build.json → ස්ථාපිත අනුවාදය සහ platform (windows / mac) (build වන විට set-version.mjs මගින් ලියයි)
 // • repo එකේ app-version.json       → නවතම අනුවාදය (Windows build workflow එක release එකෙන් පසු යාවත්කාලීන කරයි)
 // online විටදී ඇප් එක විවෘත කළ විට නවතම අනුවාදය වැඩි නම් දැනුම්දීම පෙන්වයි.
 // Android ඇප් එක Google Play හි ඇති නිසා එහි Play "Update available" තිරය MainActivity.java මගින් පෙන්වයි.
@@ -2435,13 +2435,13 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
         '.bu-b:focus-visible,.bu-x:focus-visible,.bu-nw:focus-visible{outline:2px solid var(--a);outline-offset:2px}' +
         '@media(max-width:600px){.bu-ov{align-items:stretch;background:var(--b)}.bu-sh{width:100%;max-height:none;border-radius:0;box-shadow:none}.bu-bd{padding:6px 22px 28px}}';
 
-    function show(info, installed) {
+    function show(info, installed, isMac) {
         if (document.getElementById('buUpdate')) return;
         if (!document.getElementById('buUpdateCss')) {
             const st = document.createElement('style'); st.id = 'buUpdateCss'; st.textContent = CSS; document.head.appendChild(st);
         }
         const name = L('බුද්ධ වර්ෂය', 'Buddhist Era');
-        const meta = ['v' + esc(info.version || ''), size(info.size), 'Windows'].filter(Boolean).join(' · ');
+        const meta = ['v' + esc(info.version || ''), size(info.size), isMac ? 'macOS' : 'Windows'].filter(Boolean).join(' · ');
         const d = date(info.date), notes = String(info.notes || '').trim();
         const ov = document.createElement('div');
         ov.id = 'buUpdate'; ov.className = 'bu-ov';
@@ -2452,8 +2452,11 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
             '<div class="bu-bd"><h2 id="buUpdateH" class="bu-h">' + esc(L('නව යාවත්කාලීනයක් ලැබී ඇත', 'Update available')) + '</h2>' +
             '<p class="bu-p">' + esc(L('ඇප් එකේ නවතම අනුවාදය දැන් ලබා ගත හැකියි. නව විශේෂාංග හා නිවැරදි කිරීම් ලබා ගැනීමට යාවත්කාලීන කරන්න.',
                 'A newer version of the app is available. Update to get the latest features and fixes.')) + '</p>' +
-            '<p class="bu-p">' + esc(L('යාවත්කාලීන කරන්න එබූ විට Setup ගොනුව බාගත වේ. බාගත වූ පසු එය විවෘත කර ස්ථාපනය කරන්න — පවතින ඇප් එක ඉවත් කිරීම අවශ්‍ය නැත.',
-                'Tap Update to download the Setup file, then open it to install. You do not need to remove the current app.')) + '</p>' +
+            '<p class="bu-p">' + esc(isMac
+                ? L('යාවත්කාලීන කරන්න එබූ විට .dmg ගොනුව බාගත වේ. මෙම ඇප් එක වසා (⌘Q), බාගත වූ ගොනුව විවෘත කර Buddhist Era අයිකනය Applications ෆෝල්ඩරයට ඇදගෙන ගොස් Replace ඔබන්න. ඉන්පසු ඇප් එක විවෘත නොවේ නම් System Settings → Privacy & Security හි Open Anyway ඔබන්න.',
+                    'Click Update to download the .dmg file. Quit this app (⌘Q), open the downloaded file, drag Buddhist Era to the Applications folder and choose Replace. If the app then does not open, click Open Anyway in System Settings → Privacy & Security.')
+                : L('යාවත්කාලීන කරන්න එබූ විට Setup ගොනුව බාගත වේ. බාගත වූ පසු එය විවෘත කර ස්ථාපනය කරන්න — පවතින ඇප් එක ඉවත් කිරීම අවශ්‍ය නැත.',
+                    'Tap Update to download the Setup file, then open it to install. You do not need to remove the current app.')) + '</p>' +
             '<div class="bu-app"><img src="icon-192x192.png" alt=""><div><div class="bu-an">' + esc(name) + '</div><div class="bu-am">' + meta + '</div>' +
             (installed ? '<div class="bu-am">' + esc(L('දැනට ඇති අනුවාදය', 'Installed version')) + ': v' + esc(installed) + '</div>' : '') + '</div></div>' +
             (notes || d ? '<button type="button" class="bu-nw' + (notes ? '' : ' no') + '" aria-expanded="false"><span class="bu-nt"><span class="bu-n1">' + esc(L('අලුත් දේ', "What's new")) + '</span>' +
@@ -2478,8 +2481,10 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
         getJson('app-build.json', 4000)
             .then(local => getJson(VERSION_URL + '?t=' + Date.now(), 8000).then(remote => [local, remote]))
             .then(([local, remote]) => {
-                const info = remote && remote.windows;
-                if (info && info.url && cmpVer(info.version, local.version) > 0) show(info, local.version);
+                // app-build.json හි platform: 'mac' නම් app-version.json හි mac කොටස, නැත්නම් windows
+                const isMac = !!(local && local.platform === 'mac');
+                const info = remote && remote[isMac ? 'mac' : 'windows'];
+                if (info && info.url && cmpVer(info.version, local.version) > 0) show(info, local.version, isMac);
             })
             .catch(err => console.warn('App update check skipped:', err && err.message ? err.message : err));
     }

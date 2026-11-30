@@ -742,12 +742,29 @@ window.ZH_INFO_HTML = `
         </div>
       </div>
       <div class="platform-card">
-        <h3>🍎 iPhone / Mac OS 版</h3>
+        <h3>🍎 iPhone / iPad 版</h3>
         <p>在 Safari 浏览器中打开此网址，然后选择 分享 → <em>“添加到主屏幕”</em>。</p>
         <div class="link-row">
           <a class="platform-btn" href="https://buddhist-era.vercel.app" target="_blank" rel="noopener noreferrer">buddhist-era.vercel.app</a>
           <button class="copy-btn" onclick="copyLink('https://buddhist-era.vercel.app', this)" aria-label="复制链接">📋</button>
         </div>
+      </div>
+      <div class="platform-card mac-card">
+        <h3>💻 Mac 版</h3>
+        <p>下载 Mac 应用（.dmg）并安装（无网络也可使用）。适用于 Intel 和 Apple Silicon（M1–M4）Mac；需要 macOS 10.15 或更高版本。</p>
+        <a class="platform-btn" data-mac-dl href="https://github.com/buddhistera/B.C./releases" target="_blank" rel="noopener noreferrer" style="display:none">⬇️ 下载 Mac 应用</a>
+        <p class="platform-alt" data-mac-soon>Mac 应用即将推出。</p>
+        <details class="mac-steps" style="margin-top:10px;text-align:left;line-height:1.6">
+          <summary style="cursor:pointer;font-weight:600">在 Mac 上安装的方法</summary>
+          <ol style="margin:8px 0;padding-left:22px">
+            <li style="margin-bottom:6px">打开下载的 <b>.dmg</b> 文件，将应用图标拖到 <b>Applications</b>（应用程序）文件夹。</li>
+            <li style="margin-bottom:6px">从“应用程序”打开应用。如出现 <i>“Apple could not verify…”</i>，请点按 <b>Done</b>（完成）。</li>
+            <li style="margin-bottom:6px">前往 <b>System Settings → Privacy &amp; Security</b>（系统设置 → 隐私与安全性），向下滚动并点按 <b>Open Anyway</b>（仍要打开），输入密码后再次点按 <b>Open Anyway</b>。</li>
+            <li style="margin-bottom:6px">macOS 14（Sonoma）或更早版本：按住 Control 点按图标，选择 <b>Open</b>（打开）→ <b>Open</b>。</li>
+          </ol>
+          <p class="platform-alt">只需在首次打开以及安装新版本后执行，因为此应用未经 Apple 公证（notarize）。</p>
+          <p class="platform-alt">如出现 <i>“is damaged and can’t be opened”</i>，请在“终端”中运行：<br><code style="user-select:all;font-size:.9em">xattr -cr "/Applications/Buddhist Era.app"</code></p>
+        </details>
       </div>
     </div>
 
