@@ -133,10 +133,12 @@ function locErr(err) {
   setStat(m);
 }
 async function revName() { // BigDataCloud first (as location.js), OpenStreetMap as a fallback
-  var l = loc(); if (!l.ok || !navigator.onLine) return; var lang = typeof currentLang !== 'undefined' ? currentLang : (en() ? 'en' : 'si'), nm = '';
+  var l = loc(); if (!l.ok || !navigator.onLine) return;
+  // නගරයේ නම සඳහා පමණි: ඛණ්ඩාංක දශමස්ථාන 2කට (කි.මී. 1ක් පමණ) වට කර යවයි — නිවැරදි ස්ථානය ඇප් එකෙන් පිටතට නොයයි
+  var qa = Math.round(l.lat * 100) / 100, qo = Math.round(l.lng * 100) / 100; var lang = typeof currentLang !== 'undefined' ? currentLang : (en() ? 'en' : 'si'), nm = '';
   async function tryGet(url) { var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 7000); try { var r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } }
-  try { var j = await tryGet('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + l.lat + '&longitude=' + l.lng + '&localityLanguage=' + lang); nm = j.city || j.locality || j.principalSubdivision || ''; } catch (e) {}
-  if (!nm) { try { var k = await tryGet('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&addressdetails=1&accept-language=' + (lang === 'en' ? 'en' : lang + ',en') + '&lat=' + l.lat + '&lon=' + l.lng); var a = k.address || {}; nm = a.city || a.town || a.village || a.suburb || a.county || ''; } catch (e) {} }
+  try { var j = await tryGet('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + qa + '&longitude=' + qo + '&localityLanguage=' + lang); nm = j.city || j.locality || j.principalSubdivision || ''; } catch (e) {}
+  if (!nm) { try { var k = await tryGet('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&addressdetails=1&accept-language=' + (lang === 'en' ? 'en' : lang + ',en') + '&lat=' + qa + '&lon=' + qo); var a = k.address || {}; nm = a.city || a.town || a.village || a.suburb || a.county || ''; } catch (e) {} }
   if (!nm) return; LS.setItem('userLocName', nm);
   var ls = $('locationStatus'); if (ls) ls.innerHTML = (en() ? '📍 ' + TT('Location') + ': ' : '📍 ස්ථානය: ') + '<b>' + es(nm) + '</b><br><span class="loc-coords">(' + l.lat.toFixed(4) + '°, ' + l.lng.toFixed(4) + '°)</span>';
   if (P && P.open) setStat();
@@ -149,7 +151,7 @@ async function fetchLoc() {
     try { if (navigator.permissions && navigator.permissions.query) { var pm = await navigator.permissions.query({ name: 'geolocation' }); if (pm.state === 'denied') { locErr({ code: 1 }); return; } } } catch (e) {}
     var pos;
     try { pos = await once({ enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }, 33000); }
-    catch (e1) { if (e1 && e1.code === 1) throw e1; setStat(tr('GPS මගින් සොයමින් පවතී (තත්පර 30ක් පමණ ගත විය හැක)...', 'Trying GPS (may take up to 30 seconds)...')); pos = await once({ enableHighAccuracy: true, timeout: 30000, maximumAge: 0 }, 55000); }
+    catch (e1) { if (e1 && e1.code === 1) throw e1; setStat(tr('GPS මගින් සොයමින් පවතී (තත්පර 30ක් පමණ ගත විය හැක)...', 'Trying GPS (may take up to 30 seconds)...')); pos = await once({ enableHighAccuracy: !(typeof isNativeApp === 'function' && isNativeApp()),   /* Android ඇප් එක ආසන්න ස්ථානය පමණක් ඉල්ලයි → GPS නොඉල්ලයි */ timeout: 30000, maximumAge: 0 }, 55000); }
     var la = pos.coords.latitude, lo = pos.coords.longitude; setGlobals(la, lo); LS.setItem('userLat', la); LS.setItem('userLng', lo); LS.removeItem('userLocName');
     if (P) { P.tmp = false; P.rv = true; } try { if (typeof showCoordinatesOnly === 'function') showCoordinatesOnly($('locationStatus')); } catch (e) {}
     if (typeof updateSunTimes === 'function') { try { updateSunTimes(); } catch (e) {} } if (P && P.open) { setStat(); refresh(); } revName();

@@ -19,6 +19,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppBarsPlugin.class);          // ඉහළ / පහළ තීරු වර්ණය (script.js → syncAppBars)
         super.onCreate(savedInstanceState);
+        // ස්ථානය: ආසන්න ස්ථානය (COARSE) පමණක් ඉල්ලයි — CoarseLocationChromeClient.java බලන්න
+        if (bridge != null && bridge.getWebView() != null) bridge.getWebView().setWebChromeClient(new CoarseLocationChromeClient(bridge));
         AppBarsPlugin.apply(this, AppBarsPlugin.LIGHT, false);   // ආරම්භයේ: ඇප් එකේ ක්‍රීම් වර්ණය
         try { updateManager = AppUpdateManagerFactory.create(this); } catch (Exception e) { updateManager = null; }
     }

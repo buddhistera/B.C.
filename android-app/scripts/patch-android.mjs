@@ -1,5 +1,5 @@
 // `npx cap add android` මගින් සාදන Android project එකට අපගේ සැකසුම් යොදයි:
-//  • අයිකන / ආරම්භක තිරය (resources/res)   • ස්ථාන (GPS) අවසර   • versionCode / versionName
+//  • අයිකන / ආරම්භක තිරය (resources/res)   • ආසන්න ස්ථාන අවසරය (COARSE පමණි)   • versionCode / versionName
 //  • GitHub Secrets හි keystore එක ඇත්නම් release signing   • Play In-App Updates
 import { readFileSync, writeFileSync, cpSync, readdirSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -21,14 +21,18 @@ cpSync(resolve(here, '..', 'resources', 'res'), resDir, { recursive: true });
 // 1b) ස්වදේශීය (Java) කේතය: MainActivity + AppBars plugin (තීරු වර්ණය)
 const javaDir = join(appDir, 'src', 'main', 'java', 'app', 'vercel', 'buddhist_era', 'twa');
 must(existsSync(join(javaDir, 'MainActivity.java')), 'MainActivity.java not found in ' + javaDir);
-for (const f of ['MainActivity.java', 'AppBarsPlugin.java']) cpSync(resolve(here, '..', 'native', f), join(javaDir, f));
+for (const f of ['MainActivity.java', 'AppBarsPlugin.java', 'CoarseLocationChromeClient.java']) cpSync(resolve(here, '..', 'native', f), join(javaDir, f));
 
-// 2) AndroidManifest: ස්ථාන අවසර (sunpage.js → navigator.geolocation)
+// 2) AndroidManifest: ආසන්න ස්ථාන අවසරය පමණි (sunpage.js → navigator.geolocation)
+//    ACCESS_FINE_LOCATION (නිවැරදි ස්ථානය) හිතාමතාම නැත: Google Play නීතිය අනුව එය ඉල්ලන ඇප් Play Console හි
+//    ප්‍රකාශනයක් කළ යුතුය (2027-01-27 සිට). වෙනත් library එකකින් එය එක් වුවද tools:node="remove" මගින් ඉවත් කරයි.
 const mf = join(appDir, 'src', 'main', 'AndroidManifest.xml');
 let m = readFileSync(mf, 'utf8');
-for (const p of ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION']) {
-  if (!m.includes('android.permission.' + p)) m = m.replace(/(<application\b)/, `<uses-permission android:name="android.permission.${p}" />\n    $1`);
-}
+if (!m.includes('xmlns:tools=')) m = m.replace(/<manifest\b/, '<manifest xmlns:tools="http://schemas.android.com/tools"');
+m = m.replace(/\s*<uses-permission[^>]*android\.permission\.ACCESS_FINE_LOCATION[^>]*\/>/g, '');
+if (!m.includes('android.permission.ACCESS_COARSE_LOCATION')) m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    $1');
+m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />\n    $1');
+must(!/ACCESS_FINE_LOCATION"(?![^>]*tools:node="remove")/.test(m), 'ACCESS_FINE_LOCATION still requested');
 writeFileSync(mf, m);
 
 // 3) app/build.gradle: අනුවාදය + signing
