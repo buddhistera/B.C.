@@ -26,7 +26,7 @@ import org.json.JSONObject;
  *   openNotificationSettings()  — ඇප් එකේ දැනුම්දීම් සැකසුම
  *   schedule({ items, channelName, channelDesc })  — ඉදිරි සිහි කැඳවීම් ලැයිස්තුව
  *   test({ title, body, sound }) — දැන්ම එක් දැනුම්දීමක්
- *   previewSound({ sound, repeat }) / stopPreview() — ශබ්දය අසා බැලීම (දැනුම්දීම් ශබ්ද මට්ටමෙන්)
+ *   previewSound({ sound }) / stopPreview() — ශබ්දය අසා බැලීම (දැනුම්දීම් ශබ්ද මට්ටමෙන්)
  *   setWidgetData({ data, style }) — widget දත්ත (JSON පෙළ) හා පෙනුම
  *   pinWidget({ kind })         — "මුල් තිරයට එක් කරන්න" (Android 8+, launcher සහාය දක්වන්නේ නම්)
  */
@@ -49,7 +49,6 @@ public class RemindersPlugin extends Plugin {
         r.put("pinSupported", WidgetCore.pinSupported(c));
         r.put("widgets", WidgetCore.counts(c));
         r.put("sound", ReminderCore.sound(c));
-        r.put("repeat", ReminderCore.repeat(c));
         return r;
     }
 
@@ -104,7 +103,6 @@ public class RemindersPlugin extends Plugin {
     public void schedule(PluginCall call) {
         Context c = getContext();
         ReminderCore.setSound(c, call.getString("sound"));
-        ReminderCore.setRepeat(c, call.getInt("repeat", ReminderCore.repeat(c)));
         ReminderCore.ensureChannel(c, call.getString("channelName"), call.getString("channelDesc"));
         JSArray in = call.getArray("items", new JSArray());
         JSONArray clean = new JSONArray();
@@ -131,7 +129,7 @@ public class RemindersPlugin extends Plugin {
 
     @PluginMethod
     public void previewSound(PluginCall call) {
-        ReminderCore.playPreview(getContext(), call.getString("sound", "ting"), call.getInt("repeat", 1));
+        ReminderCore.playPreview(getContext(), call.getString("sound", "ting"));
         call.resolve();
     }
 
