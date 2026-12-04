@@ -24,8 +24,8 @@ const CORE_FILES = {
   '/': '2ed6b2582f',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '033fab1213',
-  '/theme.css': '448ec1646a',
-  '/theme.js': '028179ac61',
+  '/theme.css': '8fc812a463',
+  '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
   '/script.js': '711e5f685c',

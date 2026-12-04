@@ -13,6 +13,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import androidx.core.app.NotificationCompat;
@@ -30,18 +31,43 @@ import org.json.JSONObject;
  *  • AlarmManager එකේ තබන්නේ ඊළඟ එක පමණි; එය නාද වූ විට ඊළඟ එක තබයි (alarm සීමාවක් නැත).
  *  • උපාංගය වසා තිබී එම වේලාව ගෙවී ගියේ නම්: නැවත දැල්වූ විට (BOOT_COMPLETED) පැය 12 ක් ඇතුළත ගෙවුණු
  *    සිහි කැඳවීම් (වර්ගයකට එකක් — අවසාන එක) එවිටම පෙන්වයි.
- *  • ශබ්දය: res/raw/ting.ogg (කුඩා සීනුවක් එක් වරක්). Sound off නම් vibrate (Android පද්ධතියම තීරණය කරයි).
+ *  • ශබ්දය: res/raw/be_snd_*.ogg — ඇප් එකේ තෝරාගත් එක (ශබ්දයකට එක් නාලිකාවක්: Android 8+ හි නාලිකාවක ශබ්දය පසුව
+ *    වෙනස් කළ නොහැකි නිසා). උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්ම වාදනය වේ; Sound off නම් vibrate (පද්ධතිය තීරණය කරයි).
  */
 final class ReminderCore {
     private ReminderCore() {}
 
     static final String PREFS = "be_reminders";
     static final String K_ITEMS = "items";
-    static final String CHANNEL = "be_ting_v1";
+    static final String CHANNEL_PREFIX = "be_rem_";
+    static final String[] SOUNDS = { "ting", "notify", "chime", "green", "power" };
     static final String ACTION_FIRE = "app.vercel.buddhist_era.twa.REMINDER_FIRE";
     static final String ACTION_TICK = "app.vercel.buddhist_era.twa.WIDGET_TICK";
     static final long STALE_MS = 12L * 60L * 60L * 1000L;    // වසා තිබූ කාලයේ ගෙවුණු සිහි කැඳවීමක් පෙන්වන උපරිම ප්‍රමාදය
     static final long EARLY_MS = 30L * 1000L;
+    private static MediaPlayer preview;
+
+    /** තෝරා ගැනීමට පෙර අසා බැලීම — දැනුම්දීම් ශබ්ද මට්ටමෙන් (Silent / Vibrate නම් නෑසේ) */
+    static synchronized void playPreview(Context c, String name) {
+        stopPreview();
+        try {
+            MediaPlayer mp = new MediaPlayer();
+            mp.setAudioAttributes(audioAttrs());
+            mp.setDataSource(c, soundUri(c, name));
+            mp.setOnCompletionListener(p -> { synchronized (ReminderCore.class) { if (preview == p) preview = null; } p.release(); });
+            mp.prepare();
+            mp.start();
+            preview = mp;
+        } catch (Exception e) { /* ignore */ }
+    }
+
+    static synchronized void stopPreview() {
+        if (preview == null) return;
+        try { preview.stop(); } catch (Exception ignored) { }
+        try { preview.release(); } catch (Exception ignored) { }
+        preview = null;
+    }
+
     static final long[] VIBRATE = new long[] { 0, 220, 120, 220 };
     static final int TEST_ID = 999999;
 
@@ -54,11 +80,40 @@ final class ReminderCore {
 
     static void saveItems(Context c, JSONArray a) { prefs(c).edit().putString(K_ITEMS, a.toString()).apply(); }
 
-    static Uri soundUri(Context c) {
-        return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + R.raw.ting);
+    static int soundRes(String name) {
+        if ("notify".equals(name)) return R.raw.be_snd_notify;
+        if ("chime".equals(name)) return R.raw.be_snd_chime;
+        if ("green".equals(name)) return R.raw.be_snd_green;
+        if ("power".equals(name)) return R.raw.be_snd_power;
+        return R.raw.be_snd_ting;
     }
 
-    /** නාලිකාව (Android 8+): ශබ්දය හා vibrate පළමු වර සාදන විට පමණක් සැකසේ; නම / විස්තරය සැම විටම යාවත්කාලීන වේ. */
+    static String sound(Context c) {
+        String s = prefs(c).getString("sound", "ting");
+        for (String k : SOUNDS) if (k.equals(s)) return s;
+        return "ting";
+    }
+
+    static void setSound(Context c, String s) {
+        if (s == null) return;
+        for (String k : SOUNDS) if (k.equals(s)) { prefs(c).edit().putString("sound", s).apply(); return; }
+    }
+
+    static String channel(Context c) { return CHANNEL_PREFIX + sound(c); }
+
+    static Uri soundUri(Context c, String name) {
+        return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + soundRes(name));
+    }
+
+    /** දැනුම්දීම් ශබ්ද ප්‍රවාහය (notification stream) — උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටම අනුව */
+    static AudioAttributes audioAttrs() {
+        return new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build();
+    }
+
+    /** නාලිකාව (Android 8+): තෝරාගත් ශබ්දයට එකක්; අනෙක් (පැරණි) නාලිකා ඉවත් කරයි. නම / විස්තරය සැම විටම යාවත්කාලීන වේ. */
     static void ensureChannel(Context c, String name, String desc) {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -68,13 +123,13 @@ final class ReminderCore {
         else p.edit().putString("chName", name).apply();
         if (desc == null) desc = p.getString("chDesc", "");
         else p.edit().putString("chDesc", desc).apply();
-        NotificationChannel ch = new NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_HIGH);
+        String id = channel(c);
+        for (NotificationChannel old : nm.getNotificationChannels()) {
+            if (old.getId().startsWith("be_") && !old.getId().equals(id)) nm.deleteNotificationChannel(old.getId());
+        }
+        NotificationChannel ch = new NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH);
         ch.setDescription(desc);
-        AudioAttributes aa = new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build();
-        ch.setSound(soundUri(c), aa);
+        ch.setSound(soundUri(c, sound(c)), audioAttrs());
         ch.enableVibration(true);
         ch.setVibrationPattern(VIBRATE);
         ch.enableLights(true);
@@ -106,7 +161,7 @@ final class ReminderCore {
     static void show(Context c, int id, String title, String body, long when) {
         if (!canNotify(c)) return;
         ensureChannel(c, null, null);
-        NotificationCompat.Builder b = new NotificationCompat.Builder(c, CHANNEL)
+        NotificationCompat.Builder b = new NotificationCompat.Builder(c, channel(c))
                 .setSmallIcon(R.drawable.ic_stat_be)
                 .setContentTitle(title)
                 .setContentText(body)
@@ -119,7 +174,7 @@ final class ReminderCore {
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setColor(0xFFC08A28)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                .setSound(soundUri(c), AudioManager.STREAM_NOTIFICATION)     // Android 7 (නාලිකා නැති) සඳහා
+                .setSound(soundUri(c, sound(c)), AudioManager.STREAM_NOTIFICATION)     // Android 7 (නාලිකා නැති) සඳහා
                 .setVibrate(VIBRATE);
         try { NotificationManagerCompat.from(c).notify(id, b.build()); } catch (SecurityException e) { /* අවසරය නැත */ }
     }

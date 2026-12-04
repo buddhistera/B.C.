@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- shrinkResources: මෙම සම්පත් ඉවත් නොකරන්න (දැනුම්දීම් ශබ්දය, අයිකනය, widget) -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@raw/ting,@drawable/ic_stat_be,@layout/widget_be,@xml/be_widget_*,@string/be_*" />
+    tools:keep="@raw/be_snd_*,@drawable/ic_stat_be,@layout/widget_be,@xml/be_widget_*,@string/be_*" />

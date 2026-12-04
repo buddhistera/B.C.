@@ -2,6 +2,8 @@ package app.vercel.buddhist_era.twa;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import com.google.android.play.core.appupdate.AppUpdateInfo;
 import com.google.android.play.core.appupdate.AppUpdateManager;
@@ -24,6 +26,19 @@ public class MainActivity extends BridgeActivity {
         if (bridge != null && bridge.getWebView() != null) bridge.getWebView().setWebChromeClient(new CoarseLocationChromeClient(bridge));
         AppBarsPlugin.apply(this, AppBarsPlugin.LIGHT, false);   // ආරම්භයේ: ඇප් එකේ ක්‍රීම් වර්ණය
         try { updateManager = AppUpdateManagerFactory.create(this); } catch (Exception e) { updateManager = null; }
+
+        // පහළ Back බොත්තම: අරුණ / උපෝසථ / සජ්ඣායනා ආදී පිටුවක සිට → ප්‍රධාන පිටුවට (එම පිටු history.pushState යොදන නිසා
+        // WebView හි "ආපසු" පියවරක් ඇත). ප්‍රධාන පිටුවේදී පමණක් ඇප් එකෙන් ඉවත් වේ.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView wv = bridge != null ? bridge.getWebView() : null;
+                if (wv != null && wv.canGoBack()) { wv.goBack(); return; }
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }
+        });
     }
 
     /**

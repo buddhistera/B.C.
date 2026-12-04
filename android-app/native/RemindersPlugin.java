@@ -25,7 +25,8 @@ import org.json.JSONObject;
  *   openExactSettings()         — "Alarms & reminders" සැකසුම (Android 12+)
  *   openNotificationSettings()  — ඇප් එකේ දැනුම්දීම් සැකසුම
  *   schedule({ items, channelName, channelDesc })  — ඉදිරි සිහි කැඳවීම් ලැයිස්තුව
- *   test({ title, body })       — දැන්ම එක් දැනුම්දීමක් (ශබ්දය පරීක්ෂාවට)
+ *   test({ title, body, sound }) — දැන්ම එක් දැනුම්දීමක්
+ *   previewSound({ sound }) / stopPreview() — ශබ්දය අසා බැලීම (දැනුම්දීම් ශබ්ද මට්ටමෙන්)
  *   setWidgetData({ data, style }) — widget දත්ත (JSON පෙළ) හා පෙනුම
  *   pinWidget({ kind })         — "මුල් තිරයට එක් කරන්න" (Android 8+, launcher සහාය දක්වන්නේ නම්)
  */
@@ -47,6 +48,7 @@ public class RemindersPlugin extends Plugin {
         r.put("pending", ReminderCore.items(c).length());
         r.put("pinSupported", WidgetCore.pinSupported(c));
         r.put("widgets", WidgetCore.counts(c));
+        r.put("sound", ReminderCore.sound(c));
         return r;
     }
 
@@ -100,6 +102,7 @@ public class RemindersPlugin extends Plugin {
     @PluginMethod
     public void schedule(PluginCall call) {
         Context c = getContext();
+        ReminderCore.setSound(c, call.getString("sound"));
         ReminderCore.ensureChannel(c, call.getString("channelName"), call.getString("channelDesc"));
         JSArray in = call.getArray("items", new JSArray());
         JSONArray clean = new JSONArray();
@@ -118,9 +121,22 @@ public class RemindersPlugin extends Plugin {
     @PluginMethod
     public void test(PluginCall call) {
         Context c = getContext();
+        ReminderCore.setSound(c, call.getString("sound"));
         ReminderCore.ensureChannel(c, call.getString("channelName"), call.getString("channelDesc"));
         ReminderCore.show(c, ReminderCore.TEST_ID, call.getString("title", "Buddhist Era"), call.getString("body", ""), System.currentTimeMillis());
         call.resolve(state());
+    }
+
+    @PluginMethod
+    public void previewSound(PluginCall call) {
+        ReminderCore.playPreview(getContext(), call.getString("sound", "ting"));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopPreview(PluginCall call) {
+        ReminderCore.stopPreview();
+        call.resolve();
     }
 
     @PluginMethod
