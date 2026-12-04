@@ -20,7 +20,8 @@
   function PL() { return (W.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Reminders) || null; }
 
   var KEY = 'beReminders', DAYS = 60, WDAYS = 370;
-  var DEF = { upoEve: false, upoDay: false, dawn: false, noon: false, dawnOff: 0, noonOff: 0, wStyle: 'auto', sound: 'ting' };
+  var DEF = { upoEve: false, upoDay: false, dawn: false, noon: false, dawnOff: 0, noonOff: 0, wStyle: 'auto', sound: 'ting', repeat: 1 };
+  var REPEATS = [1, 2, 3, 5];          // ReminderCore.REPEATS — be_snd_<id>_x<n>.ogg
   // android-app/resources/res/raw/be_snd_<id>.ogg  (ReminderCore.SOUNDS)
   var SOUNDS = [['ting', 'කුඩා සීනුව (ටිං)', 'Small bell (ting)'], ['notify', 'නිවේදන නාදය', 'Notification tone'],
     ['chime', 'චයිම් නාදය', 'Chime'], ['green', 'Green Patch', 'Green Patch'], ['power', 'Powerhouse', 'Powerhouse']];
@@ -60,9 +61,10 @@
     noExact: ['විනාඩියටම නිවැරදිව ලැබීමට "Alarms & reminders" (එලාම් හා සිහි කැඳවීම්) අවසරය දෙන්න — නැත්නම් විනාඩි කිහිපයක් ප්‍රමාද විය හැක.', 'For on-the-minute reminders allow "Alarms & reminders" — otherwise they may arrive a few minutes late.'],
     exactBtn: ['අවසරය දෙන්න', 'Allow'],
     hSound: ['ශබ්දය තෝරන්න', 'Choose the sound'], play: ['අසන්න', 'Play'],
+    rep: ['ඇසෙන වාර ගණන', 'Times it rings'],
     soundNote: ['ඔබා අසා බලන්න — උපාංගයේ දැනුම්දීම් (notification) ශබ්ද මට්ටමෙන් වාදනය වේ.', 'Tap to listen — plays at your phone\'s notification volume.'],
-    note: ['ශබ්දය ක්‍රියාත්මක නම් තෝරාගත් ශබ්දය එක් වරක් නාද වේ (දුරකථනයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්); Silent / Vibrate නම් කම්පනය වේ. උපාංගය වසා තිබූ කාලයේ වේලාව ගෙවුණේ නම්, නැවත දැල්වූ විට (පැය 12 ක් ඇතුළත) සිහි කැඳවීම පෙන්වයි. ඉදිරි දින 60 සඳහා සැකසේ — ඇප් එක විවෘත කරන විට නැවත අලුත් වේ.',
-           'The chosen sound plays once at your notification volume; on Silent / Vibrate the phone vibrates. If the phone was off at the time, the reminder appears when it is switched on again (within 12 hours). Set 60 days ahead — renewed each time you open the app.'],
+    note: ['ශබ්දය ක්‍රියාත්මක නම් තෝරාගත් ශබ්දය තෝරාගත් වාර ගණනක් නාද වේ (දුරකථනයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්); Silent / Vibrate නම් කම්පනය වේ. උපාංගය වසා තිබූ කාලයේ වේලාව ගෙවුණේ නම්, නැවත දැල්වූ විට (පැය 12 ක් ඇතුළත) සිහි කැඳවීම පෙන්වයි. ඉදිරි දින 60 සඳහා සැකසේ — ඇප් එක විවෘත කරන විට නැවත අලුත් වේ.',
+           'The chosen sound plays the chosen number of times at your notification volume; on Silent / Vibrate the phone vibrates. If the phone was off at the time, the reminder appears when it is switched on again (within 12 hours). Set 60 days ahead — renewed each time you open the app.'],
     wCal: ['මාසික දින දර්ශනය', 'Monthly calendar'], wCalD: ['පසළොස්වක (කහ) හා අමාවක (කළු) උපෝසථ දින, අද දිනය', 'Full-moon (yellow) and new-moon (black) Uposatha days, today'],
     wEra: ['බුද්ධ වර්ෂය', 'Buddhist Era'], wEraD: ['වර්ෂය, මාසය, දිනය සහ අතික්කන්ත / අවසිට්ඨ — කුඩාවට', 'Year, month, day with Atikkanta / Avasiṭṭha — compact'],
     wCombo: ['දින දර්ශනය + බුද්ධ වර්ෂය', 'Calendar + Buddhist Era'], wComboD: ['දෙකම එක widget එකක', 'Both in one widget'],
@@ -193,7 +195,7 @@
     try { jobs.push(pl.setWidgetData({ data: JSON.stringify(widgetData()), style: c.wStyle })); } catch (e) { console.error('widget data', e); }
     try {
       lastKey = ''; var items = itemsFor(c);
-      jobs.push(pl.schedule({ items: items, sound: c.sound, channelName: T('chName'), channelDesc: T('chDesc') }).then(function (s) { lastStatus = s; return s; }));
+      jobs.push(pl.schedule({ items: items, sound: c.sound, repeat: +c.repeat || 1, channelName: T('chName'), channelDesc: T('chDesc') }).then(function (s) { lastStatus = s; return s; }));
       LS.setItem('beRemSync', isoOf(new Date()) + '|' + lang() + '|' + (LS.getItem('userLat') || '') + ',' + (LS.getItem('userLng') || ''));
     } catch (e) { console.error('reminders', e); }
     return Promise.all(jobs).then(function () { return lastStatus; }, function (e) { console.error(e); return lastStatus; });
@@ -225,7 +227,13 @@
     '#remOv .rm-snd{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;font:inherit;font-weight:700;text-align:left;color:inherit;background:transparent;border:0;cursor:pointer}' +
     '#remOv .rm-snd+.rm-snd{border-top:1px solid var(--t-bd,#eed8ab)}#remOv .rm-snd .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--t-bd2,#d7b160);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff}' +
     '#remOv .rm-snd.on .ck{background:var(--t-sw-on,#c08a28);border-color:var(--t-sw-on,#c08a28);color:var(--t-card,#fff)}#remOv .rm-snd .nm{flex:1;min-width:0}' +
-    '#remOv .rm-snd .pl{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;border:1px solid var(--t-bd2,#d7b160);color:var(--t-ac,#8a5a14)}' +
+    '#remOv .rm-snd .pl{flex:none;width:36px;height:36px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:inherit;font-size:.85rem;background:transparent;cursor:pointer;border:1px solid var(--t-bd2,#d7b160);color:var(--t-ac,#8a5a14)}' +
+    '#remOv .rm-cur .pl{background:var(--t-sw-on,#c08a28);border-color:var(--t-sw-on,#c08a28);color:var(--t-card,#fff)}#remOv .rm-snd .cv{flex:none;width:18px;text-align:center;opacity:.7;transition:transform .2s}' +
+    '#remOv .rm-cur.open .cv{transform:rotate(180deg)}#remOv .rm-cur.open{background:var(--t-acs,rgba(192,138,40,.12))}#remOv .rm-snd:not(.rm-cur) .nm{font-weight:600}' +
+    '#remOv .rm-seg{display:flex;border:1px solid var(--t-bd2,#d7b160);border-radius:999px;overflow:hidden;flex:none}' +
+    '#remOv .rm-seg button{font:inherit;font-weight:700;font-size:.9rem;min-width:42px;padding:7px 0;border:0;background:transparent;color:inherit;cursor:pointer}' +
+    '#remOv .rm-seg button+button{border-left:1px solid var(--t-bd2,#d7b160)}#remOv .rm-seg button.on{background:var(--t-sw-on,#c08a28);color:var(--t-card,#fff)}' +
+    '#remOv .rm-rep{border-top:1px solid var(--t-bd,#eed8ab)}' +
     '#remOv .rm-w{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px}#remOv .rm-w .rm-btn{margin-left:auto}#remOv .rm-w+.rm-w{border-top:1px solid var(--t-bd,#eed8ab)}' +
     '#remOv .rm-w .pv{flex:none;width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--t-card,#fff);border:1px solid var(--t-bd,#eed8ab)}' +
     '#remOv .rm-w .lb{flex:1;min-width:0;font-weight:700;line-height:1.35}#remOv .rm-w .lb small{display:block;font-weight:500;opacity:.72;font-size:.76rem;margin-top:2px}' +
@@ -244,6 +252,23 @@
     return '<div class="rm-w"><div class="pv">' + icon + '</div><div class="lb">' + es(T(t)) + '<small>' + es(T(d)) + (n ? ' · ' + es(F(T('placed'), n)) : '') + '</small></div>' +
       (pin ? '<button class="rm-btn ghost" type="button" data-pin="' + kind + '">' + es(T('add')) + '</button>' : '') + '</div>';
   }
+  /* ශබ්දය: තෝරාගත් එක පමණක් පෙනේ; එය ඔබූ විට අනෙක් ශබ්ද පහළට දිගහැරේ (භාෂාව තේරීම මෙන්) */
+  var sndOpen = false;
+  function sndName(id) { for (var i = 0; i < SOUNDS.length; i++) if (SOUNDS[i][0] === id) return tr(SOUNDS[i][1], SOUNDS[i][2]); return id; }
+  function soundHtml(c) {
+    var h = '<div class="rm-snd on rm-cur' + (sndOpen ? ' open' : '') + '" role="button" tabindex="0" data-act="sndToggle" aria-expanded="' + sndOpen + '">' +
+      '<span class="ck">✓</span><span class="nm">' + es(sndName(c.sound)) + '</span>' +
+      '<button type="button" class="pl" data-play="' + c.sound + '" aria-label="' + es(T('play')) + '">▶</button><span class="cv">▾</span></div>';
+    if (sndOpen) SOUNDS.forEach(function (x) {
+      if (x[0] === c.sound) return;
+      h += '<div class="rm-snd" role="button" tabindex="0" data-snd="' + x[0] + '"><span class="ck"></span><span class="nm">' + es(tr(x[1], x[2])) +
+        '</span><span class="pl" aria-hidden="true">▶</span></div>';
+    });
+    h += '<div class="rm-row rm-rep"><div class="lb">' + es(T('rep')) + '</div><div class="rm-seg">';
+    REPEATS.forEach(function (n) { h += '<button type="button" data-rep="' + n + '"' + (+c.repeat === n ? ' class="on"' : '') + '>' + n + '</button>'; });
+    return h + '</div></div>';
+  }
+  function redrawSound() { var b = doc.getElementById('remSnd'); if (b) b.innerHTML = soundHtml(cfg()); }
   function nextText(items) {
     if (!items || !items.length) return T('none');
     var n = items[0], d = new Date(n.at), t0 = new Date(); t0.setHours(0, 0, 0, 0);
@@ -265,13 +290,7 @@
     if (!hasLoc()) h += '<div class="rm-info">📍 ' + es(T('colombo')) + '</div>';
     else h += '<div class="rm-info">📍 ' + es(T('loc')) + ': ' + es(LS.getItem('userLocName') || (parseFloat(LS.getItem('userLat')).toFixed(3) + '°, ' + parseFloat(LS.getItem('userLng')).toFixed(3) + '°')) + '</div>';
     h += '<div class="rm-info">' + es(T('note')) + '</div>';
-    h += '<h3>' + es(T('hSound')) + '</h3><div class="rm-card">';
-    SOUNDS.forEach(function (x) {
-      var on = c.sound === x[0];
-      h += '<button type="button" class="rm-snd' + (on ? ' on' : '') + '" data-snd="' + x[0] + '"><span class="ck">' + (on ? '✓' : '') + '</span><span class="nm">' +
-        es(tr(x[1], x[2])) + '</span><span class="pl" aria-label="' + es(T('play')) + '">▶</span></button>';
-    });
-    h += '</div><div class="rm-info">' + es(T('soundNote')) + '</div>';
+    h += '<h3>' + es(T('hSound')) + '</h3><div class="rm-card" id="remSnd">' + soundHtml(c) + '</div><div class="rm-info">' + es(T('soundNote')) + '</div>';
     h += '<h3>' + es(T('hWid')) + '</h3><div class="rm-card">' +
       wRow('calendar', '📅', 'wCal', 'wCalD', wc.calendar, pin) + wRow('era', '☸️', 'wEra', 'wEraD', wc.era, pin) + wRow('combo', '🗓️', 'wCombo', 'wComboD', wc.combo, pin) + '</div>';
     if (!pin) h += '<div class="rm-info">' + es(T('howAdd')) + '</div>';
@@ -307,15 +326,22 @@
       else if (t.getAttribute('data-off')) { c[t.getAttribute('data-off')] = +t.value; save(c); apply(false); }
     });
     OV.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('button') : null, pl = PL(); if (!t || !pl) return;
-      var act = t.getAttribute('data-act'), pin = t.getAttribute('data-pin'), sty = t.getAttribute('data-style'), snd = t.getAttribute('data-snd');
+      var t = e.target.closest ? e.target.closest('button,[role="button"]') : null, pl = PL(); if (!t || !pl) return;
+      var act = t.getAttribute('data-act'), pin = t.getAttribute('data-pin'), sty = t.getAttribute('data-style'), snd = t.getAttribute('data-snd'),
+          play = t.getAttribute('data-play'), rep = t.getAttribute('data-rep');
       if (act === 'perm') pl.requestPermission().then(function (s) { if (s && !s.notifications) pl.openNotificationSettings(); refresh(); syncNow(); });
       else if (act === 'exact') pl.openExactSettings();
-      else if (snd) {                       // තෝරා අසා බැලීම
-        var cs = cfg(), changed = cs.sound !== snd; cs.sound = snd; save(cs);
-        try { pl.previewSound({ sound: snd }); } catch (x) {}
-        [].forEach.call(OV.querySelectorAll('.rm-snd'), function (b) { var o = b.getAttribute('data-snd') === snd; b.classList.toggle('on', o); b.querySelector('.ck').textContent = o ? '✓' : ''; });
-        if (changed) syncNow();
+      else if (act === 'sndToggle') { sndOpen = !sndOpen; redrawSound(); }
+      else if (play) { try { pl.previewSound({ sound: play, repeat: +cfg().repeat || 1 }); } catch (x) {} }
+      else if (snd) {                       // තෝරා අසා බැලීම — තෝරාගත් එක ඉහළට, ලැයිස්තුව විවෘතව පවතී
+        var cs = cfg(); cs.sound = snd; save(cs);
+        try { pl.previewSound({ sound: snd, repeat: +cs.repeat || 1 }); } catch (x) {}
+        redrawSound(); syncNow();
+      }
+      else if (rep) {                       // ඇසෙන වාර ගණන
+        var cr = cfg(); cr.repeat = +rep; save(cr);
+        try { pl.previewSound({ sound: cr.sound, repeat: cr.repeat }); } catch (x) {}
+        redrawSound(); syncNow();
       }
       else if (pin) pl.pinWidget({ kind: pin }).then(function () { syncNow(); setTimeout(refresh, 4000); });
       else if (sty) { var c = cfg(); c.wStyle = sty; save(c); syncNow().then(refresh); }
@@ -323,7 +349,7 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && OV.classList.contains('on')) close(); });
     W.addEventListener('popstate', function () { if (pushed) { pushed = false; hide(); } });
   }
-  function hide() { if (OV) OV.classList.remove('on'); var pl = PL(); if (pl && pl.stopPreview) { try { pl.stopPreview(); } catch (e) {} } }
+  function hide() { sndOpen = false; if (OV) OV.classList.remove('on'); var pl = PL(); if (pl && pl.stopPreview) { try { pl.stopPreview(); } catch (e) {} } }
   function close() { if (pushed) history.back(); else hide(); }
   W.openReminders = function () {
     if (!OV) build();

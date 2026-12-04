@@ -31,7 +31,8 @@ import org.json.JSONObject;
  *  • AlarmManager එකේ තබන්නේ ඊළඟ එක පමණි; එය නාද වූ විට ඊළඟ එක තබයි (alarm සීමාවක් නැත).
  *  • උපාංගය වසා තිබී එම වේලාව ගෙවී ගියේ නම්: නැවත දැල්වූ විට (BOOT_COMPLETED) පැය 12 ක් ඇතුළත ගෙවුණු
  *    සිහි කැඳවීම් (වර්ගයකට එකක් — අවසාන එක) එවිටම පෙන්වයි.
- *  • ශබ්දය: res/raw/be_snd_*.ogg — ඇප් එකේ තෝරාගත් එක (ශබ්දයකට එක් නාලිකාවක්: Android 8+ හි නාලිකාවක ශබ්දය පසුව
+ *  • ශබ්දය: res/raw/be_snd_<නම>[_x2|_x3|_x5].ogg — තෝරාගත් ශබ්දය, තෝරාගත් වාර ගණනක් (1/2/3/5) පිට පිට නාද වන ගොනුව
+ *    (ශබ්දය + වාර ගණනට එක් නාලිකාවක්: Android 8+ හි නාලිකාවක ශබ්දය පසුව
  *    වෙනස් කළ නොහැකි නිසා). උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්ම වාදනය වේ; Sound off නම් vibrate (පද්ධතිය තීරණය කරයි).
  */
 final class ReminderCore {
@@ -48,12 +49,12 @@ final class ReminderCore {
     private static MediaPlayer preview;
 
     /** තෝරා ගැනීමට පෙර අසා බැලීම — දැනුම්දීම් ශබ්ද මට්ටමෙන් (Silent / Vibrate නම් නෑසේ) */
-    static synchronized void playPreview(Context c, String name) {
+    static synchronized void playPreview(Context c, String name, int times) {
         stopPreview();
         try {
             MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(audioAttrs());
-            mp.setDataSource(c, soundUri(c, name));
+            mp.setDataSource(c, soundUri(c, name, times));
             mp.setOnCompletionListener(p -> { synchronized (ReminderCore.class) { if (preview == p) preview = null; } p.release(); });
             mp.prepare();
             mp.start();
@@ -80,12 +81,23 @@ final class ReminderCore {
 
     static void saveItems(Context c, JSONArray a) { prefs(c).edit().putString(K_ITEMS, a.toString()).apply(); }
 
-    static int soundRes(String name) {
-        if ("notify".equals(name)) return R.raw.be_snd_notify;
-        if ("chime".equals(name)) return R.raw.be_snd_chime;
-        if ("green".equals(name)) return R.raw.be_snd_green;
-        if ("power".equals(name)) return R.raw.be_snd_power;
-        return R.raw.be_snd_ting;
+    static final int[] REPEATS = { 1, 2, 3, 5 };
+
+    /** be_snd_<නම> (1 වරක්) / be_snd_<නම>_x<n> — සියල්ල res/raw/be_keep.xml මගින් R8 ඉවත් කිරීමෙන් රැකේ */
+    static int soundRes(Context c, String name, int times) {
+        String res = "be_snd_" + name + (times > 1 ? "_x" + times : "");
+        int id = c.getResources().getIdentifier(res, "raw", c.getPackageName());
+        return id != 0 ? id : R.raw.be_snd_ting;
+    }
+
+    static int repeat(Context c) {
+        int n = prefs(c).getInt("repeat", 1);
+        for (int k : REPEATS) if (k == n) return n;
+        return 1;
+    }
+
+    static void setRepeat(Context c, int n) {
+        for (int k : REPEATS) if (k == n) { prefs(c).edit().putInt("repeat", n).apply(); return; }
     }
 
     static String sound(Context c) {
@@ -99,10 +111,10 @@ final class ReminderCore {
         for (String k : SOUNDS) if (k.equals(s)) { prefs(c).edit().putString("sound", s).apply(); return; }
     }
 
-    static String channel(Context c) { return CHANNEL_PREFIX + sound(c); }
+    static String channel(Context c) { return CHANNEL_PREFIX + sound(c) + "_" + repeat(c); }
 
-    static Uri soundUri(Context c, String name) {
-        return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + soundRes(name));
+    static Uri soundUri(Context c, String name, int times) {
+        return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + soundRes(c, name, times));
     }
 
     /** දැනුම්දීම් ශබ්ද ප්‍රවාහය (notification stream) — උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටම අනුව */
@@ -129,7 +141,7 @@ final class ReminderCore {
         }
         NotificationChannel ch = new NotificationChannel(id, name, NotificationManager.IMPORTANCE_HIGH);
         ch.setDescription(desc);
-        ch.setSound(soundUri(c, sound(c)), audioAttrs());
+        ch.setSound(soundUri(c, sound(c), repeat(c)), audioAttrs());
         ch.enableVibration(true);
         ch.setVibrationPattern(VIBRATE);
         ch.enableLights(true);
@@ -174,7 +186,7 @@ final class ReminderCore {
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setColor(0xFFC08A28)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                .setSound(soundUri(c, sound(c)), AudioManager.STREAM_NOTIFICATION)     // Android 7 (නාලිකා නැති) සඳහා
+                .setSound(soundUri(c, sound(c), repeat(c)), AudioManager.STREAM_NOTIFICATION)     // Android 7 (නාලිකා නැති) සඳහා
                 .setVibrate(VIBRATE);
         try { NotificationManagerCompat.from(c).notify(id, b.build()); } catch (SecurityException e) { /* අවසරය නැත */ }
     }
