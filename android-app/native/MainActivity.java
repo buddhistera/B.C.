@@ -18,6 +18,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppBarsPlugin.class);          // ඉහළ / පහළ තීරු වර්ණය (script.js → syncAppBars)
+        registerPlugin(RemindersPlugin.class);        // උපෝසථ / අරුණ / මධ්‍යහ්න සිහි කැඳවීම් සහ widget (reminders.js)
         super.onCreate(savedInstanceState);
         // ස්ථානය: ආසන්න ස්ථානය (COARSE) පමණක් ඉල්ලයි — CoarseLocationChromeClient.java බලන්න
         if (bridge != null && bridge.getWebView() != null) bridge.getWebView().setWebChromeClient(new CoarseLocationChromeClient(bridge));

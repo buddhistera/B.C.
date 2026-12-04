@@ -109,6 +109,8 @@
     catch (e) { return ['S', 'M', 'T', 'W', 'T', 'F', 'S']; }
   }
   function yearText(y) { return lang() === 'zh' ? y + '年' : String(y); }
+  // Android ඇප් එකේ මුල් තිරයේ widget සඳහා මාස / දින නම් (reminders.js)
+  W.calNames = function () { var m = []; for (var i = 0; i < 12; i++) m.push(monName(2000, i)); return { mon: m, wd: wdNames().slice() }; };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---- පෝය දින: { 'YYYY-MM-DD': 'full' | 'new' } (වර්ෂයකට, කලාපයට අනුව cache) ---- */

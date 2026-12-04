@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="be_w_cal">උපෝසථ දින දර්ශනය</string>
+    <string name="be_w_cal_d">පසළොස්වක හා අමාවක උපෝසථ දින සහිත මාසික දින දර්ශනය</string>
+    <string name="be_w_era">බුද්ධ වර්ෂය</string>
+    <string name="be_w_era_d">බුද්ධ වර්ෂය, මාසය, දිනය සහ අතික්කන්ත / අවසිට්ඨ</string>
+    <string name="be_w_combo">දින දර්ශනය + බුද්ධ වර්ෂය</string>
+    <string name="be_w_combo_d">මාසික උපෝසථ දින දර්ශනය සහ බුද්ධ වර්ෂය එකට</string>
+</resources>

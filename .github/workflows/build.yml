@@ -122,7 +122,7 @@ jobs:
 
       # signed build එකක් සාර්ථක වූ පසු: අනුවාද අංකය main හි app-version.json හි සටහන් කරයි (ඊළඟ build එක +1)
       - name: Record version in app-version.json
-        if: github.event_name == 'workflow_dispatch' && env.KS_FILE != ''
+        if: github.event_name == 'workflow_dispatch' && env.KS_FILE != '' && github.ref == 'refs/heads/main'   # පරීක්ෂණ branch build අංකය නොගනී
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
