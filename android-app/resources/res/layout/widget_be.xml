@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buddhist Era widget (WidgetCore.java). රූපය සම්පූර්ණයෙන්ම Canvas මගින් අඳියි.
+     w_img = ආලෝක රූපය, w_img_n = අඳුරු රූපය — "ස්වයංක්‍රීය" පෙනුමේදී layout-night/ මගින් පද්ධතියේ අඳුරු තිරයට මාරු වේ.
+     w_nav = දින දර්ශනයේ ‹ මාසය › ඔබන ප්‍රදේශ (උස WidgetCore.NAV_DP = 40dp). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/w_img"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="visible"
+        android:contentDescription="@string/be_w_era" />
+
+    <ImageView
+        android:id="@+id/w_img_n"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        android:contentDescription="@string/be_w_era" />
+
+    <LinearLayout
+        android:id="@+id/w_nav"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/w_prev"
+            android:layout_width="56dp"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/w_title"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <FrameLayout
+            android:id="@+id/w_next"
+            android:layout_width="56dp"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+</FrameLayout>

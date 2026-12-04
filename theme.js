@@ -19,7 +19,7 @@
     { id: 'yellow',    dark: 0, sw: '#f3dc6b',           meta: '#fffbe6', n: { si: 'ලා කහ',     en: 'Light yellow', hi: 'हल्का पीला',  my: 'အဝါဖျော့',      th: 'เหลืองอ่อน', zh: '浅黄', vi: 'Vàng nhạt' } },
     { id: 'lightblue', dark: 0, sw: '#86b8ea',           meta: '#eef5fd', n: { si: 'ලා නිල්',    en: 'Light blue',   hi: 'हल्का नीला',  my: 'အပြာဖျော့',     th: 'ฟ้าอ่อน', zh: '浅蓝', vi: 'Xanh dương nhạt' } },
     { id: 'mint',      dark: 0, sw: '#8fdcbe',           meta: '#eefaf4', n: { si: 'ලා කොළ',    en: 'Mint',         hi: 'मिंट',        my: 'မင့်',           th: 'มินต์', zh: '薄荷绿', vi: 'Xanh bạc hà' } },
-    { id: 'lavender',  dark: 0, sw: '#bba6e6',           meta: '#f5f2fc', n: { si: 'ලා දම්',     en: 'Lavender',     hi: 'लैवेंडर',     my: 'ခရမ်းဖျော့',    th: 'ลาเวนเดอร์', zh: '薰衣草紫', vi: 'Tím oải hương' } },
+    { id: 'sepia',     dark: 0, sw: '#c8a678',           meta: '#f4ecd8', n: { si: 'සේපියා',     en: 'Sepia',        hi: 'सीपिया',      my: 'ဆီပီယာ',         th: 'ซีเปีย', zh: '复古棕', vi: 'Nâu cổ điển' } },
     { id: 'forest',    dark: 0, sw: '#1f5a3a', deep: 1,  meta: '#1b4d33', n: { si: 'තද කොළ',    en: 'Forest',       hi: 'वन हरा',      my: 'တောစိမ်း',      th: 'เขียวป่า', zh: '森林绿', vi: 'Xanh lá rừng' } },
     { id: 'lotus',     dark: 0, sw: '#952141', deep: 1,  meta: '#86183a', n: { si: 'නෙළුම්',    en: 'Lotus',        hi: 'कमल',         my: 'ကြာ',            th: 'บัว', zh: '莲花红', vi: 'Đỏ sen' } },
     { id: 'rose',      dark: 0, sw: '#ff005f', bright: 1, meta: '#ff005f', n: { si: 'රෝස',       en: 'Rose',         hi: 'गुलाबी',      my: 'ပန်းရောင်',      th: 'ชมพู', zh: '玫瑰红', vi: 'Hồng' } },
@@ -27,7 +27,7 @@
     { id: 'olive',     dark: 0, sw: '#b2ac11', bright: 1, meta: '#b2ac11', n: { si: 'ඔලිව්',      en: 'Olive',        hi: 'जैतूनी',      my: 'သံလွင်ရောင်',    th: 'เขียวมะกอก', zh: '橄榄绿', vi: 'Ô liu' } },
     { id: 'coral',     dark: 0, sw: '#ffafa8', bright: 1, meta: '#ffafa8', n: { si: 'කොරල්',      en: 'Coral',        hi: 'मूंगा',       my: 'သန္တာ',           th: 'ปะการัง', zh: '珊瑚色', vi: 'San hô' } },
     { id: 'seafoam',   dark: 0, sw: '#b0ebd2', bright: 1, meta: '#b0ebd2', n: { si: 'මුහුදු පෙණ', en: 'Seafoam',      hi: 'समुद्री झाग', my: 'ပင်လယ်အမြှုပ်',  th: 'ฟองทะเล', zh: '海沫绿', vi: 'Xanh bọt biển' } },
-    { id: 'dark',      dark: 1, sw: ['#0b1510', '#4fc796'], meta: '#06100c', n: { si: 'අඳුරු',     en: 'Dark',         hi: 'डार्क',       my: 'အမှောင်',        th: 'มืด', zh: '深色', vi: 'Tối' } },
+    { id: 'dark',      dark: 1, sw: ['#000000', '#ffffff'], meta: '#000000', n: { si: 'කළු සුදු',   en: 'Black & white', hi: 'काला-सफ़ेद', my: 'အဖြူအမည်း',     th: 'ขาวดำ', zh: '黑白', vi: 'Đen trắng' } },
     { id: 'midnight',  dark: 1, sw: ['#0b1030', '#e6c260'], meta: '#0b1030', n: { si: 'රාත්‍රී නිල්', en: 'Midnight',     hi: 'मध्यरात्रि',  my: 'သန်းခေါင်',      th: 'เที่ยงคืน', zh: '午夜蓝', vi: 'Nửa đêm' } },
     { id: 'charcoal',  dark: 1, sw: ['#000000', '#d97757'], meta: '#000000', n: { si: 'කළු',        en: 'Black',        hi: 'काला',        my: 'အနက်',           th: 'ดำ', zh: '纯黑', vi: 'Đen' } }
   ];
@@ -158,8 +158,9 @@
   applyFont();
 
   /* ---------------- තේමාව තීරණය / යෙදීම ---------------- */
+  var RENAMED = { lavender: 'sepia' };   // ඉවත් කළ තේමා → ඒ වෙනුවට එක් කළ තේමාව
   function initialId() {
-    var id = read('appTheme');
+    var id = read('appTheme'); if (RENAMED[id]) id = RENAMED[id];
     if (BY[id]) return id;
     return read('theme') === 'dark' ? DEFAULT_DARK : DEFAULT_LIGHT;   // පැරණි අඳුරු/ආලෝකමත් තේරීම
   }
@@ -209,7 +210,7 @@
     applyBody: applyBody,
     // ආලෝකමත් ↔ අඳුරු මාරුව (පැරණි toggleDarkMode සඳහා): අවසන් වරට තෝරාගත් ලා / අඳුරු තේමාවට
     toggle: function () {
-      if (BY[cur].dark) { var l = read('lastLightTheme'); set(BY[l] && !BY[l].dark ? l : DEFAULT_LIGHT); }
+      if (BY[cur].dark) { var l = read('lastLightTheme'); if (RENAMED[l]) l = RENAMED[l]; set(BY[l] && !BY[l].dark ? l : DEFAULT_LIGHT); }
       else { var d = read('lastDarkTheme'); set(BY[d] && BY[d].dark ? d : DEFAULT_DARK); }
     }
   };

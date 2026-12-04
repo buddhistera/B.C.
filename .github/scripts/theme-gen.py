@@ -42,7 +42,8 @@ SPEC = {
     'yellow':    dict(kind='light', bg='#fffbe6', ac='#b39012', hl='gold'),
     'lightblue': dict(kind='light', bg='#eef5fd', ac='#3a7fc4'),
     'mint':      dict(kind='light', bg='#eefaf4', ac='#22a06b'),
-    'lavender':  dict(kind='light', bg='#f5f2fc', ac='#7b5cc0'),
+    # සේපියා — පැරණි කඩදාසි වැනි දුඹුරු-කහ පසුබිම, තද දුඹුරු අකුරු (ලා දම් වෙනුවට)
+    'sepia':     dict(kind='light', bg='#f4ecd8', ac='#8a5a2b'),
     'forest':    dict(kind='deep',  bg='#f1f6f1', ac='#2f7d50', deep='#1f5a3a', hl='gold'),
     'lotus':     dict(kind='deep',  bg='#fcf0f3', ac='#b02a4c', deep='#86183a', hl='gold'),
     # දීප්ත පැහැ: chrome = ඔබ දුන් වර්ණයම ; ac = පිටුව තුළ පෙළ / රාමු සඳහා එම වර්ණයේ තද ස්වරය
@@ -51,8 +52,9 @@ SPEC = {
     'olive':     dict(kind='bright', bg='#fbfaea', ac='#8a840c', chrome='#b2ac11'),
     'coral':     dict(kind='bright', bg='#fff5f4', ac='#d0574e', chrome='#ffafa8'),
     'seafoam':   dict(kind='bright', bg='#f0fbf6', ac='#2e9a72', chrome='#b0ebd2'),
-    'dark':      dict(kind='dark',  bg='#040a07', mid='#08160f', top='#133528', card='#0c1f17', ac='#5fd3a0', hl='mint',
-                      tx='#e3f5ec', mu='#8fb5a3'),
+    # කළු සුදු — දුරකථනවල dark mode වල මෙන් කළු පසුබිම, සුදු අකුරු, අළු පැහැ ඉස්මතු (පෙර කොළ-කළු "අඳුරු" වෙනුවට)
+    'dark':      dict(kind='dark',  bg='#000000', mid='#000000', top='#121212', card='#121212', ac='#e0e0e0', hl='ac',
+                      tx='#ffffff', mu='#b3b3b3'),
     'midnight':  dict(kind='dark',  bg='#04061a', mid='#0b1030', top='#1b2554', card='#131a3a', ac='#f2d478', hl='gold',
                       tx='#e8ecf8', mu='#aab3d6', orig=True),
     # කළු — කළු පසුබිම, සුදු අකුරු, තඹ-තැඹිලි ඉස්මතු වර්ණය (Claude ඇප් එකේ රාත්‍රී මාදිලිය ආශ්‍රයෙන්); කාෂාය වෙනුවට

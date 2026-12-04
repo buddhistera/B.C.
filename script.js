@@ -2343,6 +2343,13 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
+/* ---- Android ඇප් එක: සිහි කැඳවීම් (දැනුම්දීම්) සහ මුල් තිරයේ widget — reminders.js ----
+   වෙබ් අඩවියේ / Windows ඇප් එකේ load නොවේ (ගොනුව Android ඇප් එක ඇතුළේ පමණි — .vercelignore). */
+if (isNativeApp()) {
+  const loadRem = function () { const s = document.createElement('script'); s.src = 'reminders.js'; document.head.appendChild(s); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadRem); else loadRem();
+}
+
 /* ---- Service Worker ----
    ගොනු අනුවාදය (version) පාලනය කරන්නේ sw.js හි VERSION එකෙන් පමණි.
    මෙහි හෝ index.html හි ?v=... වෙනස් කිරීමට අවශ්‍ය නැත.

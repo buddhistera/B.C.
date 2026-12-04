@@ -24,18 +24,18 @@ const CORE_FILES = {
   '/': '2ed6b2582f',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '033fab1213',
-  '/theme.css': '448ec1646a',
-  '/theme.js': '028179ac61',
+  '/theme.css': '8fc812a463',
+  '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
-  '/script.js': '0c8cd4c727',
+  '/script.js': '711e5f685c',
   '/calculation.js': '8d27a903c8',
   '/info.js': 'fcd0c19289',
   '/chanting.js': 'd67d4bee64',
   '/visuals3d.js': 'b1aa31c929',
-  '/sunpage.js': '5f0430e1ba',
+  '/sunpage.js': '99096d120e',
   '/uposatha.js': 'd0e88ab5a3',
-  '/calendar.js': '47e8a02d3a'
+  '/calendar.js': 'b525e802b5'
 };
 
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත
@@ -58,7 +58,6 @@ const OPTIONAL_FILES = {
   '/bg/swirl.webp': '6644916590',
   '/icon-192x192.png': '623c36ba56',
   '/icon-512x512.png': '31e4bc20f0',
-  '/icon-32×32.png': 'd74438ed59',
   // සිංහල / ඉංග්‍රීසි පෙරනිමි අකුරු — install එකේදීම (පළමු offline භාවිතයටත්)
   '/fonts/NotoSans-Latin.woff2': '9774902da9',
   '/fonts/NotoSerif-Latin.woff2': '6fbce23951',

@@ -1,6 +1,8 @@
 // `npx cap add android` මගින් සාදන Android project එකට අපගේ සැකසුම් යොදයි:
 //  • අයිකන / ආරම්භක තිරය (resources/res)   • ආසන්න ස්ථාන අවසරය (COARSE පමණි)   • versionCode / versionName
 //  • GitHub Secrets හි keystore එක ඇත්නම් release signing   • Play In-App Updates
+//  • සිහි කැඳවීම් (දැනුම්දීම්) සහ මුල් තිරයේ widget — native/Reminder*.java, *Widget*.java
+//  • R8 (minify + shrinkResources) — භාවිත නොවන කේතය ඉවත් කර ඇප් එකේ ප්‍රමාණය අඩු කරයි
 import { readFileSync, writeFileSync, cpSync, readdirSync, rmSync, existsSync, statSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +23,7 @@ cpSync(resolve(here, '..', 'resources', 'res'), resDir, { recursive: true });
 // 1b) ස්වදේශීය (Java) කේතය: MainActivity + AppBars plugin (තීරු වර්ණය)
 const javaDir = join(appDir, 'src', 'main', 'java', 'app', 'vercel', 'buddhist_era', 'twa');
 must(existsSync(join(javaDir, 'MainActivity.java')), 'MainActivity.java not found in ' + javaDir);
-for (const f of ['MainActivity.java', 'AppBarsPlugin.java', 'CoarseLocationChromeClient.java']) cpSync(resolve(here, '..', 'native', f), join(javaDir, f));
+for (const f of readdirSync(resolve(here, '..', 'native')).filter((n) => n.endsWith('.java'))) cpSync(resolve(here, '..', 'native', f), join(javaDir, f));
 
 // 2) AndroidManifest: ආසන්න ස්ථාන අවසරය පමණි (sunpage.js → navigator.geolocation)
 //    ACCESS_FINE_LOCATION (නිවැරදි ස්ථානය) හිතාමතාම නැත: Google Play නීතිය අනුව එය ඉල්ලන ඇප් Play Console හි
@@ -33,6 +35,36 @@ m = m.replace(/\s*<uses-permission[^>]*android\.permission\.ACCESS_FINE_LOCATION
 if (!m.includes('android.permission.ACCESS_COARSE_LOCATION')) m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    $1');
 m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />\n    $1');
 must(!/ACCESS_FINE_LOCATION"(?![^>]*tools:node="remove")/.test(m), 'ACCESS_FINE_LOCATION still requested');
+
+// 2b) සිහි කැඳවීම් (උපෝසථ / අරුණෝදය / මධ්‍යහ්නය) සහ widget:
+//   POST_NOTIFICATIONS — Android 13+ දැනුම්දීම් අවසරය      SCHEDULE_EXACT_ALARM — නියමිත වේලාවටම (පරිශීලකයා "Alarms & reminders" මගින් දෙයි;
+//   RECEIVE_BOOT_COMPLETED — උපාංගය නැවත දැල්වූ විට ගෙවුණු සිහි කැඳවීම් පෙන්වා නැවත සැකසීමට      USE_EXACT_ALARM මෙන් Play ප්‍රකාශනයක් අවශ්‍ය නැත)
+for (const p of ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE']) {
+  if (!m.includes(`android.permission.${p}"`)) m = m.replace(/(<application\b)/, `<uses-permission android:name="android.permission.${p}" />\n    $1`);
+}
+if (!m.includes('.ReminderReceiver"')) {
+  const pkg = 'app.vercel.buddhist_era.twa';
+  const widget = (cls, xml, label) => `
+        <receiver android:name="${pkg}.${cls}" android:exported="false" android:label="@string/${label}">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/${xml}" />
+        </receiver>`;
+  const rx = `
+        <receiver android:name="${pkg}.ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>` + widget('CalendarWidget', 'be_widget_calendar', 'be_w_cal') + widget('EraWidget', 'be_widget_era', 'be_w_era') + widget('ComboWidget', 'be_widget_combo', 'be_w_combo') + '\n    ';
+  must(m.includes('</application>'), '</application> not found');
+  m = m.replace('</application>', rx + '</application>');
+}
 writeFileSync(mf, m);
 
 // 3) app/build.gradle: අනුවාදය + signing
@@ -65,7 +97,16 @@ if (!g.includes('com.google.android.play:app-update')) {
   must(/dependencies\s*\{/.test(g), 'dependencies block not found');
   g = g.replace(/dependencies\s*\{/, `dependencies {\n    implementation "com.google.android.play:app-update:2.1.0"`);
 }
+// R8: භාවිත නොවන කේතය / සම්පත් ඉවත් කිරීම. පෙර build එකේ classes.dex 7.7MB (සම්පීඩනය නොකළ) — Play Store
+// Android 9+ උපාංගවලට dex සම්පීඩනය නොකර යවන නිසා ඇප් එක ~12MB විය. Capacitor / plugin / අපගේ කේතය proguard-rules.pro හි රැකේ.
+if (/minifyEnabled(\s*=?\s*)false/.test(g)) {
+  g = g.replace(/minifyEnabled(\s*=?\s*)false/, (_, sp) => `minifyEnabled${sp}true\n            shrinkResources${sp}true`);
+  g = g.replace(/getDefaultProguardFile\(\s*['"]proguard-android\.txt['"]\s*\)/, "getDefaultProguardFile('proguard-android-optimize.txt')");
+} else console.warn('patch-android: minifyEnabled false not found — R8 not enabled');
 writeFileSync(gf, g);
+const pr = join(appDir, 'proguard-rules.pro');
+let rules = existsSync(pr) ? readFileSync(pr, 'utf8') : '';
+if (!rules.includes('# buddhist-era keep rules')) writeFileSync(pr, rules + '\n' + readFileSync(resolve(here, '..', 'native', 'proguard-rules.pro'), 'utf8'));
 
 console.log(`patched: versionCode=${vCode} versionName=${vName}, signing=${process.env.KS_FILE ? 'release keystore' : 'none (debug build)'}`);
 const vg = resolve(here, '..', 'android', 'variables.gradle');

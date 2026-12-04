@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="be_w_cal">Uposatha calendar</string>
+    <string name="be_w_cal_d">Monthly calendar with full-moon and new-moon Uposatha days</string>
+    <string name="be_w_era">Buddhist Era</string>
+    <string name="be_w_era_d">Buddhist Era year, month and day with Atikkanta (elapsed) and Avasiṭṭha (remaining)</string>
+    <string name="be_w_combo">Calendar + Buddhist Era</string>
+    <string name="be_w_combo_d">Monthly Uposatha calendar together with the Buddhist Era</string>
+</resources>
