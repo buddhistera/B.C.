@@ -129,8 +129,9 @@ public class RemindersPlugin extends Plugin {
 
     @PluginMethod
     public void previewSound(PluginCall call) {
-        ReminderCore.playPreview(getContext(), call.getString("sound", "ting"));
-        call.resolve();
+        JSObject r = new JSObject();
+        r.put("result", ReminderCore.playPreview(getContext(), call.getString("sound", "ting")));
+        call.resolve(r);
     }
 
     @PluginMethod

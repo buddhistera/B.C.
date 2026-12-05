@@ -11,11 +11,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -47,18 +51,52 @@ final class ReminderCore {
     static final long EARLY_MS = 30L * 1000L;
     private static MediaPlayer preview;
 
-    /** තෝරා ගැනීමට පෙර අසා බැලීම — දැනුම්දීම් ශබ්ද මට්ටමෙන් (Silent / Vibrate නම් නෑසේ) */
-    static synchronized void playPreview(Context c, String name) {
+    /**
+     * තෝරා ගැනීමට පෙර අසා බැලීම — දැනුම්දීම් ශබ්ද මට්ටමෙන් (notification volume).
+     * ප්‍රතිඵලය: "ok" | "vibrate" | "silent" | "mute" (දැනුම්දීම් ශබ්දය 0) | "dnd" (Do Not Disturb) | "error"
+     * — ඇසෙන්නේ නැත්නම් හේතුව reminders.js කවුළුවේ පෙන්වයි.
+     */
+    static synchronized String playPreview(Context c, String name) {
         stopPreview();
+        String why = "ok";
+        AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+        if (am != null) {
+            int rm = am.getRingerMode();
+            if (rm == AudioManager.RINGER_MODE_SILENT) why = "silent";
+            else if (rm == AudioManager.RINGER_MODE_VIBRATE) why = "vibrate";
+            else if (am.getStreamVolume(AudioManager.STREAM_NOTIFICATION) == 0) why = "mute";
+        }
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if ("ok".equals(why) && nm != null) {
+            int f = nm.getCurrentInterruptionFilter();
+            if (f != NotificationManager.INTERRUPTION_FILTER_ALL && f != NotificationManager.INTERRUPTION_FILTER_UNKNOWN) why = "dnd";
+        }
+        MediaPlayer mp = null;
         try {
-            MediaPlayer mp = new MediaPlayer();
+            // res/raw ගොනුව සෘජුවම (file descriptor) — android.resource:// URI වලට වඩා සියලු උපාංගවල විශ්වාසදායකයි
+            AssetFileDescriptor fd = c.getResources().openRawResourceFd(soundRes(name));
+            mp = new MediaPlayer();
             mp.setAudioAttributes(audioAttrs());
-            mp.setDataSource(c, soundUri(c, name));
+            mp.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength());
+            fd.close();
             mp.setOnCompletionListener(p -> { synchronized (ReminderCore.class) { if (preview == p) preview = null; } p.release(); });
             mp.prepare();
             mp.start();
             preview = mp;
-        } catch (Exception e) { /* ignore */ }
+        } catch (Exception e) {
+            Log.w("BE-Reminders", "preview MediaPlayer failed: " + e);
+            if (mp != null) { try { mp.release(); } catch (Exception ignored) { } }
+            try {                                            // විකල්පය: පද්ධතියේ Ringtone වාදකය
+                Ringtone r = RingtoneManager.getRingtone(c, soundUri(c, name));
+                if (r == null) return "error";
+                r.setAudioAttributes(audioAttrs());
+                r.play();
+            } catch (Exception x) {
+                Log.w("BE-Reminders", "preview Ringtone failed: " + x);
+                return "error";
+            }
+        }
+        return why;
     }
 
     static synchronized void stopPreview() {

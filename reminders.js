@@ -59,6 +59,10 @@
     allow: ['දැනුම්දීම් සක්‍රිය කරන්න', 'Turn on notifications'],
     noExact: ['විනාඩියටම නිවැරදිව ලැබීමට "Alarms & reminders" (එලාම් හා සිහි කැඳවීම්) අවසරය දෙන්න — නැත්නම් විනාඩි කිහිපයක් ප්‍රමාද විය හැක.', 'For on-the-minute reminders allow "Alarms & reminders" — otherwise they may arrive a few minutes late.'],
     exactBtn: ['අවසරය දෙන්න', 'Allow'],
+    sVib: ['දුරකථනය Vibrate / Silent ලෙස ඇති නිසා ශබ්දය ඇසෙන්නේ නැත (සිහි කැඳවීම් එවිට කම්පනය වේ). ශබ්දය ඇසීමට Sound ලෙස මාරු කරන්න.', 'The phone is on Vibrate / Silent, so the sound is not heard (reminders will vibrate). Switch to Sound to hear it.'],
+    sMute: ['දුරකථනයේ දැනුම්දීම් (Notification) ශබ්ද මට්ටම 0 යි. Volume බොත්තම ඔබා ⋮ / සැකසුම් → "Notifications" ශබ්දය වැඩි කරන්න.', 'Your notification volume is 0. Press a volume key → ⋮ / settings → raise "Notifications".'],
+    sDnd: ['"Do Not Disturb" (බාධා නොකරන්න) සක්‍රිය නිසා ශබ්දය ඇසෙන්නේ නැත.', '"Do Not Disturb" is on, so the sound is not heard.'],
+    sErr: ['ශබ්දය වාදනය කිරීමට නොහැකි විය.', 'The sound could not be played.'],
     hSound: ['ශබ්දය තෝරන්න', 'Choose the sound'], play: ['අසන්න', 'Play'],
     soundNote: ['ඔබා අසා බලන්න — උපාංගයේ දැනුම්දීම් (notification) ශබ්ද මට්ටමෙන් වාදනය වේ.', 'Tap to listen — plays at your phone\'s notification volume.'],
     note: ['ශබ්දය ක්‍රියාත්මක නම් තෝරාගත් ශබ්දය එක් වරක් නාද වේ (දුරකථනයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්); Silent / Vibrate නම් කම්පනය වේ. උපාංගය වසා තිබූ කාලයේ වේලාව ගෙවුණේ නම්, නැවත දැල්වූ විට (පැය 12 ක් ඇතුළත) සිහි කැඳවීම පෙන්වයි. ඉදිරි දින 60 සඳහා සැකසේ — ඇප් එක විවෘත කරන විට නැවත අලුත් වේ.',
@@ -217,7 +221,7 @@
     '#remOv .sw{position:relative;flex:none;width:50px;height:30px}#remOv .sw input{opacity:0;width:0;height:0;position:absolute}' +
     '#remOv .sw i{position:absolute;inset:0;border-radius:30px;background:rgba(127,127,127,.35);transition:.2s}#remOv .sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}' +
     '#remOv .sw input:checked+i{background:var(--t-sw-on,#c08a28)}#remOv .sw input:checked+i::after{transform:translateX(20px)}' +
-    '#remOv .rm-warn{margin:10px 0 0;padding:11px 13px;border-radius:14px;background:rgba(198,40,40,.09);border:1px solid rgba(198,40,40,.35);font-size:.85rem;line-height:1.5;display:flex;gap:10px;align-items:center}' +
+    '#remOv .rm-warn[hidden]{display:none}#remOv .rm-warn{margin:10px 0 0;padding:11px 13px;border-radius:14px;background:rgba(198,40,40,.09);border:1px solid rgba(198,40,40,.35);font-size:.85rem;line-height:1.5;display:flex;gap:10px;align-items:center}' +
     '#remOv .rm-warn.amb{background:rgba(232,163,23,.12);border-color:rgba(232,163,23,.45)}#remOv .rm-warn span{flex:1}' +
     '#remOv .rm-btn{flex:none;font:inherit;font-weight:700;font-size:.85rem;padding:9px 14px;border-radius:999px;cursor:pointer;border:0;color:#3b2200;background:linear-gradient(135deg,#fcd34d,#e8a317)}' +
     '#remOv .rm-btn.ghost{background:transparent;color:inherit;border:1px solid var(--t-bd2,#d7b160)}' +
@@ -260,6 +264,17 @@
     });
     return h;
   }
+  /* අසා බැලීම — ඇසෙන්නේ නැත්නම් හේතුව (Vibrate / Silent / ශබ්දය 0 / Do Not Disturb) පෙන්වයි */
+  function preview(pl, id) {
+    var m = doc.getElementById('remSndMsg'); if (m) m.hidden = true;
+    var show = function (k) { var e = doc.getElementById('remSndMsg'); if (e) { e.textContent = T(k); e.hidden = false; } };
+    try {
+      pl.previewSound({ sound: id }).then(function (r) {
+        var why = r && r.result;
+        if (why === 'vibrate' || why === 'silent') show('sVib'); else if (why === 'mute') show('sMute'); else if (why === 'dnd') show('sDnd'); else if (why === 'error') show('sErr');
+      }, function (e) { console.error('previewSound', e); show('sErr'); });
+    } catch (e) { show('sErr'); }
+  }
   function redrawSound() { var b = doc.getElementById('remSnd'); if (b) b.innerHTML = soundHtml(cfg()); }
   function nextText(items) {
     if (!items || !items.length) return T('none');
@@ -282,7 +297,7 @@
     if (!hasLoc()) h += '<div class="rm-info">📍 ' + es(T('colombo')) + '</div>';
     else h += '<div class="rm-info">📍 ' + es(T('loc')) + ': ' + es(LS.getItem('userLocName') || (parseFloat(LS.getItem('userLat')).toFixed(3) + '°, ' + parseFloat(LS.getItem('userLng')).toFixed(3) + '°')) + '</div>';
     h += '<div class="rm-info">' + es(T('note')) + '</div>';
-    h += '<h3>' + es(T('hSound')) + '</h3><div class="rm-card" id="remSnd">' + soundHtml(c) + '</div><div class="rm-info">' + es(T('soundNote')) + '</div>';
+    h += '<h3>' + es(T('hSound')) + '</h3><div class="rm-card" id="remSnd">' + soundHtml(c) + '</div><div class="rm-warn amb" id="remSndMsg" hidden></div><div class="rm-info">' + es(T('soundNote')) + '</div>';
     h += '<h3>' + es(T('hWid')) + '</h3><div class="rm-card">' +
       wRow('calendar', '📅', 'wCal', 'wCalD', wc.calendar, pin) + wRow('era', '☸️', 'wEra', 'wEraD', wc.era, pin) + wRow('combo', '🗓️', 'wCombo', 'wComboD', wc.combo, pin) + '</div>';
     if (!pin) h += '<div class="rm-info">' + es(T('howAdd')) + '</div>';
@@ -324,10 +339,10 @@
       if (act === 'perm') pl.requestPermission().then(function (s) { if (s && !s.notifications) pl.openNotificationSettings(); refresh(); syncNow(); });
       else if (act === 'exact') pl.openExactSettings();
       else if (act === 'sndToggle') { sndOpen = !sndOpen; redrawSound(); }
-      else if (play) { try { pl.previewSound({ sound: play }); } catch (x) {} }
+      else if (play) preview(pl, play);
       else if (snd) {                       // තෝරා අසා බැලීම — තෝරාගත් එක ඉහළට, ලැයිස්තුව විවෘතව පවතී
         var cs = cfg(); cs.sound = snd; save(cs);
-        try { pl.previewSound({ sound: snd }); } catch (x) {}
+        preview(pl, snd);
         redrawSound(); syncNow();
       }
       else if (pin) pl.pinWidget({ kind: pin }).then(function () { syncNow(); setTimeout(refresh, 4000); });
