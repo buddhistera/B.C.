@@ -17,7 +17,7 @@ var TX = { title: ['ඉර හා සඳෙහි පිහිටීම සහ �
   rem: ['සිහි කැඳවීම්', 'Reminders'], chart: ['වාර්ෂික අරුණ සටහන', 'Annual dawn chart'], dawn: ['අරුණෝදය', 'Dawn'], sunrise: ['ඉර උදාව', 'Sunrise'], noon: ['මධ්‍යහ්නය', 'Noon'], sunset: ['ඉර බැසීම', 'Sunset'],
   hMoon: ['සඳෙහි පිහිටීම හා වෙලාවන්', 'Moon & Timings'], hMoonD: ['කලාව, දීප්තිය, සඳ උදාව/බැසීම සහ පෝය වේලාවන්', 'Phase, illumination, moonrise/set and poya times'],
   fm: ['පූර්ණ සඳ', 'Full moon'], nm: ['නව සඳ', 'New moon'], mrise: ['සඳ උදාව', 'Moonrise'], mset: ['සඳ බැසීම', 'Moonset'], pb: ['පෝය ලබන වේලාව', 'Poya Begins'], pe: ['පෝය ගෙවෙන වේලාව', 'Poya Ends'],
-  tlT: ['චන්ද්‍ර කලාවන්', 'Moon Phase Timeline'], cr: ['සඳ සිතියම: NASA Scientific Visualization Studio (LROC)', "Moon map: NASA's Scientific Visualization Studio (LROC)"], lg1: ['පූර්ණ සඳ (පසළොස්වක)', 'Full moon'], lg2: ['නව සඳ (අමාවක)', 'New moon'],
+  tlT: ['චන්ද්‍ර කලාවන්', 'Moon Phase Timeline'], cr: ['සඳ සිතියම: NASA Scientific Visualization Studio (LROC)', "Moon map: NASA's Scientific Visualization Studio (LROC)"], lg1: ['පුර පසළොස්වක', 'Full moon'], lg2: ['අමාවක', 'New moon'],
   hSys: ['ඉර හා සඳෙහි තාත්වික පිහිටීම', 'Sun & Moon around the Earth'], hSysD: ['කාල රේඛාව ඇදීමෙන් වෙලාව වෙනස් කරන්න', 'Drag the timeline to change the time'],
 
   note: ['ඉර හා සඳෙහි සැබෑ දිශාවන් (ඔබේ ස්ථානයට අනුව). දුරවල් සහ ප්‍රමාණ සංකේතාත්මකයි.', 'Real directions of the Sun and Moon for your location. Distances and sizes are not to scale.'],
@@ -101,7 +101,25 @@ function sdt(k) { var p = k.split('-').map(Number); return new Date(p[0], p[1] -
 function dayOf(k) { var p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 0, 0, 0); }
 function addK(k, n) { var d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function exactPhase(lon, a, b) { try { var e = Astronomy.SearchMoonPhase(lon, Astronomy.MakeTime(a), 1.05); return e && e.date >= a && e.date < b ? e.date : null; } catch (x) { return null; } } // a ≤ මොහොත < b
-function mark(k) { var a = dayOf(k), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1); return exactPhase(180, a, b) ? 'f' : (exactPhase(0, a, b) ? 'n' : ''); } // පූර්ණ / නව සඳ මොහොත එදින (00:00–24:00) තුළ
+function keyOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+// කාල රේඛාවේ සළකුණු: පසළොස්වක (168°–180°) / අමාවක (348°–360°) තිථිය එම ප්‍රාදේශීය දිනයේ (00:00–24:00) වැඩිම පැය ගණනක් පවතින දිනය
+// — එවිට කලාවේ නම ("පුර පසළොස්වක" / "අමාවක") වැඩිපුරම පෙන්වන දිනයමයි. නිවැරදි පූර්ණ / නව සඳ මොහොත "පූර්ණ සඳ / නව සඳ" පේළියේ.
+function tithiDays(k0, k1) {
+  var out = {}, a = dayOf(addK(k0, -2)), end = dayOf(addK(k1, 2));
+  [[180, 168, 'f'], [0, 348, 'n']].forEach(function (x) {
+    var t = a, guard = 0;
+    while (guard++ < 6) {
+      var ev = null; try { ev = Astronomy.SearchMoonPhase(x[0], Astronomy.MakeTime(t), 40); } catch (e) {}
+      if (!ev || ev.date >= end) break;
+      var e = ev.date, bg = null; try { bg = Astronomy.SearchMoonPhase(x[1], Astronomy.MakeTime(new Date(e.getTime() - 2 * 864e5)), 3); } catch (er) {}
+      var b = bg && bg.date < e ? bg.date : new Date(e.getTime() - 864e5), best = null, bo = -1, d = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+      while (d < e) { var n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), ov = Math.min(n, e) - Math.max(d, b); if (ov > bo) { bo = ov; best = d; } d = n; }
+      if (best) out[keyOf(best)] = x[2];
+      t = new Date(e.getTime() + 864e5);
+    }
+  });
+  return out;
+}
 var TITHI = [['පුර පෑලවිය', 'පුර දියවක', 'පුර තියවක', 'පුර ජලවක', 'පුර විසේනිය', 'පුර සැටවක', 'පුර සතවක', 'පුර අටවක', 'පුර නවවක', 'පුර දසවක', 'පුර එකොළොස්වක', 'පුර දොළොස්වක', 'පුර තෙළෙස්වක', 'පුර තුදුස්වක', 'පුර පසළොස්වක'],
   ['අව පෑලවිය', 'අව දියවක', 'අව තියවක', 'අව ජලවක', 'අව විසේනිය', 'අව සැටවක', 'අව සතවක', 'අව අටවක', 'අව නවවක', 'අව දසවක', 'අව එකොළොස්වක', 'අව දොළොස්වක', 'අව තෙළෙස්වක', 'අව තුදුස්වක', 'අමාවක']];
 function moonInfo() { // තෝරාගත් මොහොතේ (කාල රේඛාවේ වේලාව) කලාව, තිථිය, දීප්තිය සහ එදින පූර්ණ / නව සඳ මොහොත
@@ -238,7 +256,8 @@ function tl() {
   var d = ymd(), box = $('spTl'); if (!d || !P.open || P.tlk === d || !box) return;
   if (!(W.V3D && V3D.paintMoon && (V3D.ready ? V3D.ready() : V3D.paintMoon(doc.createElement('canvas'), new Date(), 0)))) { if (P.tlr++ < 10) setTimeout(tl, 600); return; }
   P.tlk = d; box.innerHTML = ''; var px = Math.round(50 * Math.min(W.devicePixelRatio || 1, 2)), q = [], tok = ++TLT;
-  for (var n = -14; n <= 15; n++) { var k = addK(d, n), m = mark(k), b = doc.createElement('button'); b.type = 'button'; b.className = 'sp-d' + (n ? '' : ' on') + (m ? ' m' + m : ''); b.setAttribute('data-k', k);
+  var mk = tithiDays(addK(d, -14), addK(d, 15));
+  for (var n = -14; n <= 15; n++) { var k = addK(d, n), m = mk[k] || '', b = doc.createElement('button'); b.type = 'button'; b.className = 'sp-d' + (n ? '' : ' on') + (m ? ' m' + m : ''); b.setAttribute('data-k', k);
     b.innerHTML = '<canvas width="' + px + '" height="' + px + '" style="width:50px;height:50px"></canvas><b>' + (+k.slice(8)) + '</b>'; box.appendChild(b); q.push([b.firstChild, k, Math.abs(n)]); }
   box.onclick = function (e) { var x = e.target.closest ? e.target.closest('.sp-d') : null; if (!x) return; var i = $('sunDateInput'); i.value = x.getAttribute('data-k'); i.dispatchEvent(new Event('change')); };
   var on = box.querySelector('.on'); if (on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
