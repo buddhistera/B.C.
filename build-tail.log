@@ -1,0 +1,160 @@
+
+added 2 packages in 2s
+
+> buddhist-era-desktop@1.0.0 prepare-www
+> node ../android-app/scripts/prepare-www.mjs www
+
+www ready: 50 items copied from /Users/runner/work/B.C./B.C./bc
+
+> buddhist-era-desktop@1.0.0 set-version
+> node scripts/set-version.mjs
+
+version set: 1.0.1
+app-build.json written: mac
+        Info Looking up installed tauri packages to check mismatched versions...
+[1m[92m    Updating[0m crates.io index
+[1m[92m     Locking[0m 447 packages to highest compatible versions
+[1m[92m      Adding[0m base64 v0.22.1 [1m[33m(available: v0.23.1)[0m
+[1m[92m      Adding[0m target-lexicon v0.13.5 [1m[33m(available: v0.13.6)[0m
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m cargo-platform v0.3.3
+[1m[92m  Downloaded[0m cargo_metadata v0.23.1
+[1m[92m  Downloaded[0m byteorder v1.5.1
+[1m[92m  Downloaded[0m cc v1.13.0
+[1m[92m  Downloaded[0m brotli-decompressor v6.4.2
+[1m[92m  Downloaded[0m brotli v9.1.5
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.17
+[1m[92m  Downloaded[0m http v1.6.0
+[1m[92m  Downloaded[0m json-patch v5.0.0
+[1m[92m  Downloaded[0m jiff-core v1.1.0
+[1m[92m  Downloaded[0m jsonptr v0.8.2
+[1m[92m  Downloaded[0m jiff v1.1.0
+[1m[92m  Downloaded[0m muda v0.22.2
+[1m[92m  Downloaded[0m objc2-uniform-type-identifiers v0.3.2
+[1m[92m  Downloaded[0m pin-project-lite v0.2.19
+[1m[92m  Downloaded[0m rfd v0.18.0
+[1m[92m  Downloaded[0m rustc-hash v2.1.4
+[1m[92m  Downloaded[0m sha2 v0.11.3
+[1m[92m  Downloaded[0m tauri-build v2.8.0
+[1m[92m  Downloaded[0m tao v0.38.0
+[1m[92m  Downloaded[0m tauri-plugin v2.8.0
+[1m[92m  Downloaded[0m tauri-codegen v2.8.0
+[1m[92m  Downloaded[0m tauri-macros v2.8.0
+[1m[92m  Downloaded[0m tauri-plugin-fs v2.8.0
+[1m[92m  Downloaded[0m tauri v2.13.0
+[1m[92m  Downloaded[0m tauri-plugin-dialog v2.9.0
+[1m[92m  Downloaded[0m tauri-runtime v2.13.0
+[1m[92m  Downloaded[0m tauri-runtime-wry v2.13.0
+[1m[92m  Downloaded[0m tauri-utils v2.11.0
+[1m[92m  Downloaded[0m tray-icon v0.27.0
+[1m[92m  Downloaded[0m wry v0.58.2
+[1m[92m   Compiling[0m phf_shared v0.14.0
+[1m[92m   Compiling[0m find-msvc-tools v0.1.17
+[1m[92m   Compiling[0m servo_arc v0.5.0
+[1m[92m   Compiling[0m bit-vec v0.10.2
+[1m[92m   Compiling[0m phf_generator v0.14.0
+[1m[92m   Compiling[0m cc v1.13.0
+[1m[92m   Compiling[0m phf_macros v0.14.0
+[1m[92m   Compiling[0m string_cache_codegen v0.11.2
+[1m[92m   Compiling[0m phf_codegen v0.14.0
+[1m[92m   Compiling[0m web_atoms v0.3.0
+[1m[92m   Compiling[0m objc2-exception-helper v0.1.1
+[1m[92m   Compiling[0m string_cache v0.11.0
+[1m[92m   Compiling[0m phf v0.14.0
+[1m[92m   Compiling[0m cssparser v0.38.0
+[1m[92m   Compiling[0m rustc-hash v2.1.4
+[1m[92m   Compiling[0m selectors v0.41.0
+[1m[92m   Compiling[0m markup5ever v0.40.0
+[1m[92m   Compiling[0m html5ever v0.40.1
+[1m[92m   Compiling[0m bit-set v0.11.1
+[1m[92m   Compiling[0m brotli-decompressor v6.4.2
+[1m[92m   Compiling[0m jsonptr v0.8.2
+[1m[92m   Compiling[0m objc2 v0.6.5
+[1m[92m   Compiling[0m cargo-platform v0.3.3
+[1m[92m   Compiling[0m tauri-utils v2.11.0
+[1m[92m   Compiling[0m dom_query v0.30.0
+[1m[92m   Compiling[0m brotli v9.1.5
+[1m[92m   Compiling[0m http v1.6.0
+[1m[92m   Compiling[0m cargo_metadata v0.23.1
+[1m[92m   Compiling[0m json-patch v5.0.0
+[1m[92m   Compiling[0m block2 v0.6.2
+[1m[92m   Compiling[0m objc2-core-foundation v0.3.2
+[1m[92m   Compiling[0m objc2-foundation v0.3.2
+[1m[92m   Compiling[0m objc2-uniform-type-identifiers v0.3.2
+[1m[92m   Compiling[0m objc2-quartz-core v0.3.2
+[1m[92m   Compiling[0m objc2-app-kit v0.3.2
+[1m[92m   Compiling[0m tauri-plugin v2.8.0
+[1m[92m   Compiling[0m wry v0.58.2
+[1m[92m   Compiling[0m dispatch2 v0.3.1
+[1m[92m   Compiling[0m tauri-runtime v2.13.0
+[1m[92m   Compiling[0m byteorder v1.5.1
+[1m[92m   Compiling[0m tauri v2.13.0
+[1m[92m   Compiling[0m ico v0.6.0
+[1m[92m   Compiling[0m objc2-web-kit v0.3.2
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m tauri-runtime-wry v2.13.0
+[1m[92m   Compiling[0m muda v0.22.2
+[1m[92m   Compiling[0m tao v0.38.0
+[1m[92m   Compiling[0m tauri-codegen v2.8.0
+[1m[92m   Compiling[0m tauri-plugin-fs v2.8.0
+[1m[92m   Compiling[0m pin-project-lite v0.2.19
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m tauri-macros v2.8.0
+[1m[92m   Compiling[0m embed-resource v3.0.12
+[1m[92m   Compiling[0m window-vibrancy v0.8.1
+[1m[92m   Compiling[0m tauri-winres v0.3.7
+[1m[92m   Compiling[0m tauri-plugin-opener v2.7.3
+[1m[92m   Compiling[0m tauri-plugin-dialog v2.9.0
+[1m[92m   Compiling[0m rfd v0.18.0
+[1m[92m   Compiling[0m tauri-build v2.8.0
+[1m[92m   Compiling[0m buddhist-era v1.0.1 (/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri)
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 43s
+[1m[92m   Compiling[0m objc2-exception-helper v0.1.1
+[1m[92m   Compiling[0m phf_shared v0.14.0
+[1m[92m   Compiling[0m tauri v2.13.0
+[1m[92m   Compiling[0m brotli-decompressor v6.4.2
+[1m[92m   Compiling[0m objc2 v0.6.5
+[1m[92m   Compiling[0m http v1.6.0
+[1m[92m   Compiling[0m block2 v0.6.2
+[1m[92m   Compiling[0m objc2-core-foundation v0.3.2
+[1m[92m   Compiling[0m jsonptr v0.8.2
+[1m[92m   Compiling[0m tauri-utils v2.11.0
+[1m[92m   Compiling[0m json-patch v5.0.0
+[1m[92m   Compiling[0m dispatch2 v0.3.1
+[1m[92m   Compiling[0m objc2-foundation v0.3.2
+[1m[92m   Compiling[0m brotli v9.1.5
+[1m[92m   Compiling[0m phf v0.14.0
+[1m[92m   Compiling[0m tauri-runtime v2.13.0
+[1m[92m   Compiling[0m wry v0.58.2
+[1m[92m   Compiling[0m tauri-runtime-wry v2.13.0
+[1m[92m   Compiling[0m muda v0.22.2
+[1m[92m   Compiling[0m pin-project-lite v0.2.19
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m objc2-quartz-core v0.3.2
+[1m[92m   Compiling[0m objc2-uniform-type-identifiers v0.3.2
+[1m[92m   Compiling[0m objc2-app-kit v0.3.2
+[1m[92m   Compiling[0m tauri-plugin-fs v2.8.0
+[1m[92m   Compiling[0m rfd v0.18.0
+[1m[92m   Compiling[0m tauri-plugin-dialog v2.9.0
+[1m[92m   Compiling[0m tauri-plugin-opener v2.7.3
+[1m[92m   Compiling[0m buddhist-era v1.0.1 (/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri)
+[1m[92m   Compiling[0m objc2-web-kit v0.3.2
+[1m[92m   Compiling[0m tao v0.38.0
+[1m[92m   Compiling[0m window-vibrancy v0.8.1
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 11s
+       Built application at: /Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/buddhist-era
+    Bundling Buddhist Era.app (/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app)
+     Signing with identity "-"
+Signing with identity "-"
+Signing /Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app/Contents/MacOS/buddhist-era
+/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app/Contents/MacOS/buddhist-era: replacing existing signature
+Signing with identity "-"
+Signing /Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app
+/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app: replacing existing signature
+        Warn skipping app notarization, no APPLE_ID & APPLE_PASSWORD & APPLE_TEAM_ID or APPLE_API_KEY & APPLE_API_ISSUER & APPLE_API_KEY_PATH environment variables found
+    Bundling Buddhist Era_1.0.1_universal.dmg (/Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/Buddhist Era_1.0.1_universal.dmg)
+     Running bundle_dmg.sh
+    Cleaning /Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/macos/Buddhist Era.app
+    Finished 1 bundle at:
+        /Users/runner/work/B.C./B.C./bc/desktop-app/src-tauri/target/universal-apple-darwin/release/bundle/dmg/Buddhist Era_1.0.1_universal.dmg (11.91 MiB)
+
