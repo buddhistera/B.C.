@@ -28,12 +28,12 @@ const CORE_FILES = {
   '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
-  '/script.js': '711e5f685c',
+  '/script.js': '85374cb8e9',
   '/calculation.js': '8d27a903c8',
-  '/info.js': 'fcd0c19289',
+  '/info.js': '58873d2484',
   '/chanting.js': 'd67d4bee64',
   '/visuals3d.js': 'b1aa31c929',
-  '/sunpage.js': '99096d120e',
+  '/sunpage.js': '01c9d3e97e',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': 'b525e802b5'
 };
@@ -79,21 +79,23 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-my.js': 'fb2148fe3b',
   '/satipatthana-meaning-th.js': '44d75c097a',
   '/satipatthana-meaning-vi.js': '58503b0f5b',
-  '/satipatthana-meaning-zh.js': '846db58d58'
+  '/satipatthana-meaning-zh.js': '846db58d58',
+  '/dawn-noon.html': 'd6489508b6',
+  '/html2canvas.min.js': 'e87e550794'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
 // update එකේදී: hash එක නොවෙනස් නම් පිටපත් කරයි; වෙනස් නම් (එය භාවිත කළ අයට පමණක්) අලුතින් ගනී.
 const LAZY_FILES = {
   '/pali-script.js': '6f33d6f815',
-  '/lang/hi.js': '2674d9a3e5',
-  '/lang/my.js': '43d69f6f3d',
-  '/lang/th.js': '4325cf0684',
+  '/lang/hi.js': '3e1b59382e',
+  '/lang/my.js': '1d26e8765a',
+  '/lang/th.js': '88b063262f',
   '/lang/hi-calc.js': '39cf96b451',
   '/lang/my-calc.js': '28da8427e6',
   '/lang/th-calc.js': '7e3a144cbc',
   '/lang/zh-calc.js': '72607c06a9',
-  '/lang/zh.js': 'bc3e50637b',
+  '/lang/zh.js': '4cb2b25f47',
   '/fonts/AbhayaUni-Variable.woff2': '07a454c27a',
   '/fonts/OFL.txt': '72c71eb683',
   '/fonts/NotoSansDevanagari.woff2': 'dbec927017',
@@ -108,7 +110,7 @@ const LAZY_FILES = {
   '/fonts/AbhayaLibre-Regular.woff2': '5022b0b4d0',
   '/fonts/AbhayaLibre-SemiBold.woff2': '720e121809',
   '/lang/vi-calc.js': '940144ed00',
-  '/lang/vi.js': '42ab1ff08c'
+  '/lang/vi.js': '0af81cdd8d'
 };
 
 // ------------------------------------------------------------

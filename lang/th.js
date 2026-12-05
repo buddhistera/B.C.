@@ -584,7 +584,7 @@ window.TH_INFO_HTML = `
     <div class="card important">
       <span class="tag">❄️ สำคัญ</span>
       <p>หลังจากเปิดแอปครั้งแรก ให้ไปที่หน้า <strong>อรุณ</strong> ในเมนูและตั้งค่าตำแหน่งของคุณ</p>
-      <p>✏️ หากต้องการ สามารถกรอกข้อมูลตำแหน่งของคุณแล้วพิมพ์ตารางเวลาอรุณและเที่ยงวันประจำปีได้<a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">ที่นี่</a></p>
+      <p>✏️ หากต้องการ สามารถกรอกข้อมูลตำแหน่งของคุณแล้วพิมพ์ตารางเวลาอรุณและเที่ยงวันประจำปีได้<a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">ที่นี่</a></p>
     </div>
 
     <div class="card rate-card">
