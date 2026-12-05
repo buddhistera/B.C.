@@ -717,7 +717,7 @@ window.VI_INFO_HTML = `
     <div class="card important">
       <span class="tag">❄️ Quan trọng</span>
       <p>Sau khi mở ứng dụng lần đầu, hãy vào trang <strong>Bình minh</strong> trong menu và đặt vị trí của bạn.</p>
-      <p>✏️ Nếu cần, bạn có thể nhập thông tin vị trí của mình và in bảng giờ Bình minh &amp; Chính ngọ cả năm tại <a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">đây</a>.</p>
+      <p>✏️ Nếu cần, bạn có thể nhập thông tin vị trí của mình và in bảng giờ Bình minh &amp; Chính ngọ cả năm tại <a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">đây</a>.</p>
     </div>
 
     <div class="card rate-card">

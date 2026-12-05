@@ -514,7 +514,7 @@ window.HI_INFO_HTML = `
     <div class="card important">
       <span class="tag">❄️ महत्वपूर्ण</span>
       <p>ऐप पहली बार खोलने के बाद मेनू में <strong>सूर्य</strong> पृष्ठ पर जाकर अपना स्थान सेट करें।</p>
-      <p>✏️ आवश्यकता हो तो अपने स्थान का विवरण डालकर वार्षिक अरुणोदय और मध्याह्न सारणी <a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">यहाँ से</a> मुद्रित कर सकते हैं।</p>
+      <p>✏️ आवश्यकता हो तो अपने स्थान का विवरण डालकर वार्षिक अरुणोदय और मध्याह्न सारणी <a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">यहाँ से</a> मुद्रित कर सकते हैं।</p>
     </div>
 
     <div class="card rate-card">

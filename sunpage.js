@@ -14,7 +14,7 @@ var RC = null, TLT = 0, MC = {}, MCK = []; // RC: 3D renderer kept between opens
 
 var TX = { title: ['ඉර හා සඳෙහි පිහිටීම සහ වෙලාවන්', 'Sun & Moon Times'], loc: ['ස්ථානය ලබාගන්න', 'Get My Location'], now: ['දැන්', 'Now'],
   hTimes: ['අරුණෝදය හා මධ්‍යහ්න වෙලාවන්', 'Dawn & Noon Times'], hTimesD: ['තෝරාගත් දිනයේ අරුණෝදය, ඉර උදාව, මධ්‍යහ්නය සහ ඉර බැසීම', 'Dawn, sunrise, noon and sunset for the chosen day'],
-  rem: ['සිහි කැඳවීම්', 'Reminders'], dawn: ['අරුණෝදය', 'Dawn'], sunrise: ['ඉර උදාව', 'Sunrise'], noon: ['මධ්‍යහ්නය', 'Noon'], sunset: ['ඉර බැසීම', 'Sunset'],
+  rem: ['සිහි කැඳවීම්', 'Reminders'], chart: ['වාර්ෂික අරුණ සටහන', 'Annual dawn chart'], dawn: ['අරුණෝදය', 'Dawn'], sunrise: ['ඉර උදාව', 'Sunrise'], noon: ['මධ්‍යහ්නය', 'Noon'], sunset: ['ඉර බැසීම', 'Sunset'],
   hMoon: ['සඳෙහි පිහිටීම හා වෙලාවන්', 'Moon & Timings'], hMoonD: ['කලාව, දීප්තිය, සඳ උදාව/බැසීම සහ පෝය වේලාවන්', 'Phase, illumination, moonrise/set and poya times'],
   mrise: ['සඳ උදාව', 'Moonrise'], mset: ['සඳ බැසීම', 'Moonset'], pb: ['පෝය ලබන වේලාව', 'Poya Begins'], pe: ['පෝය ගෙවෙන වේලාව', 'Poya Ends'],
   tlT: ['චන්ද්‍ර කලාවන්', 'Moon Phase Timeline'], cr: ['සඳ සිතියම: NASA Scientific Visualization Studio (LROC)', "Moon map: NASA's Scientific Visualization Studio (LROC)"], lg1: ['පුර පසළොස්වක', 'Full moon'], lg2: ['අමාවක', 'New moon'],
@@ -175,7 +175,8 @@ function build() {
   '<header class="sp-hero"><button class="sp-back" id="spBack" type="button" aria-label="Back">' + ic('chev', 24) + '</button><h1 data-k="title"></h1><p id="spSub"></p>' +
   '<div class="sp-pl off"><i class="dot"></i><div id="spStat"></div></div>' +
   '<div class="sp-brow"><button class="sp-btn gold" id="spLoc" type="button">' + ic('pin', 18) + '<span data-k="loc"></span></button><button class="sp-btn" id="spDate" type="button"></button>' +
-  (typeof isNativeApp === 'function' && isNativeApp() ? '<button class="sp-btn" id="spRem" type="button">' + ic('bell', 18) + '<span data-k="rem"></span></button>' : '') + '</div></header>' +
+  (typeof isNativeApp === 'function' && isNativeApp() ? '<button class="sp-btn" id="spRem" type="button">' + ic('bell', 18) + '<span data-k="rem"></span></button>' : '') +
+  '<button class="sp-btn" id="spChart" type="button">' + ic('cal', 18) + '<span data-k="chart"></span></button></div></header>' +
   '<section class="sp-card">' + sh('rise', 'hTimes') + '<div class="sp-tiles">' + tile('dawn', 'dawn', 'dawn') + tile('sunrise', 'rise', 'sunrise') + tile('noon', 'sun', 'noon') + tile('sunset', 'set', 'sunset') + '</div>' +
   '<div class="sp-bar" id="spBar"><div class="sp-need" id="spNeed"></div></div><div class="sp-ax"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div></section>' +
   '<section class="sp-card">' + sh('globe', 'hSys', '<button class="sp-now" id="spNow" type="button" aria-label="Now" title="Now">' + ic('clock', 22) + '</button>') + '<div class="sp-stage" id="spStage"><div class="sp-zt" id="spZt"></div><div class="sp-zb"></div>' +
@@ -192,6 +193,7 @@ function build() {
   $('spBack').onclick = close;
   $('spDate').onclick = function () { if (typeof openWheelPicker === 'function') openWheelPicker('sunDateInput'); };
   $('spLoc').onclick = fetchLoc;
+  $('spChart').onclick = function () { if (typeof W.openDawnChart === 'function') W.openDawnChart(); };   // script.js → dawn-noon.html (offline)
   if ($('spRem')) $('spRem').onclick = function () { if (typeof W.openReminders === 'function') W.openReminders(); };   // Android ඇප් එක — reminders.js
   $('spNow').onclick = function () { var i = $('sunDateInput'); P.live = true; P.t = nowSec(); if (i && i.value !== todayStr()) { i.value = todayStr(); i.dispatchEvent(new Event('change')); } else upd(); };
   $('spSl').oninput = function () { P.t = +this.value; P.live = false; upd(); };

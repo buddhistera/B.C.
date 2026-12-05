@@ -2343,6 +2343,47 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
+/* ---- වාර්ෂික අරුණ / මධ්‍යාහ්න සටහන (dawn-noon.html) — ඇප් එක / වෙබ් අඩවිය ඇතුළේම, අන්තර්ජාලය නැතිවද ----
+   අරුණ පිටුවේ "වාර්ෂික අරුණ සටහන" බොත්තම සහ තොරතුරු පිටුවේ සබැඳිය මෙය විවෘත කරයි. ස්ථානය (අරුණ පිටුවේ තෝරාගත්),
+   උපාංගයේ වේලා කලාපය සහ භාෂාව URL මගින් යවයි. JPG සුරැකීම: Android → Share / Save, Windows → Save as (dawn-noon.html → appSave). */
+function openDawnChart() {
+  const ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const q = new URLSearchParams();
+  const la = parseFloat(ls('userLat')), lo = parseFloat(ls('userLng'));
+  if (isFinite(la) && isFinite(lo)) { q.set('lat', la.toFixed(4)); q.set('lon', lo.toFixed(4)); if (ls('userLocName')) q.set('name', ls('userLocName')); }
+  q.set('tz', String(-new Date().getTimezoneOffset() / 60));
+  q.set('lang', currentLang);
+  if (typeof dawnRule === 'function' && dawnRule().min) q.set('min', dawnRule().min);
+  let ov = document.getElementById('dawnChartOv');
+  if (!ov) {
+    const st = document.createElement('style');
+    st.textContent = '#dawnChartOv{position:fixed;inset:0;z-index:6000;display:none;flex-direction:column;background:var(--t-card,#fff);padding-top:env(safe-area-inset-top,0px)}' +
+      '#dawnChartOv.on{display:flex}#dawnChartOv .dc-hd{flex:none;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--t-bd,#ddd);background:var(--t-elev,#fdf9f0);color:var(--t-tx,#222)}' +
+      '#dawnChartOv .dc-hd b{flex:1;font-size:1rem}#dawnChartOv .dc-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--t-bd,#ddd);background:transparent;color:inherit;font-size:1.2rem;cursor:pointer}' +
+      '#dawnChartOv iframe{flex:1;width:100%;border:0;background:#fff}';
+    document.head.appendChild(st);
+    ov = document.createElement('div'); ov.id = 'dawnChartOv';
+    ov.innerHTML = '<div class="dc-hd"><b></b><button class="dc-x" type="button" aria-label="Close">✕</button></div><iframe title="Dawn chart"></iframe>';
+    document.body.appendChild(ov);
+    ov.querySelector('.dc-x').onclick = function () { if (ov.__pushed) history.back(); else closeDawnChart(); };
+    window.addEventListener('popstate', function () { if (ov.__pushed) { ov.__pushed = false; closeDawnChart(); } });
+  }
+  ov.querySelector('b').textContent = currentLang === 'si' ? 'වාර්ෂික අරුණ / මධ්‍යාහ්න සටහන' : (typeof tx === 'function' ? tx('Annual Dawn & Noon chart') : 'Annual Dawn & Noon chart');
+  ov.querySelector('iframe').src = 'dawn-noon.html?' + q.toString();
+  ov.classList.add('on');
+  try { history.pushState({ dawnChart: 1 }, ''); ov.__pushed = true; } catch (e) { ov.__pushed = false; }
+}
+function closeDawnChart() {
+  const ov = document.getElementById('dawnChartOv'); if (!ov) return;
+  ov.classList.remove('on'); ov.querySelector('iframe').src = 'about:blank';
+}
+// තොරතුරු පිටුවේ (සියලු භාෂා) "මෙතැනින්" සබැඳිය — නව ටැබ් එකක් වෙනුවට ඇප් එක ඇතුළේම
+document.addEventListener('click', function (e) {
+  const a = e.target.closest ? e.target.closest('a[href$="dawn-noon.html"]') : null;
+  if (!a) return;
+  e.preventDefault(); e.stopPropagation(); openDawnChart();
+}, true);
+
 /* ---- Android ඇප් එක: සිහි කැඳවීම් (දැනුම්දීම්) සහ මුල් තිරයේ widget — reminders.js ----
    වෙබ් අඩවියේ / Windows ඇප් එකේ load නොවේ (ගොනුව Android ඇප් එක ඇතුළේ පමණි — .vercelignore). */
 if (isNativeApp()) {

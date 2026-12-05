@@ -41,7 +41,7 @@
     <div class="card important">
       <span class="tag">❄️ වැදගත්</span>
       <p>ඔබ පළමු වරට යෙදුම විවෘත කළ පසු මෙනු එකේ ඇති <strong>අරුණ</strong> පිටුවට ගොස් ස්ථානය ලබාදෙන්න.</p>
-      <p>✏️ අවශ්‍ය නම් ඔබ සිටින ස්ථානයේ දත්ත ඇතුලත් කර අරුණ මධ්‍යාහ්නය වාර්ෂික සටහන මුද්‍රණය කර ගැනීමට <a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">මෙතනින්</a> බලන්න.</p>
+      <p>✏️ අවශ්‍ය නම් ඔබ සිටින ස්ථානයේ දත්ත ඇතුලත් කර අරුණ මධ්‍යාහ්නය වාර්ෂික සටහන මුද්‍රණය කර ගැනීමට <a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">මෙතනින්</a> බලන්න.</p>
     </div>
 
     <div class="card rate-card">
@@ -132,7 +132,7 @@
     <div class="card important">
       <span class="tag">❄️ Important</span>
       <p>After opening the app for the first time, go to the <strong>Sun</strong> page in the menu and set your location.</p>
-      <p>✏️ If needed, you can enter the details of your location and print an annual Dawn &amp; Noon chart from <a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">here</a>.</p>
+      <p>✏️ If needed, you can enter the details of your location and print an annual Dawn &amp; Noon chart from <a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">here</a>.</p>
     </div>
 
     <div class="card rate-card">

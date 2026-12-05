@@ -712,7 +712,7 @@ window.ZH_INFO_HTML = `
     <div class="card important">
       <span class="tag">❄️ 重要</span>
       <p>首次打开应用后，请到菜单中的 <strong>黎明</strong> 页面设置您的位置。</p>
-      <p>✏️ 如有需要，您可以输入所在地的资料，并从<a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">这里</a>打印全年的黎明与正午时刻表。</p>
+      <p>✏️ 如有需要，您可以输入所在地的资料，并从<a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">这里</a>打印全年的黎明与正午时刻表。</p>
     </div>
 
     <div class="card rate-card">

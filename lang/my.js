@@ -571,7 +571,7 @@ window.MY_INFO_HTML = `
     <div class="card important">
       <span class="tag">❄️ အရေးကြီး</span>
       <p>app ကို ပထမဆုံးအကြိမ် ဖွင့်ပြီးနောက် မီနူးရှိ <strong>နေ</strong> စာမျက်နှာသို့ သွား၍ သင်၏ တည်နေရာကို သတ်မှတ်ပါ။</p>
-      <p>✏️ လိုအပ်ပါက သင့်တည်နေရာ အချက်အလက်ကို ထည့်၍ နှစ်စဉ် အရုဏ် နှင့် မွန်းတည့် ဇယားကို <a href="https://buddhistera.github.io/Dawn-Noon-calculation/" target="_blank" rel="noopener noreferrer">ဤနေရာမှ</a> ပုံနှိပ်ယူနိုင်သည်။</p>
+      <p>✏️ လိုအပ်ပါက သင့်တည်နေရာ အချက်အလက်ကို ထည့်၍ နှစ်စဉ် အရုဏ် နှင့် မွန်းတည့် ဇယားကို <a href="dawn-noon.html" target="_blank" rel="noopener noreferrer">ဤနေရာမှ</a> ပုံနှိပ်ယူနိုင်သည်။</p>
     </div>
 
     <div class="card rate-card">
