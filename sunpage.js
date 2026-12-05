@@ -16,8 +16,8 @@ var TX = { title: ['ඉර හා සඳෙහි පිහිටීම සහ �
   hTimes: ['අරුණෝදය හා මධ්‍යහ්න වෙලාවන්', 'Dawn & Noon Times'], hTimesD: ['තෝරාගත් දිනයේ අරුණෝදය, ඉර උදාව, මධ්‍යහ්නය සහ ඉර බැසීම', 'Dawn, sunrise, noon and sunset for the chosen day'],
   rem: ['සිහි කැඳවීම්', 'Reminders'], chart: ['වාර්ෂික අරුණ සටහන', 'Annual dawn chart'], dawn: ['අරුණෝදය', 'Dawn'], sunrise: ['ඉර උදාව', 'Sunrise'], noon: ['මධ්‍යහ්නය', 'Noon'], sunset: ['ඉර බැසීම', 'Sunset'],
   hMoon: ['සඳෙහි පිහිටීම හා වෙලාවන්', 'Moon & Timings'], hMoonD: ['කලාව, දීප්තිය, සඳ උදාව/බැසීම සහ පෝය වේලාවන්', 'Phase, illumination, moonrise/set and poya times'],
-  mrise: ['සඳ උදාව', 'Moonrise'], mset: ['සඳ බැසීම', 'Moonset'], pb: ['පෝය ලබන වේලාව', 'Poya Begins'], pe: ['පෝය ගෙවෙන වේලාව', 'Poya Ends'],
-  tlT: ['චන්ද්‍ර කලාවන්', 'Moon Phase Timeline'], cr: ['සඳ සිතියම: NASA Scientific Visualization Studio (LROC)', "Moon map: NASA's Scientific Visualization Studio (LROC)"], lg1: ['පුර පසළොස්වක', 'Full moon'], lg2: ['අමාවක', 'New moon'],
+  fm: ['පූර්ණ සඳ', 'Full moon'], nm: ['නව සඳ', 'New moon'], mrise: ['සඳ උදාව', 'Moonrise'], mset: ['සඳ බැසීම', 'Moonset'], pb: ['පෝය ලබන වේලාව', 'Poya Begins'], pe: ['පෝය ගෙවෙන වේලාව', 'Poya Ends'],
+  tlT: ['චන්ද්‍ර කලාවන්', 'Moon Phase Timeline'], cr: ['සඳ සිතියම: NASA Scientific Visualization Studio (LROC)', "Moon map: NASA's Scientific Visualization Studio (LROC)"], lg1: ['පූර්ණ සඳ (පසළොස්වක)', 'Full moon'], lg2: ['නව සඳ (අමාවක)', 'New moon'],
   hSys: ['ඉර හා සඳෙහි තාත්වික පිහිටීම', 'Sun & Moon around the Earth'], hSysD: ['කාල රේඛාව ඇදීමෙන් වෙලාව වෙනස් කරන්න', 'Drag the timeline to change the time'],
 
   note: ['ඉර හා සඳෙහි සැබෑ දිශාවන් (ඔබේ ස්ථානයට අනුව). දුරවල් සහ ප්‍රමාණ සංකේතාත්මකයි.', 'Real directions of the Sun and Moon for your location. Distances and sizes are not to scale.'],
@@ -95,9 +95,26 @@ function mins(s) { var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(s || ''); return m ? ((
 function fmt(m) { m = Math.round(m); var h = Math.floor(m / 60) % 24, mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap; }
 function fmtD(d) { return d && !isNaN(d.getTime()) ? fmt(d.getHours() * 60 + d.getMinutes()) : ''; }
 function ymd() { var i = $('sunDateInput'); return i ? i.value : ''; }
-function sdt(k) { return new Date(k + 'T18:00:00+05:30'); }
+// සඳෙහි කොටස (කලාව, තිථිය, කාල රේඛාව) — සැබෑ තාරකා විද්‍යාත්මක චන්ද්‍රයා අනුව, උපාංගයේ ප්‍රාදේශීය දිනය / වේලාවෙන්.
+// (ප්‍රධාන පිටුවේ දින දර්ශනයේ සිංහල කොටස ලංකා පෝය කමිටු දින — සිල් සමාදන් වන දින — වෙනම පෙන්වයි; මෙය ඊට බලපාන්නේ නැත.)
+function sdt(k) { var p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 12, 0, 0); }   // කාල රේඛාවේ සඳ රූපය: එදින දහවල් 12
+function dayOf(k) { var p = k.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2], 0, 0, 0); }
 function addK(k, n) { var d = new Date(k + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-function mark(k) { try { var a = sdt(k), p = Astronomy.MoonPhase(a), q = Astronomy.MoonPhase(new Date(a.getTime() + 864e5)); if (p < 180 && q >= 180) return 'f'; if (p > q) return 'n'; } catch (e) {} return ''; }
+function exactPhase(lon, a, b) { try { var e = Astronomy.SearchMoonPhase(lon, Astronomy.MakeTime(a), 1.05); return e && e.date >= a && e.date < b ? e.date : null; } catch (x) { return null; } } // a ≤ මොහොත < b
+function mark(k) { var a = dayOf(k), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 1); return exactPhase(180, a, b) ? 'f' : (exactPhase(0, a, b) ? 'n' : ''); } // පූර්ණ / නව සඳ මොහොත එදින (00:00–24:00) තුළ
+var TITHI = [['පුර පෑලවිය', 'පුර දියවක', 'පුර තියවක', 'පුර ජලවක', 'පුර විසේනිය', 'පුර සැටවක', 'පුර සතවක', 'පුර අටවක', 'පුර නවවක', 'පුර දසවක', 'පුර එකොළොස්වක', 'පුර දොළොස්වක', 'පුර තෙළෙස්වක', 'පුර තුදුස්වක', 'පුර පසළොස්වක'],
+  ['අව පෑලවිය', 'අව දියවක', 'අව තියවක', 'අව ජලවක', 'අව විසේනිය', 'අව සැටවක', 'අව සතවක', 'අව අටවක', 'අව නවවක', 'අව දසවක', 'අව එකොළොස්වක', 'අව දොළොස්වක', 'අව තෙළෙස්වක', 'අව තුදුස්වක', 'අමාවක']];
+function moonInfo() { // තෝරාගත් මොහොතේ (කාල රේඛාවේ වේලාව) කලාව, තිථිය, දීප්තිය සහ එදින පූර්ණ / නව සඳ මොහොත
+  var d = mom(), ang = 0; try { ang = Astronomy.MoonPhase(Astronomy.MakeTime(d)); } catch (e) { return; }
+  var i = Math.floor((((ang % 360) + 360) % 360) / 12) % 30, w = i < 15, j = w ? i : i - 15, pct = Math.round((1 - Math.cos(ang * D)) / 2 * 100);
+  var name = en() ? (j === 14 ? tx(w ? 'Full Moon' : 'New Moon') : txf(w ? 'Waxing {0}' : 'Waning {0}', j + 1)) : TITHI[w ? 0 : 1][j];
+  $('spPh').textContent = name; $('spIl').textContent = en() ? txf('Illumination: {0}%', pct) : 'දීප්තිය: ' + pct + '%';
+  var sd = dayStart();
+  if (en()) $('spSub').textContent = sd.toLocaleDateString(typeof langLocale === 'function' ? langLocale() : undefined, { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + name;
+  else $('spSub').textContent = ['දුරුතු', 'නවම්', 'මැදින්', 'බක්', 'වෙසක්', 'පොසොන්', 'ඇසළ', 'නිකිණි', 'බිනර', 'වප්', 'ඉල්', 'උඳුවප්'][sd.getMonth()] + ' මස ' + name + ' තිථිය ලත් ' + ['රවි', 'සඳු', 'කුජ', 'බුධ', 'ගුරු', 'කිවි', 'ශනි'][sd.getDay()] + ' දින';
+  var e = new Date(sd.getFullYear(), sd.getMonth(), sd.getDate() + 1), fm = exactPhase(180, sd, e), nm = exactPhase(0, sd, e), x = fm || nm;
+  $('spExL').style.display = x ? '' : 'none'; if (x) { $('spExN').textContent = tr(fm ? TX.fm[0] : TX.nm[0], fm ? TX.fm[1] : TX.nm[1]); $('sp_ex').textContent = fmtD(x); }
+}
 function dayStart() { var p = ymd().split('-').map(Number); return p.length < 3 || !p[0] ? new Date(new Date().setHours(0, 0, 0, 0)) : new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0); }
 function mom() { return new Date(dayStart().getTime() + P.t * 1000); }
 function nowSec() { var t = new Date(); return t.getHours() * 3600 + t.getMinutes() * 60 + t.getSeconds(); }
@@ -185,7 +202,7 @@ function build() {
   '<div class="sp-read"><div class="sp-rd" id="spP1"></div><div class="sp-rd" id="spP2"></div></div><div class="sp-note" data-k="note"></div><div class="sp-note" data-k="tap" style="margin-top:3px"></div></section>' +
   '<section class="sp-card">' + sh('moon', 'hMoon') + '<div class="sp-moonrow"><canvas id="spMoonCv" width="240" height="240"></canvas><div class="sp-mi"><div class="ph" id="spPh"></div><div class="il" id="spIl"></div>' +
   '<div class="sp-kv"><span data-k="mrise"></span><b id="sp_mrise">--</b></div><div class="sp-kv"><span data-k="mset"></span><b id="sp_mset">--</b></div>' +
-  '<div class="sp-kv" id="spPbL"><span data-k="pb"></span><b id="sp_pb"></b></div><div class="sp-kv" id="spPeL"><span data-k="pe"></span><b id="sp_pe"></b></div></div></div>' +
+  '<div class="sp-kv" id="spExL" style="display:none"><span id="spExN"></span><b id="sp_ex"></b></div><div class="sp-kv" id="spPbL"><span data-k="pb"></span><b id="sp_pb"></b></div><div class="sp-kv" id="spPeL"><span data-k="pe"></span><b id="sp_pe"></b></div></div></div>' +
   '<div class="sp-tlh" data-k="tlT"></div><div class="sp-tl" id="spTl"></div><div class="sp-lg"><span><i style="background:#fde047"></i><span data-k="lg1"></span></span><span><i style="background:#a78bfa"></i><span data-k="lg2"></span></span></div><div class="sp-note" id="spCr" data-k="cr" style="display:none"></div></section></div>';
   var w = W.innerWidth, h = W.innerHeight, cs = ['#fff', '#cfe0ff', '#ffe9b0'], n = [90, 40, 16];
   [].forEach.call(ov.querySelectorAll('.sp-st'), function (e, k) { var s = []; for (var i = 0; i < n[k]; i++) s.push((Math.random() * w | 0) + 'px ' + (Math.random() * h | 0) + 'px ' + cs[(Math.random() * 3) | 0]); e.style.boxShadow = s.join(','); });
@@ -247,7 +264,7 @@ function tick() {
 function refresh() {
   if (!P || !P.open) return; P.rn++; lab();
   ['dawn:sunDawn', 'sunrise:sunSunrise', 'noon:sunNoon', 'sunset:sunSunset', 'mrise:sunMoonrise', 'mset:sunMoonset'].forEach(function (x) { x = x.split(':'); $('sp_' + x[0]).textContent = g(x[1]) || '--'; });
-  poya(); $('spSub').textContent = g('sunModalTithiLabel'); $('spPh').textContent = g('moonPhaseLabel'); $('spIl').textContent = g('moonIllumLabel');
+  poya(); moonInfo();
   setStat(); if (loc().ok && !LS.getItem('userLocName') && !P.rv) { P.rv = true; revName(); }
   $('spDate').innerHTML = ic('cal', 17) + '<span>' + es(ymd()) + '</span>'; P.dk = ymd(); if (P.live && ymd() !== todayStr()) P.live = false; bar(); legend(); upd(); tl();
 }
@@ -269,7 +286,7 @@ var STINT = [[0, 0xff5a2a], [5, 0xff9a4a], [14, 0xffd890], [35, 0xfff6e6], [90, 
 function upd(light) {
   if (!P || !P.open) return; var d = mom(), l = loc(), full = !light || Math.floor(P.t / 60) !== P.lm; P.lm = Math.floor(P.t / 60);
   var ts = (P.live ? '<i class="sp-live"></i>' : '') + fmtS(P.t); $('spClk').innerHTML = '<div class="d">' + es(ymd()) + '</div><div class="t">' + ts + '</div>'; showLg(); $('spNeed').style.left = (P.t / 864) + '%'; if ($('spSl').value != Math.floor(P.t)) $('spSl').value = Math.floor(P.t);
-  if (full) { $('spCr').style.display = W.V3D && V3D.real && V3D.real() ? '' : 'none'; var cv = $('spMoonCv'); if (cv && W.V3D && V3D.paintMoon && V3D.paintMoon(cv, d, 0)) P.mt = 0; else if (P.mt++ < 8) setTimeout(function () { upd(); }, 600); }
+  if (full) { moonInfo(); $('spCr').style.display = W.V3D && V3D.real && V3D.real() ? '' : 'none'; var cv = $('spMoonCv'); if (cv && W.V3D && V3D.paintMoon && V3D.paintMoon(cv, d, 0)) P.mt = 0; else if (P.mt++ < 8) setTimeout(function () { upd(); }, 600); }
   try {
     var hs = hz('Sun', d, l), hm = hz('Moon', d, l), sa = hs.altitude, ma = hm.altitude, a1 = Math.abs(sa).toFixed(0), a2 = Math.abs(ma).toFixed(0);
     sky(sa, hs.azimuth); place(hs, hm, d, l); if (!full) return;
