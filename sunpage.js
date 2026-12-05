@@ -392,7 +392,9 @@ function init3d() {
   var mg = new T.Sprite(new T.SpriteMaterial({ map: glowTex('255,226,140'), blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); mg.scale.set(11, 11, 1); moon.add(mg);
   var ml = new T.DirectionalLight(0xffe6a0, 0); sc.add(ml);
   RC = { r: r, sc: sc, cam: cam, sun: sun, sgl: gl, dl: dl, hl: hl, moon: moon, mg: mg, ml: ml, zd: zodObjs(sc), sky: skyObjs(sc) };
-  r.domElement.addEventListener('webglcontextlost', function () { if (RC && RC.r === r) RC.lost = true; }, false);
+  // Android හි GPU මතකය අඩු වූ විට WebGL context එක නැති විය හැක (තිරය සුදු / බිඳුණු රූප සලකුණ): නැවත ලබාගනී, නොලැබුණොත් අලුතින් සාදයි
+  r.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (RC && RC.r === r) { RC.lost = true; setTimeout(revive3d, 1500); } }, false);
+  r.domElement.addEventListener('webglcontextrestored', function () { if (RC && RC.r === r) { RC.lost = false; if (P && P.open && R === RC) upd(); } }, false);
   attach3d();
 }
 function attach3d() { // reuse the same renderer/scene (no new WebGL context, no shader recompiling, no texture redrawing)
@@ -542,6 +544,8 @@ function zplace(d, l, hs, hm) {
   /* රාශි සලකුණු සහ ඉර / සඳ අසල නැකත් නම් තවදුරටත් ස්ථිරව නොපෙන්වයි — රාශි මණ්ඩලයක් (තාරකා රටාව) ඔබූ විට skyTap() නම සහ සලකුණ පෙන්වයි */
   Z.signs.forEach(function (sp) { sp.visible = false; }); Z.nk[0].visible = Z.nk[1].visible = false; }
 function kill3d() { if (!R) return; if (R.ro) { R.ro.disconnect(); R.ro = null; } if (R.r.domElement.parentNode) R.r.domElement.parentNode.removeChild(R.r.domElement); R = null; } // keep RC for the next open
+var REV = 0;
+function revive3d() { if (!P || !P.open || !RC || !RC.lost || REV >= 3) return; REV++; kill3d(); drop3d(); start3d(); setTimeout(function () { if (P && P.open) upd(); }, 300); }
 function drop3d() { if (!RC) return; try { RC.r.dispose(); RC.r.forceContextLoss(); } catch (e) {} RC = null; }
 
 /* ---------- open / close ---------- */
@@ -550,7 +554,7 @@ function onPop() { if (pushed) { pushed = false; hide(); } }
 function hide() { if (!P) return; P.open = false; clearInterval(P.iv); clearTimeout(P.bt); kill3d(); P.ov.style.display = 'none'; doc.documentElement.style.overflow = ''; doc.removeEventListener('keydown', onKey); if (P.tmp) { setGlobals(null, null); P.tmp = false; } try { if (typeof updateSinhalaAstroDate === 'function') updateSinhalaAstroDate(); } catch (e) {} }
 function close() { if (pushed) history.back(); else hide(); }
 function open() {
-  if (P && P.open) return;
+  if (P && P.open) return; REV = 0;
   var dd = $('myDropdown'); if (dd) dd.style.display = 'none';
   css(); var ov = build(), i = $('sunDateInput'); if (i && !i.value) i.value = todayStr();
   P.live = !!(i && i.value === todayStr()); P.t = P.live ? nowSec() : 43200; $('spSl').value = Math.floor(P.t); P.iv = setInterval(tick, 1000);
