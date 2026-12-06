@@ -35,7 +35,7 @@ const CORE_FILES = {
   '/visuals3d.js': 'b1aa31c929',
   '/sunpage.js': '9f2f16a964',
   '/uposatha.js': 'd0e88ab5a3',
-  '/calendar.js': 'b525e802b5'
+  '/calendar.js': '23f95b49c6'
 };
 
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත

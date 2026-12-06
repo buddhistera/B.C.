@@ -18,7 +18,7 @@ import java.util.Calendar;
 import org.json.JSONObject;
 
 /**
- * මුල් තිරයේ widget තුන:  0 = මාසික දින දර්ශනය   1 = බුද්ධ වර්ෂය (අතික්කන්ත / අවසිට්ඨ)   2 = දෙකම
+ * මුල් තිරයේ widget:  0 = මාසික දින දර්ශනය   1 = බුද්ධ වර්ෂය (අතික්කන්ත / අවසිට්ඨ)   2 = දෙකම   3 = අරුණෝදය / මධ්‍යහ්නය වේලාවන්
  *  • දත්ත ඇප් එකෙන් (reminders.js → setWidgetData) — දින 370 ක බු.ව. අගයන් සහ පෝය දින; ඇප් එක විවෘත කරන සෑම විටම අලුත් වේ.
  *  • සෑම මධ්‍යම රාත්‍රියකම (WIDGET_TICK) අද දිනය අනුව නැවත අඳියි — ඇප් එක විවෘත කිරීම අවශ්‍ය නැත.
  *  • widget එක ඔබූ විට ඇප් එක විවෘත වේ; දින දර්ශනයේ ‹ › මගින් මාස මාරු වේ, මාතෘකාව ඔබූ විට වත්මන් මාසයට.
@@ -59,7 +59,7 @@ final class WidgetCore {
     }
 
     static Class<?> providerOf(int kind) {
-        return kind == 1 ? EraWidget.class : (kind == 2 ? ComboWidget.class : CalendarWidget.class);
+        return kind == 1 ? EraWidget.class : kind == 2 ? ComboWidget.class : kind == 3 ? DawnWidget.class : CalendarWidget.class;
     }
 
     static int[] ids(Context c, int kind) {
@@ -72,6 +72,7 @@ final class WidgetCore {
         o.put("calendar", ids(c, 0).length);
         o.put("era", ids(c, 1).length);
         o.put("combo", ids(c, 2).length);
+        o.put("dawn", ids(c, 3).length);
         return o;
     }
 
@@ -83,7 +84,7 @@ final class WidgetCore {
 
     static boolean requestPin(Context c, String kind) {
         if (Build.VERSION.SDK_INT < 26 || !pinSupported(c)) return false;
-        int k = "era".equals(kind) ? 1 : ("combo".equals(kind) ? 2 : 0);
+        int k = "era".equals(kind) ? 1 : "combo".equals(kind) ? 2 : "dawn".equals(kind) ? 3 : 0;
         AppWidgetManager m = c.getSystemService(AppWidgetManager.class);
         try { return m.requestPinAppWidget(new ComponentName(c, providerOf(k)), null, null); }
         catch (Exception e) { return false; }
@@ -92,7 +93,7 @@ final class WidgetCore {
     static void updateAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int total = 0;
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < 4; k++) {
             for (int id : ids(c, k)) { update(c, m, id, k); total++; }
         }
         scheduleMidnight(c, total > 0);
@@ -131,15 +132,16 @@ final class WidgetCore {
         boolean land = c.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         int wDp = o == null ? 0 : o.getInt(land ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int hDp = o == null ? 0 : o.getInt(land ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        if (wDp < 40) wDp = kind == 1 ? 250 : 250;
-        if (hDp < 40) hDp = kind == 1 ? 110 : (kind == 2 ? 340 : 250);
+        if (wDp < 40) wDp = 250;
+        if (hDp < 30) hDp = kind == 1 ? 110 : kind == 2 ? 340 : kind == 3 ? 56 : 250;
         float scale = den;
         double px = (double) wDp * hDp * den * den;
         if (px > 1_000_000d) scale = (float) Math.sqrt(1_000_000d / ((double) wDp * hDp));
 
         JSONObject d = data(c);
         String st = style(c);
-        int off = kind == 1 ? 0 : offset(c, id);
+        boolean cal = kind == 0 || kind == 2;
+        int off = cal ? offset(c, id) : 0;
         Calendar today = Calendar.getInstance();
         Bitmap day, night;
         if ("auto".equals(st)) {
@@ -155,7 +157,7 @@ final class WidgetCore {
         PendingIntent open = ReminderCore.openApp(c, 100000 + id);
         rv.setOnClickPendingIntent(R.id.w_img, open);
         rv.setOnClickPendingIntent(R.id.w_img_n, open);
-        if (kind == 1) {
+        if (!cal) {
             rv.setViewVisibility(R.id.w_nav, View.GONE);
         } else {
             rv.setViewVisibility(R.id.w_nav, View.VISIBLE);

@@ -6,4 +6,6 @@
     <string name="be_w_era_d">බුද්ධ වර්ෂය, මාසය, දිනය සහ අතික්කන්ත / අවසිට්ඨ</string>
     <string name="be_w_combo">දින දර්ශනය + බුද්ධ වර්ෂය</string>
     <string name="be_w_combo_d">මාසික උපෝසථ දින දර්ශනය සහ බුද්ධ වර්ෂය එකට</string>
+    <string name="be_w_dawn">අරුණෝදය සහ මධ්‍යහ්නය</string>
+    <string name="be_w_dawn_d">ඔබේ ස්ථානයට අද අරුණෝදය සහ මධ්‍යහ්න වේලාවන්</string>
 </resources>

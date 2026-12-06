@@ -6,4 +6,6 @@
     <string name="be_w_era_d">Buddhist Era year, month and day with Atikkanta (elapsed) and Avasiṭṭha (remaining)</string>
     <string name="be_w_combo">Calendar + Buddhist Era</string>
     <string name="be_w_combo_d">Monthly Uposatha calendar together with the Buddhist Era</string>
+    <string name="be_w_dawn">Dawn &amp; noon</string>
+    <string name="be_w_dawn_d">Today\'s dawn (aruṇa) and noon times for your location</string>
 </resources>

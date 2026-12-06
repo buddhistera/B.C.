@@ -3,6 +3,7 @@ package app.vercel.buddhist_era.twa;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.DashPathEffect;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -15,7 +16,10 @@ import org.json.JSONObject;
 /**
  * widget රූපය අඳියි (Canvas → Bitmap). දත්ත ආකෘතිය (reminders.js → widgetData()):
  * { start:"YYYY-MM-DD", rows:[[බුව, මාස, දින, අතික්.ව, මා, දි, අවසි.ව, මා, දි], …], st:["තත්ත්වය", …],
- *   poya:{"YYYY-MM-DD":"f"|"n"}, mon:[12], wd:[7 — ඉරිදා සිට], title:"{m} {y}", lbl:{atk, be, avs, y, m, d}, empty:"…" }
+ *   poya:{"YYYY-MM-DD":"f"|"n"}  (උපෝසථ — කහ / කළු රවුම),  astro:{…:"f"|"n"} (සැබෑ පූර්ණ / නව සඳ — කොටුව),
+ *   sil:{…:"f"|"n"|"1"|"3"} (සිල් දින / අටවක — යටින් නිල් ඉර: සම්පූර්ණ / කැඩි / තිත්),
+ *   dn:{start, t:[[අරුණෝදය මිනිත්තු, මධ්‍යහ්න මිනිත්තු], …]}, dnl:{dawn, noon},
+ *   mon:[12], wd:[7 — ඉරිදා සිට], title:"{m} {y}", lbl:{atk, be, avs, y, m, d} }
  */
 final class WidgetDraw {
     private WidgetDraw() {}
@@ -24,10 +28,12 @@ final class WidgetDraw {
     private static final class Pal {
         int bg, border, title, text, muted, accent, sun, today, divider, green, red, shadow;
         boolean dark;
+        String name;
     }
 
     private static Pal pal(String style) {
         Pal p = new Pal();
+        p.name = style == null ? "light" : style;
         if ("dark".equals(style)) {                      // අඳුරු — කළු පසුබිම, සුදු අකුරු
             p.bg = 0xFF000000; p.border = 0x33FFFFFF; p.title = 0xFFFFFFFF; p.text = 0xFFFFFFFF; p.muted = 0xFFA8A8A8;
             p.accent = 0xFFFFFFFF; p.sun = 0xFFFF8A80; p.today = 0xFFFFFFFF; p.divider = 0x33FFFFFF; p.green = 0xFF69DB9A; p.red = 0xFFFF8A80;
@@ -89,7 +95,7 @@ final class WidgetDraw {
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
         Pal p = pal(style);
-        float r = 20 * s;
+        float r = kind == 3 ? H / 2f : 20 * s;          // අරුණ widget — කැප්සියුල හැඩය
         if (p.bg != 0) {
             Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
             bg.setColor(p.bg);
@@ -117,6 +123,8 @@ final class WidgetDraw {
             drawCal(cv, p, d, 0, 0, W, H, s, off, today);
         } else if (kind == 1) {
             drawEra(cv, p, d, 0, 0, W, H, s, today);
+        } else if (kind == 3) {
+            drawDawn(cv, p, d, W, H, s, today);
         } else {
             float eraH = Math.max(72 * s, Math.min(H * 0.30f, 118 * s));
             drawCal(cv, p, d, 0, 0, W, H - eraH, s, off, today);
@@ -142,7 +150,7 @@ final class WidgetDraw {
         int tDay = today.get(Calendar.DAY_OF_MONTH);
 
         JSONArray mon = d.optJSONArray("mon"), wd = d.optJSONArray("wd");
-        JSONObject poya = d.optJSONObject("poya");
+        JSONObject poya = d.optJSONObject("poya"), astro = d.optJSONObject("astro"), sil = d.optJSONObject("sil");
         String mName = mon != null && mon.length() == 12 ? mon.optString(mo) : String.valueOf(mo + 1);
         String title = d.optString("title", "{m} {y}").replace("{m}", mName).replace("{y}", String.valueOf(yy));
 
@@ -204,10 +212,68 @@ final class WidgetDraw {
                 ring.setStrokeWidth(2.2f * s);
                 cv.drawCircle(cx, cy, k.isEmpty() ? rr : rr + 2.6f * s, ring);
             }
+            String ks = iso(yy, mo, day), a = astro != null ? astro.optString(ks, "") : "", sv = sil != null ? sil.optString(ks, "") : "";
+            if (!a.isEmpty()) {                        // සැබෑ (තාරකා විද්‍යාත්මක) පූර්ණ / නව සඳ — කොටුව
+                Paint bx = new Paint(Paint.ANTI_ALIAS_FLAG);
+                bx.setStyle(Paint.Style.STROKE); bx.setStrokeWidth(1.6f * s);
+                bx.setColor("f".equals(a) ? 0xFFE0A800 : (p.dark ? 0xFFBDBDBD : 0xFF111111));
+                float hb = Math.min(cw, ch) / 2f - 0.8f * s;
+                cv.drawRoundRect(new RectF(cx - hb, cy - hb, cx + hb, cy + hb), 3.5f * s, 3.5f * s, bx);
+            }
             Paint np = paint(p, tc, num, isToday || !k.isEmpty(), s);
             if (!k.isEmpty()) np.clearShadowLayer();
             text(cv, np, String.valueOf(day), cx, cy);
+            if (!sv.isEmpty()) {                       // සිල් දින / අටවක — යටින් නිල් ඉර (පුර අටවක කැඩි, අව අටවක තිත්)
+                Paint ul = new Paint(Paint.ANTI_ALIAS_FLAG);
+                ul.setStyle(Paint.Style.STROKE);
+                ul.setColor("n".equals(k) ? 0xFF9CC4FF : (p.dark ? 0xFF8FBAFF : 0xFF1E63D6));
+                float uy = cy + num * 0.66f, uw = Math.min(cw * 0.32f, num * 0.85f);
+                if ("3".equals(sv)) {
+                    ul.setStrokeWidth(2.4f * s); ul.setStrokeCap(Paint.Cap.ROUND);
+                    ul.setPathEffect(new DashPathEffect(new float[] { 0.1f, 3.6f * s }, 0));
+                } else {
+                    ul.setStrokeWidth(2f * s);
+                    if ("1".equals(sv)) ul.setPathEffect(new DashPathEffect(new float[] { 4f * s, 2.6f * s }, 0));
+                }
+                cv.drawLine(cx - uw, uy, cx + uw, uy, ul);
+            }
         }
+    }
+
+    /* ------------------------------ අරුණෝදය / මධ්‍යහ්නය (කැප්සියුලය) ------------------------------ */
+    private static void drawDawn(Canvas cv, Pal p, JSONObject d, float w, float h, float s, Calendar today) {
+        JSONObject dn = d.optJSONObject("dn"), lb = d.optJSONObject("dnl");
+        if (lb == null) lb = new JSONObject();
+        String t1 = "--:--", t2 = "--:--";
+        if (dn != null) {
+            long idx = dayNum(today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH)) - dayNum(dn.optString("start", ""));
+            JSONArray t = dn.optJSONArray("t"), row = t != null && idx >= 0 && idx < t.length() ? t.optJSONArray((int) idx) : null;
+            if (row != null && row.length() >= 2) {
+                int a = row.optInt(0, -1), b = row.optInt(1, -1);
+                if (a >= 0) t1 = String.format(Locale.US, "%02d:%02d", a / 60, a % 60);
+                if (b >= 0) t2 = String.format(Locale.US, "%02d:%02d", b / 60, b % 60);
+            }
+        }
+        String l1 = lb.optString("dawn", "Dawn-rise"), l2 = lb.optString("noon", "Noon");
+        int c1 = p.text, c2 = "light".equals(p.name) ? 0xFFA0561D : ("clearDark".equals(p.name) ? 0xFF8A4A1A : 0xFFC9844F);
+        float big = h * 0.5f, sm = h * 0.27f, pad = h * 0.42f, gap = h * 0.12f, mid = h * 0.55f;
+        Paint pt1 = paint(p, c1, big, false, s), pl1 = paint(p, c1, sm, true, s), pt2 = paint(p, c2, big, false, s), pl2 = paint(p, c2, sm, true, s);
+        Paint[] all = { pt1, pl1, pt2, pl2 };
+        for (Paint q : all) q.setTextAlign(Paint.Align.LEFT);
+        float k = 1f;
+        for (int i = 0; i < 12; i++) {
+            float tot = pt1.measureText(t1) + gap + pl1.measureText(l1) + mid + pt2.measureText(t2) + gap + pl2.measureText(l2);
+            if (tot <= w - 2 * pad) { k = tot; break; }
+            for (Paint q : all) q.setTextSize(q.getTextSize() * 0.92f);
+            gap *= 0.92f; mid *= 0.92f; k = tot;
+        }
+        float x = Math.max(pad * 0.6f, (w - k) / 2f), cy = h / 2f;
+        Paint.FontMetrics fb = pt1.getFontMetrics();
+        float base = cy - (fb.ascent + fb.descent) / 2f;               // විශාල ඉලක්කම් සිරස් මැදට; ලේබල එම පාදකයට
+        cv.drawText(t1, x, base, pt1); x += pt1.measureText(t1) + gap;
+        cv.drawText(l1, x, base, pl1); x += pl1.measureText(l1) + mid;
+        cv.drawText(t2, x, base, pt2); x += pt2.measureText(t2) + gap;
+        cv.drawText(l2, x, base, pl2);
     }
 
     /* ------------------------------ බුද්ධ වර්ෂය (අතික්කන්ත / අවසිට්ඨ) ------------------------------ */
