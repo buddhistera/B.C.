@@ -95,8 +95,10 @@ final class WidgetDraw {
         Bitmap b = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(b);
         Pal p = pal(style);
-        float r = kind == 3 ? H / 2f : 20 * s;          // අරුණ widget — කැප්සියුල හැඩය
-        if (p.bg != 0) {
+        float r = 18 * s;
+        // අරුණ widget සහ කුඩා බුද්ධ වර්ෂ widget: පසුබිම අන්තර්ගතය වටා පමණි (hug) — drawDawn / eraCompact තුළ අඳියි
+        boolean hug = d != null && (kind == 3 || (kind == 1 && H < 130 * s));
+        if (p.bg != 0 && !hug) {
             Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
             bg.setColor(p.bg);
             RectF rf = new RectF(0.5f * s, 0.5f * s, W - 0.5f * s, H - 0.5f * s);
@@ -122,17 +124,18 @@ final class WidgetDraw {
         if (kind == 0) {
             drawCal(cv, p, d, 0, 0, W, H, s, off, today);
         } else if (kind == 1) {
-            drawEra(cv, p, d, 0, 0, W, H, s, today);
+            if (hug) eraCompact(cv, p, d, 0, 0, W, H, s, today, true);
+            else drawEra(cv, p, d, 0, 0, W, H, s, today);
         } else if (kind == 3) {
             drawDawn(cv, p, d, W, H, s, today);
         } else {
-            float eraH = Math.max(72 * s, Math.min(H * 0.30f, 118 * s));
+            float eraH = Math.min(58 * s, H * 0.28f);
             drawCal(cv, p, d, 0, 0, W, H - eraH, s, off, today);
             Paint dv = new Paint(Paint.ANTI_ALIAS_FLAG);
             dv.setColor(p.divider);
             dv.setStrokeWidth(1f * s);
             cv.drawLine(14 * s, H - eraH, W - 14 * s, H - eraH, dv);
-            drawEra(cv, p, d, 0, H - eraH, W, eraH, s, today);
+            eraCompact(cv, p, d, 0, H - eraH, W, eraH, s, today, false);
         }
         return b;
     }
@@ -154,28 +157,30 @@ final class WidgetDraw {
         String mName = mon != null && mon.length() == 12 ? mon.optString(mo) : String.valueOf(mo + 1);
         String title = d.optString("title", "{m} {y}").replace("{m}", mName).replace("{y}", String.valueOf(yy));
 
-        // ශීර්ෂය: ‹  මාසය  ›   (layout/widget_be.xml හි w_nav — NAV_DP)
+        // ශීර්ෂය (සංයුක්ත): වමට මාසය, දකුණට ‹ ›   (layout/widget_be.xml හි w_nav — NAV_DP: w_title | w_prev | w_next)
         float navH = WidgetCore.NAV_DP * s;
-        Paint tp = paint(p, p.title, 15.5f * s, true, s);
-        fit(tp, title, w - 96 * s, 8 * s);
-        text(cv, tp, title, x + w / 2f, y + navH / 2f + 1 * s);
-        Paint ap = paint(p, p.accent, 24 * s, true, s);
-        text(cv, ap, "‹", x + 26 * s, y + navH / 2f);
-        text(cv, ap, "›", x + w - 26 * s, y + navH / 2f);
-        if (!thisMonth) {                                  // වත්මන් මාසය නොවේ නම් කුඩා තිතක් (මාතෘකාව ඔබූ විට අද දිනයට)
+        Paint tp = paint(p, p.title, 14.5f * s, true, s);
+        tp.setTextAlign(Paint.Align.LEFT);
+        fit(tp, title, w - 100 * s, 8 * s);
+        Paint.FontMetrics tf = tp.getFontMetrics();
+        cv.drawText(title, x + 14 * s, y + navH / 2f + 2 * s - (tf.ascent + tf.descent) / 2f, tp);
+        Paint ap = paint(p, p.accent, 19 * s, true, s);
+        text(cv, ap, "‹", x + w - 54 * s, y + navH / 2f + 1 * s);
+        text(cv, ap, "›", x + w - 20 * s, y + navH / 2f + 1 * s);
+        if (!thisMonth) {                                  // වත්මන් මාසය නොවේ නම් මාතෘකාව අසල කුඩා තිතක් (මාතෘකාව ඔබූ විට අද දිනයට)
             Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
             dot.setColor(p.today);
-            cv.drawCircle(x + w / 2f, y + navH - 4 * s, 2 * s, dot);
+            cv.drawCircle(x + 14 * s + tp.measureText(title) + 7 * s, y + navH / 2f + 2 * s, 2.4f * s, dot);
         }
 
-        float pad = 8 * s;
+        float pad = 7 * s;
         float gx = x + pad, gw = w - 2 * pad;
-        float gy = y + navH, gh = h - navH - 6 * s;
+        float gy = y + navH, gh = h - navH - 7 * s;
         float cw = gw / 7f;
-        float wdH = Math.min(20 * s, gh * 0.14f);
+        float wdH = Math.min(16 * s, gh * 0.13f);
         float ch = (gh - wdH) / rows;
 
-        Paint wp = paint(p, p.muted, Math.min(11 * s, cw * 0.34f), true, s);
+        Paint wp = paint(p, p.muted, Math.min(10.5f * s, cw * 0.34f), true, s);
         for (int i = 0; i < 7; i++) {
             String n = wd != null && wd.length() == 7 ? wd.optString(i) : "SMTWTFS".substring(i, i + 1);
             wp.setColor(i == 0 ? p.sun : p.muted);
@@ -184,8 +189,8 @@ final class WidgetDraw {
             text(cv, q, n, gx + cw * i + cw / 2f, gy + wdH / 2f);
         }
 
-        float num = Math.min(Math.min(ch * 0.5f, cw * 0.46f), 15 * s);
-        float rr = Math.min(cw, ch) * 0.43f;
+        float num = Math.min(Math.min(ch * 0.5f, cw * 0.44f), 13.5f * s);
+        float rr = Math.min(Math.min(cw, ch) * 0.43f, num * 1.12f);
         Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
         Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
         ring.setStyle(Paint.Style.STROKE);
@@ -217,7 +222,7 @@ final class WidgetDraw {
                 Paint bx = new Paint(Paint.ANTI_ALIAS_FLAG);
                 bx.setStyle(Paint.Style.STROKE); bx.setStrokeWidth(1.6f * s);
                 bx.setColor("f".equals(a) ? 0xFFE0A800 : (p.dark ? 0xFFBDBDBD : 0xFF111111));
-                float hb = Math.min(cw, ch) / 2f - 0.8f * s;
+                float hb = Math.min(Math.min(cw, ch) / 2f - 0.8f * s, rr + 3f * s);
                 cv.drawRoundRect(new RectF(cx - hb, cy - hb, cx + hb, cy + hb), 3.5f * s, 3.5f * s, bx);
             }
             Paint np = paint(p, tc, num, isToday || !k.isEmpty(), s);
@@ -240,7 +245,20 @@ final class WidgetDraw {
         }
     }
 
-    /* ------------------------------ අරුණෝදය / මධ්‍යහ්නය (කැප්සියුලය) ------------------------------ */
+    /** අන්තර්ගතය වටා පමණක් පසුබිම (hug) */
+    private static void hugBg(Canvas cv, Pal p, RectF rf, float r, float s) {
+        if (p.bg == 0) return;
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setColor(p.bg);
+        cv.drawRoundRect(rf, r, r, bg);
+        if (p.border != 0) {
+            Paint bd = new Paint(Paint.ANTI_ALIAS_FLAG);
+            bd.setStyle(Paint.Style.STROKE); bd.setStrokeWidth(1f * s); bd.setColor(p.border);
+            cv.drawRoundRect(rf, r, r, bd);
+        }
+    }
+
+    /* ------------------------------ අරුණෝදය / මධ්‍යහ්නය (සංයුක්ත කැප්සියුලය) ------------------------------ */
     private static void drawDawn(Canvas cv, Pal p, JSONObject d, float w, float h, float s, Calendar today) {
         JSONObject dn = d.optJSONObject("dn"), lb = d.optJSONObject("dnl");
         if (lb == null) lb = new JSONObject();
@@ -255,25 +273,69 @@ final class WidgetDraw {
             }
         }
         String l1 = lb.optString("dawn", "Dawn-rise"), l2 = lb.optString("noon", "Noon");
-        int c1 = p.text, c2 = "light".equals(p.name) ? 0xFFA0561D : ("clearDark".equals(p.name) ? 0xFF8A4A1A : 0xFFC9844F);
-        float big = h * 0.5f, sm = h * 0.27f, pad = h * 0.42f, gap = h * 0.12f, mid = h * 0.55f;
-        Paint pt1 = paint(p, c1, big, false, s), pl1 = paint(p, c1, sm, true, s), pt2 = paint(p, c2, big, false, s), pl2 = paint(p, c2, sm, true, s);
-        Paint[] all = { pt1, pl1, pt2, pl2 };
-        for (Paint q : all) q.setTextAlign(Paint.Align.LEFT);
-        float k = 1f;
-        for (int i = 0; i < 12; i++) {
-            float tot = pt1.measureText(t1) + gap + pl1.measureText(l1) + mid + pt2.measureText(t2) + gap + pl2.measureText(l2);
-            if (tot <= w - 2 * pad) { k = tot; break; }
-            for (Paint q : all) q.setTextSize(q.getTextSize() * 0.92f);
-            gap *= 0.92f; mid *= 0.92f; k = tot;
+        // අකුරු ප්‍රමාණය උසට අනුව (උපරිම 20dp); කැප්සියුලයේ උස අකුරු වලට වඩා මඳක් වැඩි — පළල අන්තර්ගතයට පමණි
+        float big = Math.min(20 * s, h * 0.6f), sm = big * 0.6f, gap = big * 0.22f, mid = big * 0.9f, padX = big * 0.75f;
+        Paint pt = paint(p, p.text, big, false, s), pl = paint(p, p.text, sm, true, s);
+        pt.setTextAlign(Paint.Align.LEFT); pl.setTextAlign(Paint.Align.LEFT);
+        float tot = 0;
+        for (int i = 0; i < 14; i++) {
+            tot = pt.measureText(t1) + gap + pl.measureText(l1) + mid + pt.measureText(t2) + gap + pl.measureText(l2);
+            if (tot + 2 * padX <= w - 2 * s) break;
+            pt.setTextSize(pt.getTextSize() * 0.92f); pl.setTextSize(pl.getTextSize() * 0.92f);
+            gap *= 0.92f; mid *= 0.92f; padX *= 0.92f;
         }
-        float x = Math.max(pad * 0.6f, (w - k) / 2f), cy = h / 2f;
-        Paint.FontMetrics fb = pt1.getFontMetrics();
-        float base = cy - (fb.ascent + fb.descent) / 2f;               // විශාල ඉලක්කම් සිරස් මැදට; ලේබල එම පාදකයට
-        cv.drawText(t1, x, base, pt1); x += pt1.measureText(t1) + gap;
-        cv.drawText(l1, x, base, pl1); x += pl1.measureText(l1) + mid;
-        cv.drawText(t2, x, base, pt2); x += pt2.measureText(t2) + gap;
-        cv.drawText(l2, x, base, pl2);
+        float ph = pt.getTextSize() * 1.42f, pw = tot + 2 * padX, x0 = (w - pw) / 2f, y0 = (h - ph) / 2f;
+        hugBg(cv, p, new RectF(x0, y0, x0 + pw, y0 + ph), ph / 2f, s);
+        Paint.FontMetrics fb = pt.getFontMetrics();
+        float base = h / 2f - (fb.ascent + fb.descent) / 2f, x = x0 + padX;
+        cv.drawText(t1, x, base, pt); x += pt.measureText(t1) + gap;
+        cv.drawText(l1, x, base, pl); x += pl.measureText(l1) + mid;
+        cv.drawText(t2, x, base, pt); x += pt.measureText(t2) + gap;
+        cv.drawText(l2, x, base, pl);
+    }
+
+    /* ------------------------------ බුද්ධ වර්ෂය — සංයුක්ත (තීරු තුන, පේළි දෙක) ------------------------------ */
+    private static String[] eraVals(JSONObject d, Calendar today) {
+        int ty = today.get(Calendar.YEAR), tm = today.get(Calendar.MONTH), td = today.get(Calendar.DAY_OF_MONTH);
+        long idx = dayNum(ty, tm, td) - dayNum(d.optString("start", ""));
+        JSONArray rows = d.optJSONArray("rows");
+        JSONArray row = rows != null && idx >= 0 && idx < rows.length() ? rows.optJSONArray((int) idx) : null;
+        String[] v = new String[9];
+        for (int i = 0; i < 9; i++) v[i] = row != null && i < row.length() ? String.valueOf(row.optInt(i)) : "–";
+        return v;
+    }
+
+    private static void eraCompact(Canvas cv, Pal p, JSONObject d, float x, float y, float w, float h, float s, Calendar today, boolean ownBg) {
+        JSONObject lbl = d.optJSONObject("lbl");
+        if (lbl == null) lbl = new JSONObject();
+        String[] v = eraVals(d, today);
+        String[] lab = { lbl.optString("atk", "Atikkanta"), lbl.optString("be", "B.E."), lbl.optString("avs", "Avasiṭṭha") };
+        String[] val = { v[3] + " · " + v[4] + " · " + v[5], v[0] + " · " + v[1] + " · " + v[2], v[6] + " · " + v[7] + " · " + v[8] };
+        float vh = Math.min(15 * s, h * 0.36f), lh = vh * 0.68f, gapC = vh * 1.0f, padX = vh * 0.8f, padY = vh * 0.38f;
+        Paint[] lp = new Paint[3], vp = new Paint[3];
+        float[] cw = new float[3];
+        float tot = 0;
+        for (int k = 0; k < 14; k++) {
+            tot = 0;
+            for (int i = 0; i < 3; i++) {
+                lp[i] = paint(p, i == 1 ? p.accent : p.muted, lh, true, s);
+                vp[i] = paint(p, i == 1 ? p.accent : p.text, i == 1 ? vh * 1.08f : vh, true, s);
+                cw[i] = Math.max(lp[i].measureText(lab[i]), vp[i].measureText(val[i]));
+                tot += cw[i];
+            }
+            tot += 2 * gapC;
+            if (tot + 2 * padX <= w - 2 * s) break;
+            vh *= 0.92f; lh *= 0.92f; gapC *= 0.92f; padX *= 0.92f;
+        }
+        float bh = padY * 2 + lh * 1.25f + vh * 1.3f, bw = tot + 2 * padX, x0 = x + (w - bw) / 2f, y0 = y + (h - bh) / 2f;
+        if (ownBg) hugBg(cv, p, new RectF(x0, y0, x0 + bw, y0 + bh), Math.min(16 * s, bh / 2.4f), s);
+        float cx = x0 + padX, cyL = y0 + padY + lh * 0.62f, cyV = y0 + padY + lh * 1.25f + vh * 0.65f;
+        for (int i = 0; i < 3; i++) {
+            float mx = cx + cw[i] / 2f;
+            text(cv, lp[i], lab[i], mx, cyL);
+            text(cv, vp[i], val[i], mx, cyV);
+            cx += cw[i] + gapC;
+        }
     }
 
     /* ------------------------------ බුද්ධ වර්ෂය (අතික්කන්ත / අවසිට්ඨ) ------------------------------ */

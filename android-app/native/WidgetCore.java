@@ -29,7 +29,7 @@ final class WidgetCore {
 
     static final String PREFS = "be_widgets";
     static final String ACTION_NAV = "app.vercel.buddhist_era.twa.WIDGET_NAV";
-    static final int NAV_DP = 40;              // ඉහළ ‹ මාසය › තීරුවේ උස (layout/widget_be.xml හි w_nav සමඟ සමාන විය යුතුය)
+    static final int NAV_DP = 30;              // ඉහළ ‹ මාසය › තීරුවේ උස (layout/widget_be.xml හි w_nav සමඟ සමාන විය යුතුය)
 
     private static String cacheSrc = null;
     private static JSONObject cacheObj = null;
