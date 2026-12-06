@@ -39,7 +39,6 @@ function init2() {
   W.addEventListener('v3dmoon', function () { remini(); tlKey = ''; modal(); });
   [250, 900, 2500, 6000].forEach(function (ms) { setTimeout(remini, ms); });
   W.addEventListener('pageshow', remini); W.addEventListener('orientationchange', function () { setTimeout(remini, 350); }); doc.addEventListener('visibilitychange', function () { if (!doc.hidden) remini(); });
-  mr.r.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }, false); mr.r.domElement.addEventListener('webglcontextrestored', remini, false);
   var sm = $('sunModal'); if (sm && sm.style.display === 'flex') modal();
 }
 
@@ -84,13 +83,20 @@ function loadMoon(cb) { // wait a little for the map (cached after the first vis
   try { new T.TextureLoader().load(MOON_SRC, function (t) { t.anisotropy = 4; moonTx = t; fin(t); }, undefined, function () { fin(null); }); } catch (e) { fin(null); }
   setTimeout(function () { fin(null); }, 2500);
 }
-function setMoonTex(t) { if (!mr || mr.tx) return; mr.m.material.dispose(); mr.m.material = moonMat(mr.u, t); mr.tx = true; mVer++; try { W.dispatchEvent(new Event('v3dmoon')); } catch (e) {} }
+function setMoonTex(t) { if (!mr || mr.tx) return; mr.m.material.dispose(); mr.m.material = moonMat(mr.u, t); mr.tx = true; mr.t = t; mVer++; try { W.dispatchEvent(new Event('v3dmoon')); } catch (e) {} }
 function mrInit(tex) {
   var r = new T.WebGLRenderer({ alpha: true, antialias: true }); r.setClearColor(0, 0);
   var u = { uL: { value: new T.Vector3() }, uR: { value: new T.Matrix3() }, uEs: { value: 0 } };
   var s = new T.Scene(), c = new T.OrthographicCamera(-1.02, 1.02, 1.02, -1.02, .1, 10); c.position.z = 3;
   var m = new T.Mesh(new T.SphereGeometry(1, 64, 48), moonMat(u, tex)); s.add(m);
-  mr = { r: r, s: s, c: c, u: u, m: m, px: 0, tx: !!tex };
+  mr = { r: r, s: s, c: c, u: u, m: m, px: 0, tx: !!tex, t: tex || null };
+  // WebGL context එක නැති වුවහොත් (Android GPU මතකය — තිරය සුදු / සඳ රූප හිස්): නැවත ලැබුණු විට හෝ තත්පර 2 කින් අලුත් එකක් සාදා
+  // සියලු සඳ රූප (ප්‍රධාන පිටුව, අරුණ පිටුවේ සඳ සහ කාල රේඛාව) නැවත අඳියි
+  var me = mr, redraw = function () { mVer++; try { W.dispatchEvent(new Event('v3dmoon')); } catch (e) {} };
+  r.domElement.addEventListener('webglcontextlost', function (e) { e.preventDefault(); me.px = 0;
+    setTimeout(function () { if (mr !== me) return; var lost = true; try { lost = r.getContext().isContextLost(); } catch (x) {}
+      if (!lost) return; try { r.dispose(); } catch (x) {} try { mrInit(me.t); redraw(); } catch (x) { mr = me; } }, 2000); }, false);
+  r.domElement.addEventListener('webglcontextrestored', function () { if (mr !== me) return; me.px = 0; redraw(); }, false);
 }
 function paint(cv, date, t) { // real phase angle + real libration (+ tiny idle sway when t given)
   if (!mr || !cv) return;
@@ -104,12 +110,15 @@ function paint(cv, date, t) { // real phase angle + real libration (+ tiny idle 
   mr.u.uEs.value = Math.pow(1 - ill, 2);
   var px = Math.round((cv.clientWidth || +cv.getAttribute('data-s') || 50) * dpr(2));
   if (cv.width !== px) cv.width = cv.height = px;
-  mr.r.setSize(px, px, false); mr.r.render(mr.s, mr.c);
-  var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px);
+  // එකම ප්‍රමාණයේ WebGL බෆරයක (256px, විශාල canvas එකකට පමණක් වැඩි) අඳිමින් canvas එකට කුඩා කර පිටපත් කරයි — කාල රේඛාවේ සඳ 30
+  // සහ ප්‍රධාන සඳ අතර නිතර setSize() කිරීමෙන් Android GPU මතකය පිරී WebGL context එක නැති වී තිරය සුදු වීම වළක්වයි.
+  var S = Math.max(256, Math.min(px, 1024)); if (mr.px !== S) { mr.r.setSize(S, S, false); mr.px = S; }
+  mr.r.render(mr.s, mr.c);
+  var x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, px, px); x.imageSmoothingQuality = 'high';
   // දකුණු අර්ධගෝලයේ සිට සඳ බලන විට රූපය 180°කින් හැරී පෙනේ (script.js → isSouthernViewer)
   var south = false; try { south = typeof W.isSouthernViewer === 'function' && W.isSouthernViewer(); } catch (e) {}
-  if (south) { x.translate(px / 2, px / 2); x.rotate(Math.PI); x.drawImage(mr.r.domElement, -px / 2, -px / 2); x.setTransform(1, 0, 0, 1, 0, 0); }
-  else x.drawImage(mr.r.domElement, 0, 0);
+  if (south) { x.translate(px / 2, px / 2); x.rotate(Math.PI); x.drawImage(mr.r.domElement, 0, 0, S, S, -px / 2, -px / 2, px, px); x.setTransform(1, 0, 0, 1, 0, 0); }
+  else x.drawImage(mr.r.domElement, 0, 0, S, S, 0, 0, px, px);
 }
 function mini(d) {
   if (!mr) return; var el = $('miniMoonVisual'); if (!el) return;
