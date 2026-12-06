@@ -8,6 +8,7 @@
    • තාරකා විද්‍යාත්මක පෝය (සැබෑ පූර්ණ / නව චන්ද්‍ර මොහොත) = දිනය වටා කොටුවක් (පසළොස්වක කහ, අමාවක කළු).
    • සිල් සමාදන් වන දින (ශ්‍රී ලංකා පෝය කමිටු ක්‍රමයට ගණනය; සිංහල භාෂාවෙන් පමණි) = ඉලක්කම යටින් නිල් ඉරක් — පසළොස්වක / අමාවක: අඛණ්ඩ ඉර,
      පුර අටවක: කැඩි ඉර, අව අටවක: තිත් පේළිය — silOf() බලන්න.
+   • අනෙක් භාෂා: පුර අටවක / අව අටවක පමණක් (කැඩි / තිත් නිල් ඉර) — එම කලාපයේ උපෝසථ දිනයට දින 8 කට පසු (eighthOf()).
      ලොව පිළිගත් ක්‍රමය: එම මොහොත (Astronomy Engine) උපාංගයේ දේශීය වේලාවෙන් වැටෙන දින දර්ශන දිනය —
      මොහොතක් නිසා එක් කලාපයක එය සැමවිටම එක් දිනයක් පමණි (මැදියම අසල නම් කලාප අනුව දිනය වෙනස් විය හැක).
      පෝය දින poyaList (script.js) වෙතින් — ප්‍රධාන පිටුවේ කලාපය (ශ්‍රී ලංකා / තායි / මියන්මාර්) අනුව.
@@ -32,6 +33,9 @@
     silFN:  { si: 'පසළොස්වක / අමාවක', en: 'Full / new moon' },
     silQ1:  { si: 'පුර අටවක', en: 'Waxing 8th (first quarter)' },
     silQ3:  { si: 'අව අටවක', en: 'Waning 8th (last quarter)' },
+    eighth: { si: 'අටවක දින', en: 'Eighth-day Uposatha', hi: 'अष्टमी उपोसथ', my: '၈ ရက် ဥပုသ်', th: 'วันพระ ๘ ค่ำ', zh: '初八、廿三布萨', vi: 'Uposatha ngày mồng 8' },
+    q1n:    { si: 'පුර අටවක', en: 'Waxing 8th', hi: 'शुक्ल अष्टमी', my: 'လဆန်း ၈ ရက်', th: 'ขึ้น ๘ ค่ำ', zh: '初八（上弦）', vi: 'Mồng 8 (thượng huyền)' },
+    q3n:    { si: 'අව අටවක', en: 'Waning 8th', hi: 'कृष्ण अष्टमी', my: 'လဆုတ် ၈ ရက်', th: 'แรม ๘ ค่ำ', zh: '廿三（下弦）', vi: '23 (hạ huyền)' },
     noteT:  { si: 'සලකුණු පිළිබඳ', en: 'About the marks', hi: 'चिह्नों के बारे में', my: 'အမှတ်အသားများအကြောင်း', th: 'เกี่ยวกับสัญลักษณ์', zh: '标记说明', vi: 'Giải thích các ký hiệu' },
     noteU:  { si: 'උපෝසථ දින — ත්‍රිපිටකය, අටුවා සහ ටීකාවල දැක්වෙන ක්‍රමයට අනුව ගණනය කළ උපෝසථ දින.',
               en: 'Uposatha days — calculated according to the method given in the Tipiṭaka, its Aṭṭhakathā commentaries and Ṭīkā sub-commentaries.',
@@ -188,6 +192,27 @@
     return out;
   }
 
+  /* ---- අනෙක් භාෂා: පුර අටවක / අව අටවක — එම කලාපයේ (ශ්‍රී ලංකා / තායි / මියන්මාර්) උපෝසථ දින අනුව ----
+     අමාවක උපෝසථයට දින 8 කට පසු = පුර අටවක (ලසන් 8 / ขึ้น ๘ ค่ำ), පසළොස්වකට දින 8 කට පසු = අව අටවක (ලසුත් 8 / แรม ๘ ค่ำ).
+     මියන්මාර් කලාපයේ (බුරුම භාෂාව) උපෝසථ දින mm-poya.js මගින් — එම නිසා අටවකද මියන්මාර් දින දර්ශනය අනුවමයි. */
+  var EC = {};
+  function eighthOf(y) {
+    var rg = (typeof poyaRegion !== 'undefined') ? poyaRegion : 'lk', key = rg + y;
+    if (EC[key]) return EC[key];
+    var out = {};
+    [poyaOf(y - 1), poyaOf(y)].forEach(function (pm) {
+      for (var k in pm) {
+        var p = k.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + 8);
+        if (d.getFullYear() === y) out[iso(y, d.getMonth(), d.getDate())] = pm[k] === 'new' ? 'q1' : 'q3';
+      }
+    });
+    EC[key] = out;
+    return out;
+  }
+  function silMarks(y) { return lang() === 'si' ? silOf(y) : eighthOf(y); }
+  // Android widget (reminders.js) — ප්‍රධාන දින දර්ශනයේ සලකුණු තුනම: උපෝසථ, සැබෑ පූර්ණ / නව සඳ, සිල් / අටවක දින
+  W.calMarks = function (y) { return { poya: poyaOf(y), astro: astroOf(y), sil: silMarks(y) }; };
+
   function hm(dt) { return p2(dt.getHours()) + ':' + p2(dt.getMinutes()); }
 
   /* ---------------------------- CSS ---------------------------- */
@@ -323,7 +348,10 @@ body.dark-mode .date-row .cal-ico{background:var(--t-in-bg,rgba(255,255,255,.07)
       (lang() === 'si' ? '<div class="cl-lgg"><span class="cl-lgt">' + esc(L(TX.sil)) + '</span><div class="cl-lgr">' +
         '<span class="cl-lg"><i class="s1"></i>' + esc(L(TX.silFN)) + '</span>' +
         '<span class="cl-lg"><i class="s2"></i>' + esc(L(TX.silQ1)) + '</span>' +
-        '<span class="cl-lg"><i class="s3"></i>' + esc(L(TX.silQ3)) + '</span></div></div>' : '') +
+        '<span class="cl-lg"><i class="s3"></i>' + esc(L(TX.silQ3)) + '</span></div></div>' :
+       '<div class="cl-lgg"><span class="cl-lgt">' + esc(L(TX.eighth)) + '</span><div class="cl-lgr">' +
+        '<span class="cl-lg"><i class="s2"></i>' + esc(L(TX.q1n)) + '</span>' +
+        '<span class="cl-lg"><i class="s3"></i>' + esc(L(TX.q3n)) + '</span></div></div>') +
       '<span class="cl-lg"><i class="tdy"></i>' + esc(L(TX.today)) + '</span>' +
       '<button type="button" class="cl-today" data-today="1">' + esc(L(TX.today)) + '</button></div>';
   }
@@ -337,7 +365,7 @@ body.dark-mode .date-row .cal-ico{background:var(--t-in-bg,rgba(255,255,255,.07)
   }
 
   function monthHtml() {
-    var sm = silOf(Y), pm = poyaOf(Y), am = astroOf(Y), td = todayISO(), sel = mainISO(), wd = wdNames();
+    var sm = silMarks(Y), pm = poyaOf(Y), am = astroOf(Y), td = todayISO(), sel = mainISO(), wd = wdNames();
     var first = new Date(Y, M, 1).getDay(), n = new Date(Y, M + 1, 0).getDate();
     var h = navRow('y', yearText(Y), 'y-1', 'y+1', Y <= YMIN, Y >= YMAX, L(TX.prevY), L(TX.nextY)) +
       navRow('m', monName(Y, M), 'm-1', 'm+1', Y <= YMIN && M === 0, Y >= YMAX && M === 11, L(TX.prevM), L(TX.nextM)) +
@@ -356,14 +384,14 @@ body.dark-mode .date-row .cal-ico{background:var(--t-in-bg,rgba(255,255,255,.07)
       if (s === sel && !k) c += ' sel';
       var t = k ? L(k === 'full' ? TX.full : TX.nw) : '';
       if (a) t += (t ? ' · ' : '') + L(TX.astro) + ': ' + L(a.k === 'full' ? TX.fullS : TX.newS) + ' ' + hm(a.t);
-      if (sv) t += (t ? ' · ' : '') + L(TX.sil) + ': ' + L(sv === 'q1' ? TX.silQ1 : sv === 'q3' ? TX.silQ3 : sv === 'full' ? TX.fullS : TX.newS);
+      if (sv) t += (t ? ' · ' : '') + L(lang() === 'si' ? TX.sil : TX.eighth) + ': ' + L(sv === 'q1' ? (lang() === 'si' ? TX.silQ1 : TX.q1n) : sv === 'q3' ? (lang() === 'si' ? TX.silQ3 : TX.q3n) : sv === 'full' ? TX.fullS : TX.newS);
       h += '<button type="button" class="' + c + '" data-d="' + s + '"' + (t ? ' title="' + esc(t) + '"' : '') + ' aria-label="' + esc(d + ' ' + monName(Y, M) + (t ? ' — ' + t : '')) + '"><span class="dn">' + d + '</span></button>';
     }
     return h + '</div>' + foot() + noteHtml();
   }
 
   function yearHtml() {
-    var sm = silOf(Y), pm = poyaOf(Y), am = astroOf(Y), td = todayISO(), wd = wdMini(), cm = new Date().getFullYear() === Y ? new Date().getMonth() : -1;
+    var sm = silMarks(Y), pm = poyaOf(Y), am = astroOf(Y), td = todayISO(), wd = wdMini(), cm = new Date().getFullYear() === Y ? new Date().getMonth() : -1;
     var h = navRow('m', yearText(Y), 'y-1', 'y+1', Y <= YMIN, Y >= YMAX, L(TX.prevY), L(TX.nextY)) + '<div class="cl-yr">';
     for (var m = 0; m < 12; m++) {
       var first = new Date(Y, m, 1).getDay(), n = new Date(Y, m + 1, 0).getDate();

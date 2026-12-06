@@ -65,6 +65,7 @@
            'The chosen sound plays once at your notification volume; on Silent / Vibrate the phone vibrates. If the phone was off at the time, the reminder appears when it is switched on again (within 12 hours). Set 60 days ahead — renewed each time you open the app.'],
     wCal: ['මාසික දින දර්ශනය', 'Monthly calendar'], wCalD: ['පසළොස්වක (කහ) හා අමාවක (කළු) උපෝසථ දින, අද දිනය', 'Full-moon (yellow) and new-moon (black) Uposatha days, today'],
     wEra: ['බුද්ධ වර්ෂය', 'Buddhist Era'], wEraD: ['වර්ෂය, මාසය, දිනය සහ අතික්කන්ත / අවසිට්ඨ — කුඩාවට', 'Year, month, day with Atikkanta / Avasiṭṭha — compact'],
+    wDawn: ['අරුණෝදය සහ මධ්‍යහ්නය', 'Dawn & noon'], wDawnD: ['අද අරුණෝදය හා මධ්‍යහ්න වේලාවන් — ඔබේ ස්ථානයට', 'Today\'s dawn and noon times for your location'],
     wCombo: ['දින දර්ශනය + බුද්ධ වර්ෂය', 'Calendar + Buddhist Era'], wComboD: ['දෙකම එක widget එකක', 'Both in one widget'],
     add: ['＋ එක් කරන්න', '＋ Add'], placed: ['තිරයේ ඇත: {0}', 'On screen: {0}'],
     howAdd: ['මුල් තිරයේ හිස් තැනක් දිගු වේලාවක් ඔබා "Widgets" → "Buddhist Era" තෝරන්න.', 'Long-press an empty spot on the home screen → "Widgets" → "Buddhist Era".'],
@@ -166,15 +167,40 @@
     return { r: [bY, bM, tithi, bY - 1, bM - 1, tithi - 1, 5000 - bY, totM - bM, avsD], st: st };
   }
   function firstLine(id, def) { var e = doc.getElementById(id); var t = e ? (e.innerText || e.textContent || '') : ''; t = t.split('\n')[0].trim(); return t || def; }
+  /* widget දින දර්ශනයේ සලකුණු — ප්‍රධාන දින දර්ශනය (calendar.js → calMarks) මෙන්: සැබෑ පූර්ණ / නව සඳ (කොටුව) සහ
+     සිල් දින (සිංහල) / පුර-අව අටවක (අනෙක් භාෂා) — යටින් නිල් ඉර */
+  function calMarks(fromISO, toISO) {
+    var astro = {}, sil = {};
+    if (typeof W.calMarks !== 'function') return { astro: astro, sil: sil };
+    for (var y = +fromISO.slice(0, 4); y <= +toISO.slice(0, 4); y++) {
+      var m; try { m = W.calMarks(y); } catch (e) { continue; }
+      var k;
+      for (k in m.astro) if (k >= fromISO && k <= toISO) astro[k] = m.astro[k].k === 'full' ? 'f' : 'n';
+      for (k in m.sil) if (k >= fromISO && k <= toISO) sil[k] = { full: 'f', 'new': 'n', q1: '1', q3: '3' }[m.sil[k]] || '';
+    }
+    return { astro: astro, sil: sil };
+  }
+  /* අරුණෝදය / මධ්‍යහ්න widget — ඉදිරි දින 200 (මධ්‍යම රාත්‍රියේ සිට මිනිත්තු), ස්ථානය = අරුණ පිටුවේ තෝරාගත් (නැත්නම් කොළඹ) */
+  var DNDAYS = 200;
+  function dawnNoon(t0) {
+    var o = observer(), t = [];
+    for (var i = 0; i < DNDAYS; i++) {
+      var x = sunOf(addD(t0, i), o);
+      t.push([x.dawn ? x.dawn.getHours() * 60 + x.dawn.getMinutes() : -1, x.noon ? x.noon.getHours() * 60 + x.noon.getMinutes() : -1]);
+    }
+    return { start: isoOf(t0), t: t };
+  }
   function widgetData() {
     var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var mFrom = isoOf(new Date(t0.getFullYear(), t0.getMonth() - 3, 1)), mTo = isoOf(new Date(t0.getFullYear(), t0.getMonth() + 15, 0)), cm = calMarks(mFrom, mTo);
     var rows = [], st = [];
     for (var i = 0; i < WDAYS; i++) { var e; try { e = eraOf(addD(t0, i)); } catch (x) { e = { r: [], st: '' }; } rows.push(e.r); st.push(e.st); }
     var names = (typeof W.calNames === 'function') ? W.calNames() : null;
     var l = lang();
     return {
       v: 1, lang: l, start: isoOf(t0), rows: rows, st: st,
-      poya: poyaMap(isoOf(new Date(t0.getFullYear(), t0.getMonth() - 3, 1)), isoOf(new Date(t0.getFullYear(), t0.getMonth() + 15, 0))),
+      poya: poyaMap(mFrom, mTo), astro: cm.astro, sil: cm.sil, dn: dawnNoon(t0),
+      dnl: lang() === 'si' ? { dawn: 'අරුණෝදය', noon: 'මධ්‍යහ්නය' } : lang() === 'en' ? { dawn: 'Dawn-rise', noon: 'Noon' } : { dawn: TT('Dawn'), noon: TT('Noon') },
       mon: names ? names.mon : null, wd: names ? names.wd : null, title: l === 'zh' ? '{y}年 {m}' : '{m} {y}',
       lbl: { atk: firstLine('ui-label-atikkanta', 'Atikkanta'), avs: firstLine('ui-label-avasittha', 'Avasiṭṭha'), be: T('be'),
         y: firstLine('ui-short-y1', 'Y'), m: firstLine('ui-short-m1', 'M'), d: firstLine('ui-short-d1', 'D') }
@@ -284,7 +310,7 @@
     h += '<div class="rm-info">' + es(T('note')) + '</div>';
     h += '<h3>' + es(T('hSound')) + '</h3><div class="rm-card" id="remSnd">' + soundHtml(c) + '</div><div class="rm-info">' + es(T('soundNote')) + '</div>';
     h += '<h3>' + es(T('hWid')) + '</h3><div class="rm-card">' +
-      wRow('calendar', '📅', 'wCal', 'wCalD', wc.calendar, pin) + wRow('era', '☸️', 'wEra', 'wEraD', wc.era, pin) + wRow('combo', '🗓️', 'wCombo', 'wComboD', wc.combo, pin) + '</div>';
+      wRow('calendar', '📅', 'wCal', 'wCalD', wc.calendar, pin) + wRow('era', '☸️', 'wEra', 'wEraD', wc.era, pin) + wRow('combo', '🗓️', 'wCombo', 'wComboD', wc.combo, pin) + wRow('dawn', '🌅', 'wDawn', 'wDawnD', wc.dawn, pin) + '</div>';
     if (!pin) h += '<div class="rm-info">' + es(T('howAdd')) + '</div>';
     h += '<h3>' + es(T('look')) + '</h3><div class="rm-card"><div class="rm-chips">';
     [['auto', 'sAuto'], ['light', 'sLight'], ['dark', 'sDark'], ['clear', 'sClear'], ['clearDark', 'sClearDark']].forEach(function (s) {

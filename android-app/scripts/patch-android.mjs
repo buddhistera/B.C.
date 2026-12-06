@@ -61,7 +61,7 @@ if (!m.includes('.ReminderReceiver"')) {
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
-        </receiver>` + widget('CalendarWidget', 'be_widget_calendar', 'be_w_cal') + widget('EraWidget', 'be_widget_era', 'be_w_era') + widget('ComboWidget', 'be_widget_combo', 'be_w_combo') + '\n    ';
+        </receiver>` + widget('CalendarWidget', 'be_widget_calendar', 'be_w_cal') + widget('EraWidget', 'be_widget_era', 'be_w_era') + widget('ComboWidget', 'be_widget_combo', 'be_w_combo') + widget('DawnWidget', 'be_widget_dawn', 'be_w_dawn') + '\n    ';
   must(m.includes('</application>'), '</application> not found');
   m = m.replace('</application>', rx + '</application>');
 }
