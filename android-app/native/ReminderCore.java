@@ -7,18 +7,26 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.database.Cursor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.OpenableColumns;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONArray;
@@ -33,6 +41,11 @@ import org.json.JSONObject;
  *    සිහි කැඳවීම් (වර්ගයකට එකක් — අවසාන එක) එවිටම පෙන්වයි.
  *  • ශබ්දය: res/raw/be_snd_<නම>.ogg — ඇප් එකේ තෝරාගත් එක, එක් වරක් (ශබ්දයකට එක් නාලිකාවක්: Android 8+ හි නාලිකාවක ශබ්දය පසුව
  *    වෙනස් කළ නොහැකි නිසා). උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්ම වාදනය වේ; Sound off නම් vibrate (පද්ධතිය තීරණය කරයි).
+ *  • "phone" = දුරකථනයේම (පද්ධති) දැනුම්දීම් ශබ්දයක් — Android ශබ්ද තෝරනය (RingtoneManager) මගින් තෝරා URI එක මෙහි සුරකී.
+ *    පද්ධති ශබ්දවලට අවසරයක් අවශ්‍ය නැත. දුරකථනයේ ගොනු අතර ඇති ශබ්දයක් තේරුවොත් පමණක් "Music and audio"
+ *    (READ_MEDIA_AUDIO; Android 12 හෝ ඊට අඩු: READ_EXTERNAL_STORAGE) අවසරය එම මොහොතේ ඉල්ලයි (RemindersPlugin).
+ *  • බාගත කළ ශබ්ද ගොනුවක් (Android 10+): ගොනු තෝරනයෙන් තෝරා Notifications/Buddhist Era/ ෆෝල්ඩරයට පිටපත් කරයි —
+ *    ඇප් එකම සෑදූ ගොනුවක් නිසා කිසිදු අවසරයකින් තොරව කියවිය හැක; දුරකථනයේ ශබ්ද ලැයිස්තුවේද පෙනේ. importSound().
  */
 final class ReminderCore {
     private ReminderCore() {}
@@ -41,6 +54,7 @@ final class ReminderCore {
     static final String K_ITEMS = "items";
     static final String CHANNEL_PREFIX = "be_rem_";
     static final String[] SOUNDS = { "ting", "notify", "chime", "green", "power" };
+    static final String PHONE = "phone";             // දුරකථනයේ ශබ්දයක් (URI = prefs "sysUri")
     static final String ACTION_FIRE = "app.vercel.buddhist_era.twa.REMINDER_FIRE";
     static final String ACTION_TICK = "app.vercel.buddhist_era.twa.WIDGET_TICK";
     static final long STALE_MS = 12L * 60L * 60L * 1000L;    // වසා තිබූ කාලයේ ගෙවුණු සිහි කැඳවීමක් පෙන්වන උපරිම ප්‍රමාදය
@@ -88,20 +102,109 @@ final class ReminderCore {
         return R.raw.be_snd_ting;
     }
 
+    static String sysUri(Context c) { return prefs(c).getString("sysUri", ""); }
+    static String sysTitle(Context c) { return prefs(c).getString("sysTitle", ""); }
+
     static String sound(Context c) {
         String s = prefs(c).getString("sound", "ting");
+        if (PHONE.equals(s)) return sysUri(c).isEmpty() ? "ting" : PHONE;
         for (String k : SOUNDS) if (k.equals(s)) return s;
         return "ting";
     }
 
     static void setSound(Context c, String s) {
         if (s == null) return;
+        if (PHONE.equals(s)) { if (!sysUri(c).isEmpty()) prefs(c).edit().putString("sound", s).apply(); return; }
         for (String k : SOUNDS) if (k.equals(s)) { prefs(c).edit().putString("sound", s).apply(); return; }
     }
 
-    static String channel(Context c) { return CHANNEL_PREFIX + sound(c); }
+    /** දුරකථනයේ ශබ්දයක් සුරකී (තෝරනයෙන් ලැබුණු URI) — පසුව එය "phone" ලෙස තෝරා ගනී */
+    static void setPhoneSound(Context c, Uri u, String title, boolean own) {
+        SharedPreferences p = prefs(c);
+        String old = p.getString("ownUri", "");
+        if (!old.isEmpty() && !old.equals(u.toString())) {      // අප කලින් පිටපත් කළ (දැන් භාවිත නොවන) ගොනුව ඉවත් කරයි
+            try { c.getContentResolver().delete(Uri.parse(old), null, null); } catch (Exception ignored) { }
+        }
+        p.edit().putString("sysUri", u.toString()).putString("sysTitle", title == null ? "" : title)
+                .putString("ownUri", own ? u.toString() : "").putString("sound", PHONE).apply();
+    }
+
+    static final long MAX_IMPORT = 20L * 1024L * 1024L;     // 20 MB
+
+    /** ගොනු තෝරනයෙන් ලැබුණු ශබ්ද ගොනුව Notifications/Buddhist Era/ වෙත පිටපත් කරයි (Android 10+, අවසරයක් නැතිව). අසාර්ථක නම් null. */
+    static Uri importSound(Context c, Uri src) {
+        if (Build.VERSION.SDK_INT < 29 || src == null) return null;
+        ContentResolver cr = c.getContentResolver();
+        String name = "Buddhist Era sound";
+        try (Cursor q = cr.query(src, new String[] { OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE }, null, null, null)) {
+            if (q != null && q.moveToFirst()) {
+                String n = q.getString(0);
+                if (n != null && !n.trim().isEmpty()) name = n.trim();
+                if (!q.isNull(1) && q.getLong(1) > MAX_IMPORT) return null;
+            }
+        } catch (Exception ignored) { }
+        String mime = cr.getType(src);
+        if ("application/ogg".equals(mime)) mime = "audio/ogg";
+        if (mime == null || !mime.startsWith("audio/")) mime = "audio/mpeg";
+        ContentValues v = new ContentValues();
+        v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+        v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+        v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_NOTIFICATIONS + "/Buddhist Era");
+        v.put(MediaStore.Audio.Media.IS_NOTIFICATION, 1);
+        v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri dst = null;
+        try {
+            dst = cr.insert(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), v);
+            if (dst == null) return null;
+            long total = 0;
+            try (InputStream in = cr.openInputStream(src); OutputStream out = cr.openOutputStream(dst)) {
+                if (in == null || out == null) throw new java.io.IOException("stream");
+                byte[] buf = new byte[64 * 1024];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    total += n;
+                    if (total > MAX_IMPORT) throw new java.io.IOException("too large");
+                    out.write(buf, 0, n);
+                }
+            }
+            v.clear();
+            v.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            cr.update(dst, v, null, null);
+            return dst;
+        } catch (Exception e) {
+            if (dst != null) { try { cr.delete(dst, null, null); } catch (Exception ignored) { } }
+            return null;
+        }
+    }
+
+    /** ගොනු නාමයෙන් දිගුව (.mp3 ආදී) ඉවත් කළ නම */
+    static String baseName(String n) {
+        if (n == null) return "";
+        int d = n.lastIndexOf('.');
+        return d > 0 ? n.substring(0, d) : n;
+    }
+
+    /** ඇප් එකට මෙම ශබ්දය අවසරයකින් තොරව කියවිය හැකිද? (පද්ධති ශබ්ද: ඔව්; දුරකථනයේ ගොනු අතර ඇති ශබ්ද: බොහෝ විට නැත) */
+    static boolean canRead(Context c, Uri u) {
+        if (u == null) return false;
+        try (AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(u, "r")) {
+            return fd != null;
+        } catch (Exception e) { return false; }
+    }
+
+    /** ශබ්දයකට එක් නාලිකාවක්; දුරකථන ශබ්දයට URI එක අනුව (වෙනත් ශබ්දයක් තේරූ විට නව නාලිකාවක්) */
+    static String channel(Context c) {
+        String s = sound(c);
+        if (PHONE.equals(s)) return CHANNEL_PREFIX + "p" + Integer.toHexString(sysUri(c).hashCode());
+        return CHANNEL_PREFIX + s;
+    }
 
     static Uri soundUri(Context c, String name) {
+        if (PHONE.equals(name)) {
+            String u = sysUri(c);
+            if (!u.isEmpty()) return Uri.parse(u);
+            name = "ting";
+        }
         return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + soundRes(name));
     }
 
@@ -160,6 +263,7 @@ final class ReminderCore {
 
     static void show(Context c, int id, String title, String body, long when) {
         if (!canNotify(c)) return;
+        if (PHONE.equals(sound(c)) && !canRead(c, soundUri(c, PHONE))) prefs(c).edit().putString("sound", "ting").apply();   // අවසරය ඉවත් කළා / ගොනුව මැකුවා
         ensureChannel(c, null, null);
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, channel(c))
                 .setSmallIcon(R.drawable.ic_stat_be)

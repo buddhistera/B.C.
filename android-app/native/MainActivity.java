@@ -28,17 +28,29 @@ public class MainActivity extends BridgeActivity {
         try { updateManager = AppUpdateManagerFactory.create(this); } catch (Exception e) { updateManager = null; }
 
         // පහළ Back බොත්තම: අරුණ / උපෝසථ / සජ්ඣායනා ආදී පිටුවක සිට → ප්‍රධාන පිටුවට (එම පිටු history.pushState යොදන නිසා
-        // WebView හි "ආපසු" පියවරක් ඇත). ප්‍රධාන පිටුවේදී පමණක් ඇප් එකෙන් ඉවත් වේ.
+        // WebView හි "ආපසු" පියවරක් ඇත). ප්‍රධාන පිටුවේදී (script.js → beSubPageOpen() == false) එක් වරක් එබූ විට ඇප් එකෙන්
+        // ඉවත් වේ — පිටු කිහිපයක් විවෘත කර වැසූ පසු history හි ඉතිරි වන පැරණි පියවර නොසලකා.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 WebView wv = bridge != null ? bridge.getWebView() : null;
-                if (wv != null && wv.canGoBack()) { wv.goBack(); return; }
-                setEnabled(false);
-                getOnBackPressedDispatcher().onBackPressed();
-                setEnabled(true);
+                if (wv == null) { exitApp(this); return; }
+                wv.evaluateJavascript(
+                    "(function(){try{return typeof window.beSubPageOpen==='function'?(window.beSubPageOpen()?'sub':'main'):'old';}catch(e){return 'old';}})()",
+                    v -> {
+                        boolean main = v != null && v.contains("main");
+                        if (!main && wv.canGoBack()) wv.goBack();
+                        else exitApp(this);
+                    });
             }
         });
+    }
+
+    /** Back බොත්තමේ පද්ධති ක්‍රියාව (ඇප් එකෙන් ඉවත් වීම) — අපගේ callback තාවකාලිකව අක්‍රිය කර */
+    private void exitApp(OnBackPressedCallback cb) {
+        cb.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        cb.setEnabled(true);
     }
 
     /**
