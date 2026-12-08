@@ -63,8 +63,10 @@
     soundNote: ['ඔබා අසා බලන්න — උපාංගයේ දැනුම්දීම් (notification) ශබ්ද මට්ටමෙන් වාදනය වේ.', 'Tap to listen — plays at your phone\'s notification volume.'],
     phoneSnd: ['දුරකථනයේ ශබ්දය', 'Phone sound'], pickPhone: ['දුරකථනයේ ශබ්දයක් තෝරන්න…', 'Choose a phone sound…'],
     pickOther: ['දුරකථනයේ වෙනත් ශබ්දයක්…', 'Another phone sound…'],
-    phoneDenied: ['එම ශබ්දය දුරකථනයේ ගොනු අතර ඇති එකකි — ගොනු අවසරයකින් තොරව භාවිත කළ නොහැක. දුරකථනයේම (පද්ධති) ශබ්දයක් තෝරන්න.',
-                  'That sound is stored among your phone\'s files and can\'t be used without a storage permission. Please choose one of the phone\'s built-in sounds.'],
+    pickFile: ['බාගත කළ ශබ්ද ගොනුවක් තෝරන්න…', 'Choose a downloaded sound file…'],
+    phoneDenied: ['"Music and audio" (සංගීතය හා ශබ්ද) අවසරය නොමැති නිසා එම ශබ්දය භාවිත කළ නොහැක. දුරකථනයේම ශබ්දයක් හෝ "බාගත කළ ශබ්ද ගොනුවක්" තෝරන්න.',
+                  'That sound can\'t be used without the "Music and audio" permission. Choose a built-in phone sound or "a downloaded sound file" instead.'],
+    fileFailed: ['ගොනුව භාවිත කළ නොහැකි විය (ශබ්ද ගොනුවක් නොවේ, නැත්නම් 20 MB ට වැඩියි).', 'That file couldn\'t be used (not a sound file, or larger than 20 MB).'],
     note: ['ශබ්දය ක්‍රියාත්මක නම් තෝරාගත් ශබ්දය එක් වරක් නාද වේ (දුරකථනයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්); Silent / Vibrate නම් කම්පනය වේ. උපාංගය වසා තිබූ කාලයේ වේලාව ගෙවුණේ නම්, නැවත දැල්වූ විට (පැය 12 ක් ඇතුළත) සිහි කැඳවීම පෙන්වයි. ඉදිරි දින 60 සඳහා සැකසේ — ඇප් එක විවෘත කරන විට නැවත අලුත් වේ.',
            'The chosen sound plays once at your notification volume; on Silent / Vibrate the phone vibrates. If the phone was off at the time, the reminder appears when it is switched on again (within 12 hours). Set 60 days ahead — renewed each time you open the app.'],
     wCal: ['මාසික දින දර්ශනය', 'Monthly calendar'], wCalD: ['පසළොස්වක (කහ) හා අමාවක (කළු) උපෝසථ දින, අද දිනය', 'Full-moon (yellow) and new-moon (black) Uposatha days, today'],
@@ -298,6 +300,8 @@
         es(sndName('phone')) + '</span><span class="pl" aria-hidden="true">▶</span></div>';
       h += '<div class="rm-snd" role="button" tabindex="0" data-act="pickPhone"><span class="ck"></span><span class="nm">📱 ' +
         es(T(phoneTitle() ? 'pickOther' : 'pickPhone')) + '</span><span class="pl" aria-hidden="true">›</span></div>';
+      if (lastStatus && lastStatus.fileOk) h += '<div class="rm-snd" role="button" tabindex="0" data-act="pickFile"><span class="ck"></span><span class="nm">📁 ' +
+        es(T('pickFile')) + '</span><span class="pl" aria-hidden="true">›</span></div>';
     }
     if (sndMsg) h += '<div class="rm-info" style="margin:0;padding:10px 14px">⚠️ ' + es(sndMsg) + '</div>';
     return h;
@@ -366,13 +370,14 @@
       if (act === 'perm') pl.requestPermission().then(function (s) { if (s && !s.notifications) pl.openNotificationSettings(); refresh(); syncNow(); });
       else if (act === 'exact') pl.openExactSettings();
       else if (act === 'sndToggle') { sndOpen = !sndOpen; sndMsg = ''; redrawSound(); }
-      else if (act === 'pickPhone') {
-        if (!pl.pickSound) return;
+      else if (act === 'pickPhone' || act === 'pickFile') {
+        var fn = act === 'pickFile' ? pl.pickFile : pl.pickSound; if (!fn) return;
         sndMsg = '';
-        pl.pickSound({ title: T('hSound') }).then(function (r) {
+        fn.call(pl, { title: T('hSound') }).then(function (r) {
           if (r) lastStatus = r;
-          if (r && r.picked) { var cp = cfg(); cp.sound = 'phone'; save(cp); }
+          if (r && r.picked) { var cp = cfg(); cp.sound = 'phone'; save(cp); try { pl.previewSound({ sound: 'phone' }); } catch (x) {} }
           else if (r && r.denied) sndMsg = T('phoneDenied');
+          else if (r && r.failed) sndMsg = T('fileFailed');
           redrawSound(); syncNow();
         }, function () {});
       }

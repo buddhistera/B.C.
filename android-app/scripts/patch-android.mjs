@@ -42,6 +42,11 @@ must(!/ACCESS_FINE_LOCATION"(?![^>]*tools:node="remove")/.test(m), 'ACCESS_FINE_
 for (const p of ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'RECEIVE_BOOT_COMPLETED', 'VIBRATE']) {
   if (!m.includes(`android.permission.${p}"`)) m = m.replace(/(<application\b)/, `<uses-permission android:name="android.permission.${p}" />\n    $1`);
 }
+// 2c) සිහි කැඳවීම් ශබ්දය — දුරකථනයේ ගොනු අතර ඇති ශබ්දයක් තේරුවොත් පමණක් ඉල්ලයි ("Music and audio"; Play ප්‍රකාශනයක් අවශ්‍ය නැත).
+//     Android 13+: READ_MEDIA_AUDIO;  Android 12 හෝ ඊට අඩු: READ_EXTERNAL_STORAGE (maxSdkVersion 32).
+//     බාගත කළ ගොනුවක් ඇප් එක Notifications/ වෙත පිටපත් කරන්නේ අවසරයක් නැතිව (Android 10+ MediaStore).
+if (!m.includes('android.permission.READ_MEDIA_AUDIO"')) m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />\n    $1');
+if (!m.includes('android.permission.READ_EXTERNAL_STORAGE"')) m = m.replace(/(<application\b)/, '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />\n    $1');
 if (!m.includes('.ReminderReceiver"')) {
   const pkg = 'app.vercel.buddhist_era.twa';
   const widget = (cls, xml, label) => `

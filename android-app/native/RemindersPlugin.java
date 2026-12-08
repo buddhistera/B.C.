@@ -33,10 +33,15 @@ import org.json.JSONObject;
  *   test({ title, body, sound }) — දැන්ම එක් දැනුම්දීමක්
  *   previewSound({ sound }) / stopPreview() — ශබ්දය අසා බැලීම (දැනුම්දීම් ශබ්ද මට්ටමෙන්)
  *   pickSound({ title })        — Android ශබ්ද තෝරනය (දුරකථනයේ දැනුම්දීම් ශබ්ද); { picked, denied, ...status }
+ *                                 ගොනු අතර ඇති ශබ්දයක් නම් පමණක් "Music and audio" අවසරය එවිට ඉල්ලයි
+ *   pickFile()                  — බාගත කළ ශබ්ද ගොනුවක් (Android 10+; අවසරයක් නැත); { picked, failed, ...status }
  *   setWidgetData({ data, style }) — widget දත්ත (JSON පෙළ) හා පෙනුම
  *   pinWidget({ kind })         — "මුල් තිරයට එක් කරන්න" (Android 8+, launcher සහාය දක්වන්නේ නම්)
  */
-@CapacitorPlugin(name = "Reminders", permissions = { @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS }) })
+@CapacitorPlugin(name = "Reminders", permissions = {
+        @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS }),
+        @Permission(alias = "audio", strings = { Manifest.permission.READ_MEDIA_AUDIO }),          // Android 13+
+        @Permission(alias = "storage", strings = { Manifest.permission.READ_EXTERNAL_STORAGE }) }) // Android 12 හෝ ඊට අඩු
 public class RemindersPlugin extends Plugin {
 
     private JSObject state() {
@@ -56,6 +61,7 @@ public class RemindersPlugin extends Plugin {
         r.put("widgets", WidgetCore.counts(c));
         r.put("sound", ReminderCore.sound(c));
         r.put("phoneTitle", ReminderCore.sysTitle(c));
+        r.put("fileOk", Build.VERSION.SDK_INT >= 29);
         return r;
     }
 
@@ -157,29 +163,82 @@ public class RemindersPlugin extends Plugin {
         catch (Exception e) { JSObject r = state(); r.put("picked", false); r.put("unavailable", true); call.resolve(r); }
     }
 
+    private Uri pendingUri;
+
+    private String audioAlias() { return Build.VERSION.SDK_INT >= 33 ? "audio" : "storage"; }
+
+    private void usePhoneSound(Uri u, String title, boolean own) {
+        Context c = getContext();
+        if (title == null || title.isEmpty()) {
+            try { Ringtone rt = RingtoneManager.getRingtone(c, u); if (rt != null) title = rt.getTitle(c); } catch (Exception ignored) { }
+        }
+        ReminderCore.setPhoneSound(c, u, title, own);
+        ReminderCore.ensureChannel(c, null, null);
+        ReminderCore.scheduleNext(c);
+    }
+
+    private void finish(PluginCall call, boolean picked, String flag) {
+        JSObject r = state();
+        r.put("picked", picked);
+        if (flag != null) r.put(flag, true);
+        call.resolve(r);
+    }
+
     @ActivityCallback
     private void pickResult(PluginCall call, ActivityResult result) {
         if (call == null) return;
-        Context c = getContext();
         Uri u = null;
         if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
             u = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
         }
-        boolean picked = false, denied = false;
-        if (u != null) {
-            if (ReminderCore.canRead(c, u)) {
-                String title = "";
-                try { Ringtone rt = RingtoneManager.getRingtone(c, u); if (rt != null) title = rt.getTitle(c); } catch (Exception ignored) { }
-                ReminderCore.setPhoneSound(c, u, title);
-                ReminderCore.ensureChannel(c, null, null);
-                ReminderCore.scheduleNext(c);
-                picked = true;
-            } else denied = true;          // දුරකථනයේ ගොනු අතර ඇති ශබ්දයක් — අවසරයකින් තොරව භාවිත කළ නොහැක
+        if (u == null) { finish(call, false, null); return; }
+        if (ReminderCore.canRead(getContext(), u)) { usePhoneSound(u, null, false); finish(call, true, null); return; }
+        /* දුරකථනයේ ගොනු අතර ඇති ශබ්දයක් — "Music and audio" අවසරය දැන් ඉල්ලයි */
+        if (getPermissionState(audioAlias()) != PermissionState.GRANTED) {
+            pendingUri = u;
+            requestPermissionForAlias(audioAlias(), call, "audioPermResult");
+            return;
         }
-        JSObject r = state();
-        r.put("picked", picked);
-        r.put("denied", denied);
-        call.resolve(r);
+        finish(call, false, "denied");
+    }
+
+    @PermissionCallback
+    private void audioPermResult(PluginCall call) {
+        if (call == null) { pendingUri = null; return; }
+        Uri u = pendingUri;
+        pendingUri = null;
+        if (u != null && ReminderCore.canRead(getContext(), u)) { usePhoneSound(u, null, false); finish(call, true, null); }
+        else finish(call, false, "denied");
+    }
+
+    /** බාගත කළ ශබ්ද ගොනුවක් (mp3 / ogg / m4a …) — Android 10+ */
+    @PluginMethod
+    public void pickFile(PluginCall call) {
+        ReminderCore.stopPreview();
+        if (Build.VERSION.SDK_INT < 29) { finish(call, false, "unavailable"); return; }
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("audio/*");
+        try { startActivityForResult(call, i, "fileResult"); }
+        catch (Exception e) { finish(call, false, "unavailable"); }
+    }
+
+    @ActivityCallback
+    private void fileResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        Uri src = (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) ? result.getData().getData() : null;
+        if (src == null) { finish(call, false, null); return; }
+        final Context c = getContext();
+        new Thread(() -> {                 // විශාල ගොනු පිටපත් කිරීම UI නවත්වන්නේ නැතිව
+            Uri dst = ReminderCore.importSound(c, src);
+            if (dst == null) { finish(call, false, "failed"); return; }
+            String title = "";
+            try (android.database.Cursor q = c.getContentResolver().query(src, new String[] { android.provider.OpenableColumns.DISPLAY_NAME }, null, null, null)) {
+                if (q != null && q.moveToFirst()) title = ReminderCore.baseName(q.getString(0));
+            } catch (Exception ignored) { }
+            usePhoneSound(dst, title, true);
+            finish(call, true, null);
+        }).start();
     }
 
     @PluginMethod
