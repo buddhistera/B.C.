@@ -138,6 +138,7 @@ function attachChPinch(ov) {
     if (ratio !== 1) {
       currentZoom = pendingZoom;
       main.style.zoom = currentZoom;
+      main.style.setProperty('--chz', currentZoom);
       ov.scrollTop += focalY * (ratio - 1);
     }
     if (badge) badge.textContent = Math.round(currentZoom * 100) + '%';
@@ -159,6 +160,7 @@ function attachChPinch(ov) {
 
   /* ආරම්භයේදී මුල් zoom එක ක්ෂණිකව යොදයි */
   main.style.zoom = currentZoom;
+  main.style.setProperty('--chz', currentZoom);
 
   function dist(t) {
     var dx = t[0].clientX - t[1].clientX;
@@ -621,7 +623,16 @@ body.dark-mode #chOverlay.ch-mon .ch-mfab{background:var(--card);color:var(--g40
 /* overlay විවෘතව ඇති විට පිටුව පිටුපස ඇති animation නවතයි (ඒවා සෑම frame එකකම repaint වී ධර්ම චක්‍රයත් සමඟ තරග කරයි) */\
 body.ch-open::before,body.ch-open .app-container::before{animation-play-state:paused!important}\
 #chOverlay .ch-hero.v3d .ch-flame,#chOverlay .ch-hero.v3d .ch-glow{animation:none}\
-@media (min-width:720px){#chOverlay .ch-card{padding:24px 28px}#chOverlay .ch-main{padding:22px 18px 40px}#chOverlay .ch-pali{font-size:1.06rem;padding:20px 24px}}';
+/* සූම් කළ විට රාමු / පිරවුම් zoom සමඟ විශාල නොවේ (--chz = යෙදූ zoom අගය): පිටතින් x/zoom දී, zoom එකෙන් නැවත x වේ →\
+   අකුරු පමණක් විශාල වී පිටුවේ මුළු පළලම ලැබේ. ඇතුළත කඩ ඉරි රාමුව ඉවත් කර ඇත; පිටත රාමුව පිටුවේ අයිනටම. */\
+html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:calc(2px / var(--chz,1))}\
+#chOverlay .ch-card{padding:calc(16px / var(--chz,1)) calc(8px / var(--chz,1));border-left-width:calc(4px / var(--chz,1));border-radius:calc(12px / var(--chz,1))}\
+#chOverlay .ch-pali,#chOverlay .pm-pali{border:0;border-radius:calc(10px / var(--chz,1));padding:calc(14px / var(--chz,1)) calc(6px / var(--chz,1))}\
+#chOverlay .ch-mean{padding:calc(13px / var(--chz,1)) calc(8px / var(--chz,1));border-left-width:calc(4px / var(--chz,1))}\
+#chOverlay .pm-meaning{padding-left:calc(10px / var(--chz,1));padding-right:0;border-left-width:calc(4px / var(--chz,1))}\
+#chOverlay .ch-pali p.ch-im{padding-left:calc(9px / var(--chz,1));padding-right:calc(4px / var(--chz,1));border-left-width:calc(3px / var(--chz,1))}\
+@media (min-width:720px){#chOverlay .ch-card{padding:calc(24px / var(--chz,1)) calc(28px / var(--chz,1))}html #chOverlay .ch-main{padding:22px calc(18px / var(--chz,1)) 40px}#chOverlay .ch-pali{font-size:1.06rem;padding:calc(20px / var(--chz,1)) calc(18px / var(--chz,1))}}\
+@media (min-width:900px){html #chOverlay .ch-main{padding-left:calc(clamp(12px,3vw,48px) / var(--chz,1));padding-right:calc(clamp(12px,3vw,48px) / var(--chz,1))}}';
 
   function injectStyle() {
     if (document.getElementById('chStyle')) return;

@@ -2,7 +2,10 @@ package app.vercel.buddhist_era.twa;
 
 import android.Manifest;
 import android.content.Context;
+import android.app.Activity;
 import android.content.Intent;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -12,7 +15,9 @@ import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import androidx.activity.result.ActivityResult;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import org.json.JSONArray;
@@ -27,6 +32,7 @@ import org.json.JSONObject;
  *   schedule({ items, channelName, channelDesc })  — ඉදිරි සිහි කැඳවීම් ලැයිස්තුව
  *   test({ title, body, sound }) — දැන්ම එක් දැනුම්දීමක්
  *   previewSound({ sound }) / stopPreview() — ශබ්දය අසා බැලීම (දැනුම්දීම් ශබ්ද මට්ටමෙන්)
+ *   pickSound({ title })        — Android ශබ්ද තෝරනය (දුරකථනයේ දැනුම්දීම් ශබ්ද); { picked, denied, ...status }
  *   setWidgetData({ data, style }) — widget දත්ත (JSON පෙළ) හා පෙනුම
  *   pinWidget({ kind })         — "මුල් තිරයට එක් කරන්න" (Android 8+, launcher සහාය දක්වන්නේ නම්)
  */
@@ -49,6 +55,7 @@ public class RemindersPlugin extends Plugin {
         r.put("pinSupported", WidgetCore.pinSupported(c));
         r.put("widgets", WidgetCore.counts(c));
         r.put("sound", ReminderCore.sound(c));
+        r.put("phoneTitle", ReminderCore.sysTitle(c));
         return r;
     }
 
@@ -131,6 +138,48 @@ public class RemindersPlugin extends Plugin {
     public void previewSound(PluginCall call) {
         ReminderCore.playPreview(getContext(), call.getString("sound", "ting"));
         call.resolve();
+    }
+
+    /** දුරකථනයේ ශබ්ද ලැයිස්තුව (පද්ධති තෝරනය) — ගොනු අවසරයක් අවශ්‍ය නැත */
+    @PluginMethod
+    public void pickSound(PluginCall call) {
+        ReminderCore.stopPreview();
+        Intent i = new Intent(RingtoneManager.ACTION_RINGTONE_PICKER);
+        i.putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_NOTIFICATION);
+        i.putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false);
+        i.putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true);
+        i.putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, Settings.System.DEFAULT_NOTIFICATION_URI);
+        String t = call.getString("title");
+        if (t != null && !t.isEmpty()) i.putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, t);
+        String cur = ReminderCore.sysUri(getContext());
+        if (!cur.isEmpty()) i.putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(cur));
+        try { startActivityForResult(call, i, "pickResult"); }
+        catch (Exception e) { JSObject r = state(); r.put("picked", false); r.put("unavailable", true); call.resolve(r); }
+    }
+
+    @ActivityCallback
+    private void pickResult(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        Context c = getContext();
+        Uri u = null;
+        if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+            u = result.getData().getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        }
+        boolean picked = false, denied = false;
+        if (u != null) {
+            if (ReminderCore.canRead(c, u)) {
+                String title = "";
+                try { Ringtone rt = RingtoneManager.getRingtone(c, u); if (rt != null) title = rt.getTitle(c); } catch (Exception ignored) { }
+                ReminderCore.setPhoneSound(c, u, title);
+                ReminderCore.ensureChannel(c, null, null);
+                ReminderCore.scheduleNext(c);
+                picked = true;
+            } else denied = true;          // දුරකථනයේ ගොනු අතර ඇති ශබ්දයක් — අවසරයකින් තොරව භාවිත කළ නොහැක
+        }
+        JSObject r = state();
+        r.put("picked", picked);
+        r.put("denied", denied);
+        call.resolve(r);
     }
 
     @PluginMethod

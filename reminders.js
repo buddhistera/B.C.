@@ -61,6 +61,10 @@
     exactBtn: ['අවසරය දෙන්න', 'Allow'],
     hSound: ['ශබ්දය තෝරන්න', 'Choose the sound'], play: ['අසන්න', 'Play'],
     soundNote: ['ඔබා අසා බලන්න — උපාංගයේ දැනුම්දීම් (notification) ශබ්ද මට්ටමෙන් වාදනය වේ.', 'Tap to listen — plays at your phone\'s notification volume.'],
+    phoneSnd: ['දුරකථනයේ ශබ්දය', 'Phone sound'], pickPhone: ['දුරකථනයේ ශබ්දයක් තෝරන්න…', 'Choose a phone sound…'],
+    pickOther: ['දුරකථනයේ වෙනත් ශබ්දයක්…', 'Another phone sound…'],
+    phoneDenied: ['එම ශබ්දය දුරකථනයේ ගොනු අතර ඇති එකකි — ගොනු අවසරයකින් තොරව භාවිත කළ නොහැක. දුරකථනයේම (පද්ධති) ශබ්දයක් තෝරන්න.',
+                  'That sound is stored among your phone\'s files and can\'t be used without a storage permission. Please choose one of the phone\'s built-in sounds.'],
     note: ['ශබ්දය ක්‍රියාත්මක නම් තෝරාගත් ශබ්දය එක් වරක් නාද වේ (දුරකථනයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්); Silent / Vibrate නම් කම්පනය වේ. උපාංගය වසා තිබූ කාලයේ වේලාව ගෙවුණේ නම්, නැවත දැල්වූ විට (පැය 12 ක් ඇතුළත) සිහි කැඳවීම පෙන්වයි. ඉදිරි දින 60 සඳහා සැකසේ — ඇප් එක විවෘත කරන විට නැවත අලුත් වේ.',
            'The chosen sound plays once at your notification volume; on Silent / Vibrate the phone vibrates. If the phone was off at the time, the reminder appears when it is switched on again (within 12 hours). Set 60 days ahead — renewed each time you open the app.'],
     wCal: ['මාසික දින දර්ශනය', 'Monthly calendar'], wCalD: ['පසළොස්වක (කහ) හා අමාවක (කළු) උපෝසථ දින, අද දිනය', 'Full-moon (yellow) and new-moon (black) Uposatha days, today'],
@@ -274,7 +278,12 @@
   }
   /* ශබ්දය: තෝරාගත් එක පමණක් පෙනේ; එය ඔබූ විට අනෙක් ශබ්ද පහළට දිගහැරේ (භාෂාව තේරීම මෙන්) */
   var sndOpen = false;
-  function sndName(id) { for (var i = 0; i < SOUNDS.length; i++) if (SOUNDS[i][0] === id) return tr(SOUNDS[i][1], SOUNDS[i][2]); return id; }
+  var sndMsg = '';
+  function phoneTitle() { return (lastStatus && lastStatus.phoneTitle) || ''; }
+  function sndName(id) {
+    if (id === 'phone') return '📱 ' + (phoneTitle() || T('phoneSnd'));
+    for (var i = 0; i < SOUNDS.length; i++) if (SOUNDS[i][0] === id) return tr(SOUNDS[i][1], SOUNDS[i][2]); return id;
+  }
   function soundHtml(c) {
     var h = '<div class="rm-snd on rm-cur' + (sndOpen ? ' open' : '') + '" role="button" tabindex="0" data-act="sndToggle" aria-expanded="' + sndOpen + '">' +
       '<span class="ck">✓</span><span class="nm">' + es(sndName(c.sound)) + '</span>' +
@@ -284,6 +293,13 @@
       h += '<div class="rm-snd" role="button" tabindex="0" data-snd="' + x[0] + '"><span class="ck"></span><span class="nm">' + es(tr(x[1], x[2])) +
         '</span><span class="pl" aria-hidden="true">▶</span></div>';
     });
+    if (sndOpen) {                        // දුරකථනයේම ශබ්ද (පද්ධති ශබ්ද තෝරනය)
+      if (phoneTitle() && c.sound !== 'phone') h += '<div class="rm-snd" role="button" tabindex="0" data-snd="phone"><span class="ck"></span><span class="nm">' +
+        es(sndName('phone')) + '</span><span class="pl" aria-hidden="true">▶</span></div>';
+      h += '<div class="rm-snd" role="button" tabindex="0" data-act="pickPhone"><span class="ck"></span><span class="nm">📱 ' +
+        es(T(phoneTitle() ? 'pickOther' : 'pickPhone')) + '</span><span class="pl" aria-hidden="true">›</span></div>';
+    }
+    if (sndMsg) h += '<div class="rm-info" style="margin:0;padding:10px 14px">⚠️ ' + es(sndMsg) + '</div>';
     return h;
   }
   function redrawSound() { var b = doc.getElementById('remSnd'); if (b) b.innerHTML = soundHtml(cfg()); }
@@ -325,7 +341,7 @@
       if (nx) nx.innerHTML = nextText(it);
     }
   }
-  function refresh() { var pl = PL(); if (!pl || !OV) return; pl.status().then(function (s) { lastStatus = s; if (OV.classList.contains('on')) render(s); }, function () { render(lastStatus); }); }
+  function refresh() { var pl = PL(); if (!pl || !OV) return; pl.status().then(function (s) { lastStatus = s; var c = cfg(); if (s && c.sound === 'phone' && s.sound !== 'phone') { c.sound = s.sound || 'ting'; save(c); } if (OV.classList.contains('on')) render(s); }, function () { render(lastStatus); }); }
   function apply(needPerm) {
     var pl = PL(); if (!pl) return;
     var p = needPerm && anyOn(cfg()) ? pl.requestPermission() : Promise.resolve(null);
@@ -349,10 +365,20 @@
           play = t.getAttribute('data-play');
       if (act === 'perm') pl.requestPermission().then(function (s) { if (s && !s.notifications) pl.openNotificationSettings(); refresh(); syncNow(); });
       else if (act === 'exact') pl.openExactSettings();
-      else if (act === 'sndToggle') { sndOpen = !sndOpen; redrawSound(); }
+      else if (act === 'sndToggle') { sndOpen = !sndOpen; sndMsg = ''; redrawSound(); }
+      else if (act === 'pickPhone') {
+        if (!pl.pickSound) return;
+        sndMsg = '';
+        pl.pickSound({ title: T('hSound') }).then(function (r) {
+          if (r) lastStatus = r;
+          if (r && r.picked) { var cp = cfg(); cp.sound = 'phone'; save(cp); }
+          else if (r && r.denied) sndMsg = T('phoneDenied');
+          redrawSound(); syncNow();
+        }, function () {});
+      }
       else if (play) { try { pl.previewSound({ sound: play }); } catch (x) {} }
       else if (snd) {                       // තෝරා අසා බැලීම — තෝරාගත් එක ඉහළට, ලැයිස්තුව විවෘතව පවතී
-        var cs = cfg(); cs.sound = snd; save(cs);
+        var cs = cfg(); cs.sound = snd; save(cs); sndMsg = '';
         try { pl.previewSound({ sound: snd }); } catch (x) {}
         redrawSound(); syncNow();
       }
@@ -362,7 +388,7 @@
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && OV.classList.contains('on')) close(); });
     W.addEventListener('popstate', function () { if (pushed) { pushed = false; hide(); } });
   }
-  function hide() { sndOpen = false; if (OV) OV.classList.remove('on'); var pl = PL(); if (pl && pl.stopPreview) { try { pl.stopPreview(); } catch (e) {} } }
+  function hide() { sndOpen = false; sndMsg = ''; if (OV) OV.classList.remove('on'); var pl = PL(); if (pl && pl.stopPreview) { try { pl.stopPreview(); } catch (e) {} } }
   function close() { if (pushed) history.back(); else hide(); }
   W.openReminders = function () {
     if (!OV) build();

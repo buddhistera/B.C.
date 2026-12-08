@@ -11,6 +11,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
@@ -33,6 +34,8 @@ import org.json.JSONObject;
  *    සිහි කැඳවීම් (වර්ගයකට එකක් — අවසාන එක) එවිටම පෙන්වයි.
  *  • ශබ්දය: res/raw/be_snd_<නම>.ogg — ඇප් එකේ තෝරාගත් එක, එක් වරක් (ශබ්දයකට එක් නාලිකාවක්: Android 8+ හි නාලිකාවක ශබ්දය පසුව
  *    වෙනස් කළ නොහැකි නිසා). උපාංගයේ දැනුම්දීම් ශබ්ද මට්ටමෙන්ම වාදනය වේ; Sound off නම් vibrate (පද්ධතිය තීරණය කරයි).
+ *  • "phone" = දුරකථනයේම (පද්ධති) දැනුම්දීම් ශබ්දයක් — Android ශබ්ද තෝරනය (RingtoneManager) මගින් තෝරා URI එක මෙහි සුරකී.
+ *    ගොනු අවසරයක් (storage / READ_MEDIA_AUDIO) ඉල්ලන්නේ නැත: ඇප් එකට කියවිය හැකි (පද්ධති) ශබ්ද පමණක් පිළිගනී — canRead().
  */
 final class ReminderCore {
     private ReminderCore() {}
@@ -41,6 +44,7 @@ final class ReminderCore {
     static final String K_ITEMS = "items";
     static final String CHANNEL_PREFIX = "be_rem_";
     static final String[] SOUNDS = { "ting", "notify", "chime", "green", "power" };
+    static final String PHONE = "phone";             // දුරකථනයේ ශබ්දයක් (URI = prefs "sysUri")
     static final String ACTION_FIRE = "app.vercel.buddhist_era.twa.REMINDER_FIRE";
     static final String ACTION_TICK = "app.vercel.buddhist_era.twa.WIDGET_TICK";
     static final long STALE_MS = 12L * 60L * 60L * 1000L;    // වසා තිබූ කාලයේ ගෙවුණු සිහි කැඳවීමක් පෙන්වන උපරිම ප්‍රමාදය
@@ -88,20 +92,48 @@ final class ReminderCore {
         return R.raw.be_snd_ting;
     }
 
+    static String sysUri(Context c) { return prefs(c).getString("sysUri", ""); }
+    static String sysTitle(Context c) { return prefs(c).getString("sysTitle", ""); }
+
     static String sound(Context c) {
         String s = prefs(c).getString("sound", "ting");
+        if (PHONE.equals(s)) return sysUri(c).isEmpty() ? "ting" : PHONE;
         for (String k : SOUNDS) if (k.equals(s)) return s;
         return "ting";
     }
 
     static void setSound(Context c, String s) {
         if (s == null) return;
+        if (PHONE.equals(s)) { if (!sysUri(c).isEmpty()) prefs(c).edit().putString("sound", s).apply(); return; }
         for (String k : SOUNDS) if (k.equals(s)) { prefs(c).edit().putString("sound", s).apply(); return; }
     }
 
-    static String channel(Context c) { return CHANNEL_PREFIX + sound(c); }
+    /** දුරකථනයේ ශබ්දයක් සුරකී (තෝරනයෙන් ලැබුණු URI) — පසුව එය "phone" ලෙස තෝරා ගනී */
+    static void setPhoneSound(Context c, Uri u, String title) {
+        prefs(c).edit().putString("sysUri", u.toString()).putString("sysTitle", title == null ? "" : title).putString("sound", PHONE).apply();
+    }
+
+    /** ඇප් එකට මෙම ශබ්දය අවසරයකින් තොරව කියවිය හැකිද? (පද්ධති ශබ්ද: ඔව්; දුරකථනයේ ගොනු අතර ඇති ශබ්ද: බොහෝ විට නැත) */
+    static boolean canRead(Context c, Uri u) {
+        if (u == null) return false;
+        try (AssetFileDescriptor fd = c.getContentResolver().openAssetFileDescriptor(u, "r")) {
+            return fd != null;
+        } catch (Exception e) { return false; }
+    }
+
+    /** ශබ්දයකට එක් නාලිකාවක්; දුරකථන ශබ්දයට URI එක අනුව (වෙනත් ශබ්දයක් තේරූ විට නව නාලිකාවක්) */
+    static String channel(Context c) {
+        String s = sound(c);
+        if (PHONE.equals(s)) return CHANNEL_PREFIX + "p" + Integer.toHexString(sysUri(c).hashCode());
+        return CHANNEL_PREFIX + s;
+    }
 
     static Uri soundUri(Context c, String name) {
+        if (PHONE.equals(name)) {
+            String u = sysUri(c);
+            if (!u.isEmpty()) return Uri.parse(u);
+            name = "ting";
+        }
         return Uri.parse(ContentResolver.SCHEME_ANDROID_RESOURCE + "://" + c.getPackageName() + "/" + soundRes(name));
     }
 
