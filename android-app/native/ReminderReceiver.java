@@ -16,8 +16,7 @@ public class ReminderReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         String a = intent != null ? intent.getAction() : null;
         if (ReminderCore.ACTION_TICK.equals(a)) {
-            WidgetCore.clearOffsets(c);
-            WidgetCore.updateAll(c);
+            WidgetCore.updateAll(c);   // දවස මාරුව (මාස offset ඉවත් කිරීම) WidgetCore.rollover මගින්
             return;
         }
         try { ReminderCore.fireDue(c); } catch (Exception e) { /* ignore */ }

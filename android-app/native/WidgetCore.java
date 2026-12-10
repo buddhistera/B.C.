@@ -21,6 +21,8 @@ import org.json.JSONObject;
  * මුල් තිරයේ widget:  0 = මාසික දින දර්ශනය   1 = බුද්ධ වර්ෂය (අතික්කන්ත / අවසිට්ඨ)   2 = දෙකම   3 = අරුණෝදය / මධ්‍යහ්නය වේලාවන්
  *  • දත්ත ඇප් එකෙන් (reminders.js → setWidgetData) — දින 370 ක බු.ව. අගයන් සහ පෝය දින; ඇප් එක විවෘත කරන සෑම විටම අලුත් වේ.
  *  • සෑම මධ්‍යම රාත්‍රියකම (WIDGET_TICK) අද දිනය අනුව නැවත අඳියි — ඇප් එක විවෘත කිරීම අවශ්‍ය නැත.
+ *    Doze / බැටරි ඉතිරිකිරීම යටතේ ද ක්‍රියා කිරීමට RTC_WAKEUP + allowWhileIdle alarm එකක්;
+ *    එය පමා වුවහොත් පැයකට වරක් (updatePeriodMillis) ද නැවත අඳියි — දවස මාරු වී ඇත්නම් එවිටම අලුත් වේ.
  *  • widget එක ඔබූ විට ඇප් එක විවෘත වේ; දින දර්ශනයේ ‹ › මගින් මාස මාරු වේ, මාතෘකාව ඔබූ විට වත්මන් මාසයට.
  *  • පෙනුම: auto (පද්ධතියේ අඳුරු තිරය අනුව) · light · dark (කළු-සුදු) · clear (විනිවිද, සුදු අකුරු) · clearDark (විනිවිද, අඳුරු අකුරු)
  */
@@ -115,6 +117,15 @@ final class WidgetCore {
         e.apply();
     }
 
+    /** දවස මාරු වී ඇත්නම් (alarm, පැය පතා update, හෝ ඇප් එක — කුමකින් හෝ) සියලු දින දර්ශන වත්මන් මාසයට. */
+    static synchronized void rollover(Context c) {
+        Calendar t = Calendar.getInstance();
+        int key = t.get(Calendar.YEAR) * 1000 + t.get(Calendar.DAY_OF_YEAR);
+        if (prefs(c).getInt("day", -1) == key) return;
+        clearOffsets(c);
+        prefs(c).edit().putInt("day", key).apply();
+    }
+
     static void forget(Context c, int[] ids) {
         SharedPreferences.Editor e = prefs(c).edit();
         for (int id : ids) e.remove("off_" + id);
@@ -138,6 +149,7 @@ final class WidgetCore {
         double px = (double) wDp * hDp * den * den;
         if (px > 1_000_000d) scale = (float) Math.sqrt(1_000_000d / ((double) wDp * hDp));
 
+        rollover(c);
         JSONObject d = data(c);
         String st = style(c);
         boolean cal = kind == 0 || kind == 2;
@@ -168,7 +180,11 @@ final class WidgetCore {
         try { m.updateAppWidget(id, rv); } catch (Exception e) { /* bitmap විශාල වැඩි නම් ආදිය */ }
     }
 
-    /** ඊළඟ මධ්‍යම රාත්‍රියෙන් පසු (විනාඩි 10 ක කවුළුවක් තුළ) widget නැවත අඳියි. */
+    /**
+     * ඊළඟ මධ්‍යම රාත්‍රියෙන් පසු widget නැවත අඳියි.
+     * පෙර: setWindow(RTC) — උපාංගය නිදා සිටින විට / Doze තුළ පැය ගණනක් පමා වූ නිසා දිනය ඇප් එක විවෘත කරන තුරු අලුත් නොවිණි.
+     * දැන්: RTC_WAKEUP + setExactAndAllowWhileIdle (සිහි කැඳවීම් සඳහා දැනටමත් ඇති අවසරය), නැත්නම් setAndAllowWhileIdle.
+     */
     static void scheduleMidnight(Context c, boolean on) {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
@@ -182,6 +198,12 @@ final class WidgetCore {
         t.set(Calendar.MINUTE, 0);
         t.set(Calendar.SECOND, 5);
         t.set(Calendar.MILLISECOND, 0);
-        am.setWindow(AlarmManager.RTC, t.getTimeInMillis(), 10L * 60L * 1000L, pi);
+        long at = t.getTimeInMillis();
+        try {
+            if (ReminderCore.canExact(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+            else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        } catch (SecurityException e) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        }
     }
 }

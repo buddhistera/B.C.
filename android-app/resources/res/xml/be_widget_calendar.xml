@@ -7,7 +7,7 @@
     android:targetCellWidth="3"
     android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
-    android:updatePeriodMillis="0"
+    android:updatePeriodMillis="3600000"
     android:initialLayout="@layout/widget_be"
     android:description="@string/be_w_cal_d"
     android:widgetCategory="home_screen" />
