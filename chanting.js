@@ -632,7 +632,9 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
 #chOverlay .pm-meaning{padding-left:calc(10px / var(--chz,1));padding-right:0;border-left-width:calc(4px / var(--chz,1))}\
 #chOverlay .ch-pali p.ch-im{padding-left:calc(9px / var(--chz,1));padding-right:calc(4px / var(--chz,1));border-left-width:calc(3px / var(--chz,1))}\
 @media (min-width:720px){#chOverlay .ch-card{padding:calc(24px / var(--chz,1)) calc(28px / var(--chz,1))}html #chOverlay .ch-main{padding:22px calc(18px / var(--chz,1)) 40px}#chOverlay .ch-pali{font-size:1.06rem;padding:calc(20px / var(--chz,1)) calc(18px / var(--chz,1))}}\
-@media (min-width:900px){html #chOverlay .ch-main{padding-left:calc(clamp(12px,3vw,48px) / var(--chz,1));padding-right:calc(clamp(12px,3vw,48px) / var(--chz,1))}}';
+@media (min-width:900px){html #chOverlay .ch-main{padding-left:calc(clamp(12px,3vw,48px) / var(--chz,1));padding-right:calc(clamp(12px,3vw,48px) / var(--chz,1))}}\
+/* දුරකථන / ටැබ් (ස්පර්ශ තිර): landscape විටද පිටුවේ මුළු පළලම — පිටත රාමුව පිටුවේ අයිනටම (notch ඇත්නම් එයින් පිටත); මූසිකය ඇති පරිගණකවල පමණක් පුළුල් මායිම් */\
+@media (pointer:coarse){html #chOverlay .ch-main{padding-left:calc(max(2px, env(safe-area-inset-left,0px)) / var(--chz,1));padding-right:calc(max(2px, env(safe-area-inset-right,0px)) / var(--chz,1))}#chOverlay .ch-card{padding-left:calc(10px / var(--chz,1));padding-right:calc(10px / var(--chz,1))}#chOverlay .ch-pali{padding-left:calc(8px / var(--chz,1));padding-right:calc(8px / var(--chz,1))}}';
 
   function injectStyle() {
     if (document.getElementById('chStyle')) return;
