@@ -58,7 +58,8 @@
      - ගාථා පදයක්   : තුළ තනි \n ඇති, පේළි කිහිපයක්         → indent නොලැබේ
      --------------------------------------------------------------------- */
   function paras(text) { return String(text || '').split(/\n\n+/).filter(function (p) { return p.length > 0; }); }
-  function paraHtml(p, extra) {
+  /* verse = true (අයිතමයේ "verse": true): තනි පේළියේ ගාථා පදයටද (උදා: "ඉදං වො ඤාතීනං හොතු - …") indent නොදෙයි */
+  function paraHtml(p, extra, verse) {
     extra = extra || '';
     /* 【~】 = "හෝ" (විකල්ප පාඨ දෙකක් අතර) — භාෂාව අනුව */
     if (p.trim() === '【~】') return '<p class="c ch-or' + extra + '">— ' + esc(T('හෝ', 'or')) + ' —</p>';
@@ -66,23 +67,23 @@
     if (/^【[^】\n]+】(\n【[^】\n]+】)*$/.test(p)) {
       return '<p class="c' + extra + '">' + esc(p.replace(/【([^】]+)】/g, '($1)')) + '</p>';
     }
-    var isVerse = /\n/.test(p);
+    var isVerse = verse || /\n/.test(p);
     var cls = isVerse ? 'v' : 'p';
     return '<p class="' + cls + extra + '">' + esc(p) + '</p>';
   }
-  function splitParasHtml(text) {
+  function splitParasHtml(text, verse) {
     if (!text) return '';
-    return paras(text).map(function (p) { return paraHtml(p); }).join('');
+    return paras(text).map(function (p) { return paraHtml(p, '', verse); }).join('');
   }
   /* --- පාළි ඡේදය යටින්ම එහි තේරුම (පිරිත්) ---------------------------------
      දත්ත: it.sinhala (හෝ english) හි \n\n වලින් වෙන් කළ ඡේද, පාළි ඡේද හා එකින් එක ගැළපේ.
      "-" = එම පාළි ඡේදයට තේරුමක් නැත. ඡේද ගණන නොගැළපේ නම් null (→ පෙළ අවසානයේ එකවර). */
-  function interleaveHtml(pali, mean) {
+  function interleaveHtml(pali, mean, verse) {
     var P = paras(pali), M = paras(mean);
     if (!P.length || P.length !== M.length) return null;
     return P.map(function (p, i) {
       var m = M[i].trim();
-      return paraHtml(p) + (m && m !== '-' ? paraHtml(m, ' ch-im') : '');
+      return paraHtml(p, '', verse) + (m && m !== '-' ? paraHtml(m, ' ch-im') : '');
     }).join('');
   }
 
@@ -702,8 +703,8 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     /* පිරිත්: තේරුම එක් එක් පාළි ඡේදය යටින් — පාවෙන "තේරුම" බොත්තමෙන් පෙන්වයි / සඟවයි */
     if (mod.meaningInline && main) {
       var lblA = mod.hidePaliLabel ? '' : ' data-l="' + esc(T('📜 පාළි', '📜 Pāḷi')) + '"';
-      var il = mean ? interleaveHtml(main, mean) : null;
-      body += '<div class="ch-box ch-pali' + (mod.hidePaliLabel ? ' no-lbl' : '') + '"' + lblA + '>' + (il || splitParasHtml(main)) + '</div>';
+      var il = mean ? interleaveHtml(main, mean, it.verse) : null;
+      body += '<div class="ch-box ch-pali' + (mod.hidePaliLabel ? ' no-lbl' : '') + '"' + lblA + '>' + (il || splitParasHtml(main, it.verse)) + '</div>';
       if (mean && !il) body += '<div class="ch-box ch-mean ch-im-box ' + (si ? 'si' : 'en') + '" data-l="' + esc(T('🇱🇰 සිංහල අර්ථය', '🌐 Meaning')) + '">' + splitParasHtml(mean) + '</div>';
       body += linksHtml(it);
       return '<article class="ch-card" data-a="' + esc(it.id) + '" data-k="' + esc(key) + '">' + head + body + '</article>';
@@ -718,7 +719,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     if (main) {
       var lblAttr = mod.hidePaliLabel ? '' : ' data-l="' + esc(T('📜 පාළි', '📜 Pāḷi')) + '"';
       var lblCls = mod.hidePaliLabel ? ' no-lbl' : '';
-      var ph = splitParasHtml(main), cut = ph.lastIndexOf('</p>');
+      var ph = splitParasHtml(main, it.verse), cut = ph.lastIndexOf('</p>');
       if (mbtn && cut >= 0) { ph = ph.slice(0, cut) + mbtn + ph.slice(cut); mbtn = ''; }
       body += '<div class="ch-box ch-pali' + lblCls + '"' + lblAttr + '>' + ph + '</div>';
     }
@@ -835,6 +836,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
       var multi = mod.groups && mod.groups.length > 1;
       var lastGroup = null;
       mod.items.forEach(function (it) {
+        if (it.hidden) return;   /* hidden: ලැයිස්තුවේ නොපෙන්වයි — වෙනත් කොටසක යොමුවකින් (links) පමණක් විවෘත වේ */
         var gh = '';
         if (multi && it.group !== lastGroup) {
           lastGroup = it.group;
@@ -887,6 +889,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
       });
     } else {
       mod.items.forEach(function (it) {
+        if (it.hidden) return;
         var lbl = si ? (it.short || (it.name && it.name.si))
                      : XP(it.shortEn || (it.name && it.name.en) || it.short);
         var nb = (mod.chipNum && it.num != null && /^\d+$/.test(String(it.num))) ? '<span class="ch-nb">' + esc(it.num) + '</span>' : '';
@@ -907,7 +910,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
   function tocHtml(mod) {
     var h = '', multi = mod.groups && mod.groups.length > 1;
     var link = function (cls, a, txt) { return '<button type="button" role="menuitem" class="' + cls + '" data-go="' + esc(a) + '" data-k="' + esc(a) + '">' + esc(txt) + '</button>'; };
-    var items = (mod.items || []).filter(function (it) { return !it.pm && itemLabel(it); });
+    var items = (mod.items || []).filter(function (it) { return !it.pm && !it.hidden && itemLabel(it); });
     if (multi) {
       mod.groups.forEach(function (g) {
         if (g.cat) h += '<div class="ch-toc-cat">' + esc(L(g.cat)) + '</div>';
