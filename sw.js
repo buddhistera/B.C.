@@ -41,7 +41,7 @@ const CORE_FILES = {
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත
 const OPTIONAL_FILES = {
   '/patthana-data.js': '7093f05955',
-  '/pirith-data.js': 'cb041a3a26',
+  '/pirith-data.js': '80040420f4',
   '/buddha-recitation.js': 'cc5f00f346',
   '/buddha-vandana-data.js': 'aa2843026e',
   '/satipatthana-data.js': 'b47978b446',
