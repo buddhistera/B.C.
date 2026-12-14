@@ -1,8 +1,8 @@
 {
   "android": {
-    "versionCode": 21,
-    "versionName": "1.0.0.21",
-    "date": "2026-12-13"
+    "versionCode": 22,
+    "versionName": "1.0.0.22",
+    "date": "2026-12-14"
   },
   "windows": {
     "version": "1.0.7",
