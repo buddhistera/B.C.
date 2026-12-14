@@ -220,6 +220,172 @@ function attachChPinch(ov) {
   });
 }
 
+  /* ------------- ස්වයංක්‍රීය අනුචලනය (Auto-scroll) — Librera ආකාරයට -------------
+     • පහළ වම් පස ▶ බොත්තම ඔබන විට පිටුව සෙමෙන් ඉහළට යයි; වේග සකසනයද පෙන්වයි.
+     • පිටුව ස්පර්ශ කළ විට සකසනය සැඟවේ (අනුචලනය නොනවතී). ❚❚ ඔබන විට නවතී.
+     • අනුචලනය වන අතරතුර බොත්තම අසල ඇති "වේගය N" පටිය ඔබා සකසනය නැවත ගත හැක.
+     • තෝරාගත් වේගය මතක තබා ගනී — ඊළඟ වතාවේද එම වේගයම.
+     • ඇඟිල්ලෙන් / mouse wheel එකෙන් පිටුව චලනය කරන විට ස්වයං චලනය තාවකාලිකව
+       නැවතී, එය අවසන් වූ තැන සිට නැවත ඇරඹේ.
+     • zoom කළ විට පේළි උස වැඩි නිසා px වේගයත් ඒ අනුපාතයෙන් වැඩි කරයි
+       (විනාඩියකට කියවෙන පේළි ගණන සමානව පවතී).
+     • අනුචලනය වන තුරු තිරය නිවී නොයයි (Screen Wake Lock — සහාය දක්වන තැන්වල).
+     • පරිගණකයේ: Space = ආරම්භ / නැවතීම,  + / − = වේගය.                          */
+  var AS_KEY = 'chAutoSpeed', AS_MIN = 1, AS_MAX = 150, AS_DEF = 25;
+  var AS_K = 0.45;                      /* px/තත්පර = වේගය × AS_K × zoom */
+  var AS_MARKS = [1, 25, 50, 75, 100, 125, 150], AS_THUMB = 26;
+  var AS = { on: false, open: false, v: AS_DEF, ov: null, main: null, raf: 0, t: 0, acc: 0, last: 0, hold: 0, touch: false, wake: null, wtok: 0 };
+
+  function asLoad() {
+    try { var v = parseInt(localStorage.getItem(AS_KEY), 10); if (v >= AS_MIN && v <= AS_MAX) return v; } catch (e) {}
+    return AS_DEF;
+  }
+
+  var AS_ICON = '<svg class="i-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>' +
+    '<svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>';
+
+  function asHtml() {
+    var marks = AS_MARKS.map(function (m) {
+      var p = (m - AS_MIN) / (AS_MAX - AS_MIN);
+      return '<span style="left:calc(' + (p * 100).toFixed(3) + '% + ' + ((0.5 - p) * AS_THUMB).toFixed(2) + 'px)">' + m + '</span>';
+    }).join('');
+    return '<div class="ch-as-panel" aria-hidden="true">' +
+      '<div class="ch-as-top"><span class="ch-as-ttl">' + T('පිටුව ගමන් කරන වේගය', 'Scroll speed') + '</span><b class="ch-as-val"></b></div>' +
+      '<div class="ch-as-row">' +
+        '<button type="button" class="ch-as-step" data-d="-1" aria-label="' + T('වේගය අඩු කරන්න', 'Slower') + '">&minus;</button>' +
+        '<div class="ch-as-rule"><div class="ch-as-marks">' + marks + '</div>' +
+          '<input type="range" class="ch-as-range" min="' + AS_MIN + '" max="' + AS_MAX + '" step="1" aria-label="' + T('වේගය', 'Speed') + '"></div>' +
+        '<button type="button" class="ch-as-step" data-d="1" aria-label="' + T('වේගය වැඩි කරන්න', 'Faster') + '">+</button>' +
+      '</div>' +
+      '<div class="ch-as-hint">' + T('වේගය තෝරා, පිටුව ස්පර්ශ කරන්න', 'Choose a speed, then tap the page') + '</div>' +
+      '</div>' +
+      '<button type="button" class="ch-as-tag"></button>' +
+      '<button type="button" class="ch-as-btn" aria-pressed="false">' + AS_ICON + '</button>';
+  }
+
+  function asSetV(v) {
+    v = Math.max(AS_MIN, Math.min(AS_MAX, Math.round(v)));
+    AS.v = v;
+    try { localStorage.setItem(AS_KEY, String(v)); } catch (e) {}
+    var ov = AS.ov; if (!ov) return;
+    var r = ov.querySelector('.ch-as-range'), p = (v - AS_MIN) / (AS_MAX - AS_MIN);
+    if (r) {
+      if (+r.value !== v) r.value = v;
+      r.style.setProperty('--p', 'calc(' + (AS_THUMB / 2) + 'px + ' + p.toFixed(4) + ' * (100% - ' + AS_THUMB + 'px))');
+    }
+    var val = ov.querySelector('.ch-as-val'), tag = ov.querySelector('.ch-as-tag');
+    if (val) val.textContent = v;
+    if (tag) tag.textContent = T('වේගය ', 'Speed ') + v;
+  }
+
+  function asUi() {
+    var ov = AS.ov; if (!ov) return;
+    var b = ov.querySelector('.ch-as-btn'), pn = ov.querySelector('.ch-as-panel'), tag = ov.querySelector('.ch-as-tag');
+    if (!b || !pn) return;
+    var lbl = AS.on ? T('ස්වයං අනුචලනය නවත්වන්න', 'Pause auto-scroll') : T('ස්වයං අනුචලනය අරඹන්න', 'Start auto-scroll');
+    b.classList.toggle('on', AS.on);
+    b.setAttribute('aria-pressed', AS.on ? 'true' : 'false');
+    b.setAttribute('aria-label', lbl);
+    b.title = lbl;
+    pn.classList.toggle('show', AS.open);
+    pn.setAttribute('aria-hidden', AS.open ? 'false' : 'true');
+    if (tag) tag.classList.toggle('show', AS.on && !AS.open);
+  }
+  function asPanel(show) { AS.open = !!show && AS.on; asUi(); }
+
+  /* අනුචලනය වන අතරතුර තිරය නිවී යාම වළක්වයි */
+  function asWake(on) {
+    var tok = ++AS.wtok;
+    if (on) {
+      if (AS.wake || !navigator.wakeLock) return;
+      navigator.wakeLock.request('screen').then(function (l) {
+        if (!AS.on || tok !== AS.wtok) { l.release(); return; }
+        AS.wake = l;
+        l.addEventListener('release', function () { if (AS.wake === l) AS.wake = null; });
+      }).catch(function () {});
+    } else if (AS.wake) {
+      try { AS.wake.release(); } catch (e) {}
+      AS.wake = null;
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && AS.on) { AS.t = 0; asWake(true); }
+  });
+
+  function asStart() {
+    var ov = AS.ov; if (!ov || AS.on) return;
+    AS.on = true; AS.open = true;
+    AS.t = 0; AS.hold = 0; AS.touch = false;
+    AS.acc = AS.last = ov.scrollTop;
+    asUi(); asWake(true);
+    AS.raf = requestAnimationFrame(asTick);
+  }
+  function asStop() {
+    AS.on = false; AS.open = false;
+    if (AS.raf) { cancelAnimationFrame(AS.raf); AS.raf = 0; }
+    asWake(false); asUi();
+  }
+  function asTick(now) {
+    AS.raf = 0;
+    var ov = AS.ov;
+    if (!AS.on || !ov || ov.style.display === 'none') { asStop(); return; }
+    var dt = AS.t ? Math.min(now - AS.t, 64) : 0;
+    AS.t = now;
+    var st = ov.scrollTop;
+    /* ඇඟිල්ල / wheel / pinch / පටුනෙන් පැනීම වැනි බාහිර චලනයක් — එය නවතින තෙක් රැඳී, එතැන් සිට අරඹයි */
+    if (Math.abs(st - AS.last) > 1.5) { AS.acc = AS.last = st; AS.hold = now + 350; }
+    if (!AS.touch && now >= AS.hold && dt > 0) {
+      var z = parseFloat(AS.main && AS.main.style.zoom) || 1;
+      var max = ov.scrollHeight - ov.clientHeight;
+      if (pending && max - AS.acc < ov.clientHeight * 2) { appendChunk(CHUNK_BYTES); max = ov.scrollHeight - ov.clientHeight; }
+      AS.acc += AS.v * AS_K * z * dt / 1000;
+      if (AS.acc >= max - 0.5 && !pending) { ov.scrollTop = max; asStop(); return; }   /* අවසානයට ළඟා විය */
+      if (AS.acc > max) AS.acc = max;
+      ov.scrollTop = AS.acc;
+      AS.last = ov.scrollTop;
+    }
+    AS.raf = requestAnimationFrame(asTick);
+  }
+
+  function asSetup(ov) {
+    asStop();
+    AS.ov = ov;
+    AS.main = ov.querySelector('.ch-main');
+    asSetV(asLoad());
+    asUi();
+    ov.querySelector('.ch-as-btn').addEventListener('click', function () { if (AS.on) asStop(); else asStart(); });
+    ov.querySelector('.ch-as-tag').addEventListener('click', function () { asPanel(true); });
+    ov.querySelector('.ch-as-range').addEventListener('input', function () { asSetV(+this.value); });
+    ov.querySelectorAll('.ch-as-step').forEach(function (b) {
+      var d = +b.getAttribute('data-d'), t1 = 0, t2 = 0;
+      function end() { clearTimeout(t1); clearInterval(t2); }
+      /* එක් වරක් ඔබන විට ±1; ඔබාගෙන සිටින විට දිගටම වෙනස් වේ */
+      b.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); end(); asSetV(AS.v + d);
+        t1 = setTimeout(function () { t2 = setInterval(function () { asSetV(AS.v + d); }, 70); }, 420);
+      });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) { b.addEventListener(n, end); });
+      b.addEventListener('click', function (e) { if (e.detail === 0) asSetV(AS.v + d); });   /* යතුරුපුවරුවෙන් */
+    });
+
+    if (ov._asBound) return;            /* ov මූලද්‍රව්‍යය නැවත භාවිත වේ — listeners එක් වරක් පමණි */
+    ov._asBound = true;
+    var CTRL = '.ch-as-panel, .ch-as-btn, .ch-as-tag';
+    /* පිටුව ස්පර්ශ කළ විට වේග සකසනය සැඟවේ */
+    ov.addEventListener('pointerdown', function (e) {
+      if (AS.open && !(e.target.closest && e.target.closest(CTRL))) asPanel(false);
+    }, true);
+    ov.addEventListener('touchstart', function (e) {
+      if (!(e.target.closest && e.target.closest(CTRL))) AS.touch = true;
+    }, { passive: true });
+    function up(e) {
+      if (AS.touch && (!e.touches || !e.touches.length)) { AS.touch = false; AS.hold = performance.now() + 350; }
+    }
+    ov.addEventListener('touchend', up, { passive: true });
+    ov.addEventListener('touchcancel', up, { passive: true });
+  }
+
+
   /* ----------------- ප්‍රාතිමෝක්ෂ දත්ත → පොදු ආකෘතිය ----------------- */
   /* section එකක් කාඩ්පත් (unit) වලට කැපීම:
      - rules + වග්ග ඇති විට : [ආරම්භය] , [වග්ගයක් බැගින්] , [අවසානය + end]
@@ -621,6 +787,37 @@ body.dark-mode #chOverlay .ch-pali p.ch-im{background:rgba(0,0,0,.22);color:var(
 #chOverlay.ch-mon .ch-mfab .off{display:none}\
 body.dark-mode #chOverlay .ch-mfab{background:#22a06b;color:#061410}\
 body.dark-mode #chOverlay.ch-mon .ch-mfab{background:var(--card);color:var(--g400);border-color:var(--g600)}\
+/* auto-scroll (ස්වයං අනුචලනය) */\
+#chOverlay .ch-as-btn{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:5150;width:54px;height:54px;border-radius:50%;border:2px solid var(--g500);background:linear-gradient(135deg,var(--m700),var(--m500));color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(4,42,28,.38);transition:opacity .3s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}\
+#chOverlay .ch-as-btn svg{width:26px;height:26px;fill:currentColor;display:block}\
+#chOverlay .ch-as-btn .i-pa,#chOverlay .ch-as-btn.on .i-pl{display:none}\
+#chOverlay .ch-as-btn.on .i-pa{display:block}\
+#chOverlay .ch-as-btn.on{opacity:.55}\
+#chOverlay .ch-as-btn:hover,#chOverlay .ch-as-btn:focus-visible{opacity:1}\
+#chOverlay .ch-as-btn:active{transform:scale(.9)}\
+#chOverlay .ch-as-tag{position:fixed;left:76px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);z-index:5150;display:none;align-items:center;height:30px;padding:0 13px;border-radius:30px;border:1.5px solid var(--m600);background:var(--card);color:var(--m700);font-family:var(--sans);font-size:.78rem;font-weight:700;line-height:1;cursor:pointer;opacity:.7;box-shadow:var(--shs);-webkit-tap-highlight-color:transparent}\
+#chOverlay .ch-as-tag.show{display:inline-flex}\
+#chOverlay .ch-as-panel{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);z-index:5150;width:min(560px,calc(100% - 20px));background:var(--card);border:1.5px solid var(--bd2);border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.28);padding:10px 12px 8px;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}\
+#chOverlay .ch-as-panel.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .22s ease,transform .22s ease,visibility 0s}\
+#chOverlay .ch-as-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;line-height:1.5}\
+#chOverlay .ch-as-ttl{font-size:.82rem;font-weight:700;color:var(--m700)}\
+#chOverlay .ch-as-val{min-width:46px;text-align:center;font-size:.95rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--m700),var(--m500));border-radius:20px;padding:1px 10px}\
+body.dark-mode #chOverlay .ch-as-btn,body.dark-mode #chOverlay .ch-as-val{background:var(--t-ac,#22a06b);color:var(--t-bg,#061410)}\
+#chOverlay .ch-as-row{display:flex;align-items:flex-end;gap:8px;margin-top:4px}\
+#chOverlay .ch-as-step{flex:none;width:38px;height:38px;margin-bottom:-4px;border-radius:50%;border:1.5px solid var(--m600);background:var(--tint);color:var(--m700);font-family:var(--sans);font-size:1.35rem;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}\
+#chOverlay .ch-as-step:active{background:var(--m600);color:#fff}\
+#chOverlay .ch-as-rule{position:relative;flex:1;min-width:0;padding-top:22px}\
+#chOverlay .ch-as-marks{position:absolute;left:0;right:0;top:0;height:22px;pointer-events:none}\
+#chOverlay .ch-as-marks span{position:absolute;top:0;transform:translateX(-50%);font-size:.66rem;font-weight:700;color:var(--muted);line-height:1}\
+#chOverlay .ch-as-marks span::after{content:"";position:absolute;left:50%;top:13px;width:1.5px;height:8px;margin-left:-.75px;background:var(--bd2)}\
+#chOverlay .ch-as-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:30px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:none}\
+#chOverlay .ch-as-range:focus{outline:none}\
+#chOverlay .ch-as-range::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--m600) var(--p,50%),var(--bd) var(--p,50%))}\
+#chOverlay .ch-as-range::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--card);border:4px solid var(--m600);box-shadow:0 2px 8px rgba(0,0,0,.3)}\
+#chOverlay .ch-as-range::-moz-range-track{height:6px;border-radius:6px;background:var(--bd)}\
+#chOverlay .ch-as-range::-moz-range-progress{height:6px;border-radius:6px;background:var(--m600)}\
+#chOverlay .ch-as-range::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;background:var(--card);border:4px solid var(--m600);box-shadow:0 2px 8px rgba(0,0,0,.3)}\
+#chOverlay .ch-as-hint{text-align:center;font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.5}\
 /* overlay විවෘතව ඇති විට පිටුව පිටුපස ඇති animation නවතයි (ඒවා සෑම frame එකකම repaint වී ධර්ම චක්‍රයත් සමඟ තරග කරයි) */\
 body.ch-open::before,body.ch-open .app-container::before{animation-play-state:paused!important}\
 #chOverlay .ch-hero.v3d .ch-flame,#chOverlay .ch-hero.v3d .ch-glow{animation:none}\
@@ -635,7 +832,9 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
 @media (min-width:720px){#chOverlay .ch-card{padding:calc(24px / var(--chz,1)) calc(28px / var(--chz,1))}html #chOverlay .ch-main{padding:22px calc(18px / var(--chz,1)) 40px}#chOverlay .ch-pali{font-size:1.06rem;padding:calc(20px / var(--chz,1)) calc(18px / var(--chz,1))}}\
 @media (min-width:900px){html #chOverlay .ch-main{padding-left:calc(clamp(12px,3vw,48px) / var(--chz,1));padding-right:calc(clamp(12px,3vw,48px) / var(--chz,1))}}\
 /* දුරකථන / ටැබ් (ස්පර්ශ තිර): landscape විටද පිටුවේ මුළු පළලම — පිටත රාමුව පිටුවේ අයිනටම (notch ඇත්නම් එයින් පිටත); මූසිකය ඇති පරිගණකවල පමණක් පුළුල් මායිම් */\
-@media (pointer:coarse){html #chOverlay .ch-main{padding-left:calc(max(2px, env(safe-area-inset-left,0px)) / var(--chz,1));padding-right:calc(max(2px, env(safe-area-inset-right,0px)) / var(--chz,1))}#chOverlay .ch-card{padding-left:calc(10px / var(--chz,1));padding-right:calc(10px / var(--chz,1))}#chOverlay .ch-pali{padding-left:calc(8px / var(--chz,1));padding-right:calc(8px / var(--chz,1))}}';
+@media (pointer:coarse){html #chOverlay .ch-main{padding-left:calc(max(2px, env(safe-area-inset-left,0px)) / var(--chz,1));padding-right:calc(max(2px, env(safe-area-inset-right,0px)) / var(--chz,1))}#chOverlay .ch-card{padding-left:calc(10px / var(--chz,1));padding-right:calc(10px / var(--chz,1))}#chOverlay .ch-pali{padding-left:calc(8px / var(--chz,1));padding-right:calc(8px / var(--chz,1))}}\
+/* ▶ ස්වයං අනුචලන බොත්තම අවසාන පෙළ නොවසන්න */\
+html #chOverlay .ch-main{padding-bottom:96px}';
 
   function injectStyle() {
     if (document.getElementById('chStyle')) return;
@@ -658,6 +857,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     var all = TABS.map(function (t) { return LP(t.title); }).join(' · ');
     return '<button class="ch-close" type="button" aria-label="' + T('ඉවත් වන්න', 'Close') + '">&times;</button>' +
       '<div class="ch-zoom-badge" aria-hidden="true"></div>' +
+      asHtml() +
       '<header class="ch-hero">' + LAMP + '<h1>' + T('සජ්ඣායනා', 'Chanting') + '</h1><p>' + esc(all) + '</p></header>' +
       '<div class="ch-tabs"><div class="ch-tabs-in">' + tabs + '</div></div>' +
       '<div class="ch-subnav"><button type="button" class="ch-tocb" aria-expanded="false" aria-label="' + esc(T('පටුන', 'Contents')) + '" title="' + esc(T('පටුන', 'Contents')) + '">' +
@@ -758,6 +958,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
   var peek = null, peekPushed = false;
   function peekOpen() { return !!(peek && peek.classList.contains('on')); }
   function openPeek(ov, ref) {
+    asStop();                                       /* සූත්‍ර පුවරුව විවෘත වන විට ස්වයං අනුචලනය නවතී */
     var k = String(ref || '').split(':'), tab = tabById(k[0]), id = k[1];
     if (!id || tab.id !== k[0]) return;
     if (!peek || peek.parentNode !== ov) {
@@ -951,7 +1152,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     function want() { return el.getBoundingClientRect().top - ov.getBoundingClientRect().top + ov.scrollTop - off; }
     var top = want();
     /* ආසන්න නම් සුමට ලෙස; දුර නම් (තිරයෙන් පිටත කාඩ්පත්වල උස ඇස්තමේන්තු පමණක් නිසා) කෙලින්ම පැන, උස නිවැරදි වූ පසු නැවත ගළපයි */
-    if (Math.abs(top - ov.scrollTop) < ov.clientHeight * 1.5) return ov.scrollTo({ top: top, behavior: 'smooth' });
+    if (Math.abs(top - ov.scrollTop) < ov.clientHeight * 1.5) return ov.scrollTo({ top: top, behavior: AS.on ? 'auto' : 'smooth' });   /* ස්වයං අනුචලනය අතරතුර ක්ෂණිකව */
     ov.scrollTop = top;
     var n = 0;
     (function fix() {
@@ -1186,7 +1387,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     ov.innerHTML = shell();
     ov.querySelector('.ch-close').addEventListener('click', closeChanting);
     ov.querySelectorAll('.ch-tab').forEach(function (b) {
-      b.addEventListener('click', function () { showTab(ov, b.getAttribute('data-t')); });
+      b.addEventListener('click', function () { asStop(); showTab(ov, b.getAttribute('data-t')); });
     });
     ov.querySelector('.ch-tocb').addEventListener('click', function (e) { e.stopPropagation(); tocOpen(ov); });
     ov.querySelector('.ch-toc').addEventListener('click', function (e) {
@@ -1207,6 +1408,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
     ov.querySelector('.ch-mfab').setAttribute('aria-pressed', mOn ? 'true' : 'false');
     ov.querySelector('.ch-mfab').addEventListener('click', function () { setMean(ov, !ov.classList.contains('ch-mon')); });
     attachChPinch(ov);
+    asSetup(ov);
     var saved = null; try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
     ov.scrollTop = 0;
     showTab(ov, startTab || saved || TABS[0].id, true);
@@ -1214,15 +1416,24 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
   }
 
   function onKey(e) {
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape') {
+      /* ස්වයං අනුචලනය: Space = ආරම්භ / නැවතීම, + / − = වේගය */
+      var tg = e.target && e.target.tagName;
+      if (peekOpen() || tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || tg === 'BUTTON' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (AS.on) asStop(); else asStart(); }
+      else if (AS.on && (e.key === '+' || e.key === '=')) { e.preventDefault(); asSetV(AS.v + 1); }
+      else if (AS.on && (e.key === '-' || e.key === '_')) { e.preventDefault(); asSetV(AS.v - 1); }
+      return;
+    }
     var ov = document.getElementById('chOverlay'), t = ov && ov.querySelector('.ch-toc.on');
-    if (peekOpen()) closePeekUser(); else if (t) tocOpen(ov, false); else closeChanting();
+    if (peekOpen()) closePeekUser(); else if (t) tocOpen(ov, false); else if (AS.open) asPanel(false); else closeChanting();
   }
   function onPop() {
     if (peekPushed) { peekPushed = false; closePeek(); return; }   /* Back: පළමුව සූත්‍ර පුවරුව පමණක් වසයි */
     if (pushed) { pushed = false; hide(); }
   }
   function hide() {
+    asStop();
     var ov = document.getElementById('chOverlay'); if (ov) ov.style.display = 'none';
     closePeek();
     document.body.classList.remove('ch-open'); renderTok++; pending = null;
