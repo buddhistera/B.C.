@@ -440,7 +440,8 @@ function attachChPinch(ov) {
       subtitle: { si: 'ශික්ෂාපද 227', en: '227 Training Rules' },
       navLabel: { si: 'පටුන', en: 'Contents' },
       navMode: 'groups',
-      intro: { pali: 'නමෝ තස්ස භගවතෝ අරහතෝ සම්මාසම්බුද්ධස්ස !!!', translit: 'Namo tassa bhagavato arahato sammāsambuddhassa !!!' },
+      meaningInline: true, hasMean: true,       /* පාවෙන "තේරුම" බොත්තම — එක් එක් ශික්ෂාපදය යටින් තේරුම */
+      intro: { pali: 'නමො තස්ස භගවතො අරහතො සම්මාසම්බුද්ධස්ස !!!', translit: 'Namo tassa bhagavato arahato sammāsambuddhassa !!!' },
       footer: { credit: {
         si: '© කිතුල්ගොඩ අරණ්‍ය සේනාසනය, භික්ෂු ප්‍රාතිමෝක්ෂය.',
         en: '© Kitulgoda Aranya Senasanaya, Bhikkhu Pātimokkha.' } },
@@ -467,31 +468,40 @@ function attachChPinch(ov) {
     });
     return out;
   }
-  function pmBlocks(it, si, mean) {
+  /* එක් කොටසක (ශික්ෂාපදයක) පාළිය හෝ තේරුම */
+  function pmSeg(it, p, si, mean) {
+    var t = (mean ? MEAN(p.si, p.en, p.hi) : (si ? p.pali : DV(p.translit))) || '';
+    var end = p.role === 'end', seg = '';
+    if (mean && !si && p.rubric_en) seg += pmPara('pm-rub', p.rubric_en);
+    if (t.trim()) {
+      if (it.kind === 'rules' && p.role === 'rule') {
+        seg += '<p class="pm-rule"><span class="pm-n">' + esc(p.n) + '.</span><span class="pm-rt">' + esc(t) + '</span></p>';
+      } else seg += pmPara(end ? 'pm-end' : '', t);
+    }
+    if (mean) {
+      seg += pmFoot(p.notes_si, si);
+      if (si && p.gloss_si) seg += '<p class="pm-fn">' + esc(p.gloss_si) + '</p>';
+      if (si && p.source_si) seg += '<p class="pm-fn">' + esc(p.source_si) + '</p>';
+      var pn = si ? p.note_si : (p.note_en ? X(p.note_en) : '');
+      if (pn) seg += '<p class="pm-fn">' + esc(pn) + '</p>';
+    } else seg += pmFoot(p.notes_pali, si);
+    return seg;
+  }
+  /* පාළි කොටස එකින් එක; එක් එක් කොටස (ශික්ෂාපදය) යටින්ම එහි තේරුම (.pm-im) —
+     පිටුව යටින් ඇති පාවෙන "තේරුම" බොත්තමෙන් (#chOverlay.ch-mon) පෙන්වයි / සඟවයි */
+  function pmBlocks(it, si) {
     var h = '';
     it.parts.forEach(function (p) {
-      var t = (mean ? MEAN(p.si, p.en, p.hi) : (si ? p.pali : DV(p.translit))) || '';
-      var end = p.role === 'end', seg = '';
-      if (mean && !si && p.rubric_en) seg += pmPara('pm-rub', p.rubric_en);
-      if (t.trim()) {
-        if (it.kind === 'rules' && p.role === 'rule') {
-          seg += '<p class="pm-rule"><span class="pm-n">' + esc(p.n) + '.</span><span class="pm-rt">' + esc(t) + '</span></p>';
-        } else seg += pmPara(end ? 'pm-end' : '', t);
-      }
-      if (mean) {
-        seg += pmFoot(p.notes_si, si);
-        if (si && p.gloss_si) seg += '<p class="pm-fn">' + esc(p.gloss_si) + '</p>';
-        if (si && p.source_si) seg += '<p class="pm-fn">' + esc(p.source_si) + '</p>';
-        var pn = si ? p.note_si : (p.note_en ? X(p.note_en) : '');
-        if (pn) seg += '<p class="pm-fn">' + esc(pn) + '</p>';
-      } else seg += pmFoot(p.notes_pali, si);
-      if (seg) {
+      var pal = pmSeg(it, p, si, false), mn = pmSeg(it, p, si, true);
+      if (pal || mn) {
         var spk = si ? p.speaker_si : (p.speaker_en ? X(p.speaker_en) : p.speaker_si);
-        h += (spk ? '<p class="pm-spk">' + esc(spk) + '</p>' : '') + seg;
+        h += (spk ? '<p class="pm-spk">' + esc(spk) + '</p>' : '') + pal +
+          (mn ? '<div class="pm-im' + (si ? '' : ' en') + '">' + mn + '</div>' : '');
       }
       if (p.vagga) {                                     /* වග්ග අවසානය — මැදට */
-        var v = p.vagga, vt = mean ? MEAN(v.si, v.en, v.hi) : (si ? v.pali : DV(v.translit));
-        if (vt) h += '<p class="pm-end pm-vend">' + esc(vt) + '</p>';
+        var v = p.vagga, vp = si ? v.pali : DV(v.translit), vm = MEAN(v.si, v.en, v.hi);
+        if (vp) h += '<p class="pm-end pm-vend">' + esc(vp) + '</p>';
+        if (vm) h += '<div class="pm-im' + (si ? '' : ' en') + '"><p class="pm-end">' + esc(vm) + '</p></div>';
       }
     });
     return h;
@@ -507,14 +517,8 @@ function attachChPinch(ov) {
     if (it.vagga && it.vagga.num != null) h += pmVaggaHead(it.vagga, si);
     if (it.title) h += '<div class="pm-sub">' + esc(si ? it.title.si : X(it.title.en)) + '</div>';
     if (it.intro) h += '<p class="pm-intro">' + br(si ? it.intro.si : X(it.intro.en)) + '</p>';
-    var pali = pmBlocks(it, si, false), mean = pmBlocks(it, si, true);
-    if (pali || mean) {
-      h += '<div class="pm-pali">' + pali;
-      if (mean) h += '<div class="pm-row"><button type="button" class="pm-more" aria-expanded="false" onclick="chPmToggle(this)">' +
-        T('තේරුම', 'Meaning') + ' <span class="pm-arr">&#9660;</span></button></div>';
-      h += '</div>';
-      if (mean) h += '<div class="pm-meaning' + (si ? '' : ' en') + '">' + mean + '</div>';
-    }
+    var body = pmBlocks(it, si);
+    if (body) h += '<div class="pm-pali">' + body + '</div>';
     if (it.note) h += '<p class="pm-intro">' + br(si ? it.note.si : (it.note.en ? X(it.note.en) : it.note.si)) + '</p>';
     return h + '</article>';
   }
@@ -775,6 +779,16 @@ body.dark-mode #chOverlay .pm-cat span{color:var(--g400)}\
 #chOverlay .ch-pali p.ch-im.c{text-align:center;border-left:0;background:none;font-weight:600;padding:0}\
 #chOverlay .ch-pali p.ch-im:last-child{margin-bottom:0}\
 body.dark-mode #chOverlay .ch-pali p.ch-im{background:rgba(0,0,0,.22);color:var(--tx2)}\
+#chOverlay .pm-im{display:none;font-family:var(--sans);font-weight:400;font-size:.9em;line-height:1.9;color:var(--tx2);text-align:justify;margin:0 0 1.1em;padding:.4em .7em .4em .85em;border-left:3px solid var(--g500);background:rgba(255,255,255,.6);border-radius:0 9px 9px 0}\
+#chOverlay.ch-mon .pm-im{display:block}\
+#chOverlay .pm-im.en{font-family:Noto Serif,serif}\
+#chOverlay .pm-im p{margin:0 0 .45em;white-space:pre-line}\
+#chOverlay .pm-im p:last-child{margin-bottom:0}\
+#chOverlay .pm-im p.pp{text-indent:0}\
+#chOverlay .pm-im .pm-n{color:var(--g700)}\
+#chOverlay .pm-im .pm-end{font-weight:600}\
+#chOverlay.ch-mon .pm-pali p.pm-rule{margin-bottom:.3em}\
+body.dark-mode #chOverlay .pm-im{background:rgba(0,0,0,.22);color:var(--tx2)}\
 #chOverlay .ch-mfab{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:5050;display:none;align-items:center;gap:7px;padding:9px 17px 9px 13px;border-radius:30px;border:2px solid var(--g500);background:linear-gradient(135deg,var(--m700),var(--m500));color:#fff;font-family:var(--sans);font-weight:800;font-size:.92rem;line-height:1.3;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .15s}\
 #chOverlay .ch-mfab:active{transform:scale(.94)}\
 #chOverlay .ch-mfab.busy{opacity:.7;pointer-events:none}\
@@ -829,6 +843,7 @@ html #chOverlay .ch-main{padding-left:calc(2px / var(--chz,1));padding-right:cal
 #chOverlay .ch-mean{padding:calc(13px / var(--chz,1)) calc(8px / var(--chz,1));border-left-width:calc(4px / var(--chz,1))}\
 #chOverlay .pm-meaning{padding-left:calc(10px / var(--chz,1));padding-right:0;border-left-width:calc(4px / var(--chz,1))}\
 #chOverlay .ch-pali p.ch-im{padding-left:calc(9px / var(--chz,1));padding-right:calc(4px / var(--chz,1));border-left-width:calc(3px / var(--chz,1))}\
+#chOverlay .pm-im{padding-left:calc(9px / var(--chz,1));padding-right:calc(4px / var(--chz,1));border-left-width:calc(3px / var(--chz,1))}\
 @media (min-width:720px){#chOverlay .ch-card{padding:calc(24px / var(--chz,1)) calc(28px / var(--chz,1))}html #chOverlay .ch-main{padding:22px calc(18px / var(--chz,1)) 40px}#chOverlay .ch-pali{font-size:1.06rem;padding:calc(20px / var(--chz,1)) calc(18px / var(--chz,1))}}\
 @media (min-width:900px){html #chOverlay .ch-main{padding-left:calc(clamp(12px,3vw,48px) / var(--chz,1));padding-right:calc(clamp(12px,3vw,48px) / var(--chz,1))}}\
 /* දුරකථන / ටැබ් (ස්පර්ශ තිර): landscape විටද පිටුවේ මුළු පළලම — පිටත රාමුව පිටුවේ අයිනටම (notch ඇත්නම් එයින් පිටත); මූසිකය ඇති පරිගණකවල පමණක් පුළුල් මායිම් */\
@@ -906,6 +921,8 @@ html #chOverlay .ch-main{padding-bottom:96px}';
       var il = mean ? interleaveHtml(main, mean, it.verse) : null;
       body += '<div class="ch-box ch-pali' + (mod.hidePaliLabel ? ' no-lbl' : '') + '"' + lblA + '>' + (il || splitParasHtml(main, it.verse)) + '</div>';
       if (mean && !il) body += '<div class="ch-box ch-mean ch-im-box ' + (si ? 'si' : 'en') + '" data-l="' + esc(T('🇱🇰 සිංහල අර්ථය', '🌐 Meaning')) + '">' + splitParasHtml(mean) + '</div>';
+      var gi = PAL(it.gatha, it.gathaTr);           /* පට්ඨානය: එක් එක් ප්‍රත්‍යයේ අවසාන ගාථාව */
+      if (gi) body += '<div class="ch-gatha">' + esc(gi) + '</div>';
       body += linksHtml(it);
       return '<article class="ch-card" data-a="' + esc(it.id) + '" data-k="' + esc(key) + '">' + head + body + '</article>';
     }
@@ -1226,6 +1243,7 @@ html #chOverlay .ch-main{padding-bottom:96px}';
   var MEAN_KEY = 'chMeanOn';
   function modHasMean(mod) {
     if (!mod || !mod.meaningInline) return false;
+    if (mod.hasMean) return true;                 /* ප්‍රාතිමෝක්ෂය: තේරුම දත්ත තුළම */
     var si = lang() === 'si';
     if (meanSrc(mod)) return true;
     /* සිංහල තේරුම් ගොනුවක් පමණක් ඇති මොඩියුල (පිරිත්): අනෙක් භාෂාවල තේරුම් එක් කරන තුරු බොත්තම නොපෙන්වයි
@@ -1302,13 +1320,14 @@ html #chOverlay .ch-main{padding-bottom:96px}';
     if (root.classList && root.classList.contains('ch-main')) observeNew(root);
   }
   /* තිරයේ ඉහළින්ම පෙනෙන පාළි ඡේදය — කාඩ්පත් id + ඡේද අංකය ලෙස (කාඩ්පත නැවත සෑදුවත් සොයාගත හැක) */
+  var PSEL = '.ch-pali > p:not(.ch-im), .pm-pali > p';   /* පාළි ඡේද පමණි (තේරුම් නොවේ) */
   function readAnchor(ov) {
     var top = ov.querySelector('.ch-subnav').getBoundingClientRect().bottom;
     /* පළමුව කාඩ්පත සොයයි (තිරයෙන් පිටත කාඩ්පත්වල ඇතුළත layout බලෙන් නොකරවීමට — content-visibility), ඉන්පසු එහි ඡේදය */
     var cards = ov.querySelectorAll('.ch-main .ch-card[data-a]');
     for (var c = 0; c < cards.length; c++) {
       if (cards[c].getBoundingClientRect().bottom <= top + 4) continue;
-      var ps = cards[c].querySelectorAll('.ch-pali > p:not(.ch-im)');
+      var ps = cards[c].querySelectorAll(PSEL);
       for (var i = 0; i < ps.length; i++) {
         var r = ps[i].getBoundingClientRect();
         if (r.bottom > top + 4) return { id: cards[c].getAttribute('data-a'), n: i, y: r.top };
@@ -1319,7 +1338,7 @@ html #chOverlay .ch-main{padding-bottom:96px}';
   function keepAnchor(ov, a) {
     if (!a) return;
     var card = ov.querySelector('.ch-main .ch-card[data-a="' + a.id + '"]');
-    var p = card && card.querySelectorAll('.ch-pali > p:not(.ch-im)')[a.n];
+    var p = card && card.querySelectorAll(PSEL)[a.n];
     if (p) ov.scrollTop += p.getBoundingClientRect().top - a.y;
   }
   /* පාවෙන "තේරුම" බොත්තම: සියලු පාළි ඡේද යටින් තේරුම පෙන්වයි / සඟවයි; කියවමින් සිටි ඡේදය එම ස්ථානයේම රඳවයි */
