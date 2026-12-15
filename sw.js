@@ -31,7 +31,7 @@ const CORE_FILES = {
   '/script.js': '9e7724183b',
   '/calculation.js': '8d27a903c8',
   '/info.js': '58873d2484',
-  '/chanting.js': '220747a6db',
+  '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
   '/sunpage.js': 'e3d885af4b',
   '/uposatha.js': 'd0e88ab5a3',
@@ -40,7 +40,7 @@ const CORE_FILES = {
 
 // අමතර ගොනු — install එකේදී ගනී, නොලැබුණත් update එක නවතින්නේ නැත
 const OPTIONAL_FILES = {
-  '/patthana-data.js': '7093f05955',
+  '/patthana-data.js': '603d04d0b6',
   '/pirith-data.js': '80040420f4',
   '/buddha-recitation.js': 'cc5f00f346',
   '/buddha-vandana-data.js': 'aa2843026e',
