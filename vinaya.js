@@ -57,6 +57,7 @@ var TX = {
   nowIn: ['දැන් {0} කාලයයි — {1} පවාරණයෙන් වස {2} වේ', 'Now in the {0} — becomes {2} vassa at the Pavāraṇā on {1}'],
   nextV: ['ඊළඟ වස: {0} සිට ({1})', 'Next vassa: from {0} ({1})'],
   same: ['⚠ එකම දිනයේ උපසම්පදාවක් ඇත — නිවැරදි ජ්‍යෙෂ්ඨත්වයට වේලාව අවශ්‍යයි', '⚠ Same-day upasampadā — the time is needed for the correct order'],
+  dlTxt: ['TXT ලෙස බාගත කරන්න', 'Download as TXT'], txtMade: ['සකස් කළේ: {0}', 'Created: {0}'], dlFail: ['ගොනුව සුරැකීමට නොහැකි විය', 'Could not save the file'],
   howH: ['ගණනය කරන ආකාරය', 'How it is counted'],
   h1: ['පෙරවස් ඇසළ පෝයට පසු දින එළඹ වප් පෝයෙන් (පවාරණයෙන්) නිම වේ; පසුවස් නිකිණි පෝයට පසු දින එළඹ ඉල් පෝයෙන් නිම වේ.', 'The Early Vassa begins the day after the Āsāḷha full moon and ends at the Assayuja full moon (Pavāraṇā); the Late Vassa begins the day after the Sāvaṇa full moon and ends at the Kattika full moon.'],
   h2: ['පෙරවස් එළඹීමට පෙර උපසම්පදාව ලැබුවේ නම් එම වසරේම පෙරවස ද, ඉන් පසු පසුවස් එළඹීමට පෙර නම් පසුවස ද, ඉන් පසු නම් ඊළඟ වසරේ සිට ද ගණන් ගැනේ.', 'If upasampadā was before the Early Vassa began, that year’s Early Vassa counts; if before the Late Vassa began, that year’s Late Vassa; otherwise counting starts the next year.'],
@@ -115,6 +116,7 @@ hi: {
   vH: 'वस्स गणना और ज्येष्ठता', vD: 'उपसम्पदा की तिथि और समय के अनुसार', name: 'नाम', nameP: 'उदा: पूज्य … भन्ते', upaD: 'उपसम्पदा तिथि', needD: 'उपसम्पदा तिथि दर्ज करें', senH: 'ज्येष्ठता क्रम', senD: 'वरिष्ठ से आरंभ',
   senE: 'जोड़े गए भिक्षु यहाँ उपसम्पदा क्रम में दिखेंगे', noName: 'नाम नहीं', upa: 'उपसम्पदा: {0}', vasW: 'वस्स', gN: 'नवक', gM: 'मज्झिम', gT: 'थेर', v5: '5 वस्स ✓', v10: '10 वस्स ✓',
   early: 'पुरिम वस्स', late: 'पच्छिम वस्स', nowIn: 'अभी {0} चल रहा है — {1} की पवारणा पर {2} वस्स होंगे', nextV: 'अगला वस्स: {0} से ({1})', same: '⚠ एक ही दिन की उपसम्पदा — सही क्रम के लिए समय आवश्यक है',
+  dlTxt: 'TXT के रूप में डाउनलोड करें', txtMade: 'बनाया गया: {0}', dlFail: 'फ़ाइल सहेजी नहीं जा सकी',
   howH: 'गणना की विधि', h1: 'पुरिम वस्स आसाळ्ह पूर्णिमा के अगले दिन आरंभ होकर अस्सयुज पूर्णिमा (पवारणा) पर समाप्त होता है; पच्छिम वस्स सावण पूर्णिमा के अगले दिन आरंभ होकर कत्तिक पूर्णिमा पर समाप्त होता है।',
   h2: 'यदि उपसम्पदा पुरिम वस्स आरंभ होने से पहले हुई तो उसी वर्ष का पुरिम वस्स, पच्छिम वस्स से पहले हुई तो उसी वर्ष का पच्छिम वस्स, अन्यथा अगले वर्ष से गणना होती है।', h3: 'ज्येष्ठता: जिसकी उपसम्पदा पहले हुई वह वरिष्ठ है; एक ही दिन हो तो समय के अनुसार।',
   h4: '5 वस्स: दक्ष भिक्षु निस्सय के बिना रह सकता है; 10 वस्स: दक्ष भिक्षु उपसम्पदा दे सकता है (उपज्झाय बन सकता है) — अन्य योग्यताएँ भी आवश्यक हैं (महावग्ग)।',
@@ -146,6 +148,7 @@ my: {
   vH: 'ဝါ ရေတွက်ခြင်း နှင့် ဝါကြီးငယ်', vD: 'ပဉ္စင်းခံသည့် ရက်နှင့် အချိန်အတိုင်း', name: 'အမည်', nameP: 'ဥပမာ - ဦး …', upaD: 'ပဉ္စင်းခံသည့်ရက်', needD: 'ပဉ္စင်းခံသည့်ရက် ထည့်ပါ', senH: 'ဝါကြီးငယ် အစီအစဉ်', senD: 'ဝါကြီးမှ စ၍',
   senE: 'ထည့်သော ရဟန်းတော်များကို ပဉ္စင်းခံ အစီအစဉ်အတိုင်း ဤနေရာတွင် ပြမည်', noName: 'အမည်မရှိ', upa: 'ပဉ္စင်းခံ: {0}', vasW: 'ဝါ', gN: 'နဝက', gM: 'မဇ္ဈိမ', gT: 'ထေရ', v5: '၅ ဝါ ✓', v10: '၁၀ ဝါ ✓',
   early: 'ပုရိမဝါ', late: 'ပစ္ဆိမဝါ', nowIn: 'ယခု {0} ကာလ — {1} ပဝါရဏာတွင် {2} ဝါ ရမည်', nextV: 'နောက်ဝါ: {0} မှ ({1})', same: '⚠ တစ်နေ့တည်း ပဉ္စင်းခံ — မှန်ကန်သော အစီအစဉ်အတွက် အချိန် လိုသည်',
+  dlTxt: 'TXT အဖြစ် ဒေါင်းလုဒ်လုပ်ရန်', txtMade: 'ပြုလုပ်သည့်အချိန်: {0}', dlFail: 'ဖိုင်ကို သိမ်းမရပါ',
   howH: 'တွက်ချက်ပုံ', h1: 'ပုရိမဝါသည် ဝါဆိုလပြည့်နေ့၏ နောက်နေ့တွင် စ၍ သီတင်းကျွတ်လပြည့် (ပဝါရဏာ) တွင် ပြီးသည်; ပစ္ဆိမဝါသည် ဝါခေါင်လပြည့်၏ နောက်နေ့တွင် စ၍ တန်ဆောင်မုန်းလပြည့်တွင် ပြီးသည်။',
   h2: 'ပုရိမဝါ မဝင်မီ ပဉ္စင်းခံလျှင် ထိုနှစ်၏ ပုရိမဝါ၊ ပစ္ဆိမဝါ မဝင်မီဆိုလျှင် ထိုနှစ်၏ ပစ္ဆိမဝါ၊ မဟုတ်လျှင် နောက်နှစ်မှ စ၍ ရေတွက်သည်။', h3: 'ဝါကြီးငယ်: အရင် ပဉ္စင်းခံသူ ဝါကြီးသည်; တစ်နေ့တည်းဆိုလျှင် အချိန်အတိုင်း။',
   h4: '၅ ဝါ: လိမ္မာသော ရဟန်း နိဿယ မယူဘဲ နေနိုင်; ၁၀ ဝါ: လိမ္မာသော ရဟန်း ပဉ္စင်းပေးနိုင် (ဥပဇ္ဈာယ် ဖြစ်နိုင်) — အခြား အရည်အချင်းများလည်း လိုသည် (မဟာဝါ)။',
@@ -177,6 +180,7 @@ th: {
   vH: 'นับพรรษาและลำดับอาวุโส', vD: 'ตามวันและเวลาอุปสมบท', name: 'ชื่อ', nameP: 'เช่น พระ …', upaD: 'วันอุปสมบท', needD: 'กรุณาใส่วันอุปสมบท', senH: 'ลำดับอาวุโส', senD: 'จากผู้มีพรรษามากก่อน',
   senE: 'พระที่เพิ่มจะเรียงตามลำดับการอุปสมบทที่นี่', noName: 'ไม่มีชื่อ', upa: 'อุปสมบท: {0}', vasW: 'พรรษา', gN: 'นวกะ', gM: 'มัชฌิมะ', gT: 'เถระ', v5: '5 พรรษา ✓', v10: '10 พรรษา ✓',
   early: 'ปุริมพรรษา', late: 'ปัจฉิมพรรษา', nowIn: 'ขณะนี้อยู่ใน{0} — ครบ {2} พรรษาเมื่อปวารณา {1}', nextV: 'พรรษาถัดไป: ตั้งแต่ {0} ({1})', same: '⚠ อุปสมบทวันเดียวกัน — ต้องใช้เวลาเพื่อลำดับที่ถูกต้อง',
+  dlTxt: 'ดาวน์โหลดเป็น TXT', txtMade: 'สร้างเมื่อ: {0}', dlFail: 'ไม่สามารถบันทึกไฟล์ได้',
   howH: 'วิธีนับ', h1: 'ปุริมพรรษาเริ่มวันถัดจากวันเพ็ญอาสาฬหะ สิ้นสุดวันเพ็ญอัสสยุช (ปวารณา); ปัจฉิมพรรษาเริ่มวันถัดจากวันเพ็ญสาวนะ สิ้นสุดวันเพ็ญกัตติกา',
   h2: 'ถ้าอุปสมบทก่อนเข้าปุริมพรรษา นับปุริมพรรษาปีนั้น ถ้าก่อนเข้าปัจฉิมพรรษา นับปัจฉิมพรรษาปีนั้น มิฉะนั้นเริ่มนับปีถัดไป', h3: 'ลำดับอาวุโส: ผู้อุปสมบทก่อนเป็นผู้แก่กว่า ถ้าวันเดียวกันให้ดูตามเวลา',
   h4: '5 พรรษา: ภิกษุผู้ฉลาดอยู่โดยไม่ต้องถือนิสสัยได้; 10 พรรษา: ภิกษุผู้ฉลาดให้อุปสมบท (เป็นอุปัชฌาย์) ได้ — ต้องมีคุณสมบัติอื่นด้วย (มหาวรรค)',
@@ -208,6 +212,7 @@ zh: {
   vH: '戒腊与长幼次序', vD: '依受具足戒的日期与时间', name: '名字', nameP: '例：… 法师', upaD: '受具足戒日期', needD: '请输入受具足戒日期', senH: '长幼次序', senD: '由上座开始',
   senE: '添加的比丘将依受戒先后排列于此', noName: '无名', upa: '受具足戒：{0}', vasW: '夏', gN: '新学', gM: '中座', gT: '上座', v5: '5 夏 ✓', v10: '10 夏 ✓',
   early: '前安居', late: '后安居', nowIn: '现正{0} — 于 {1} 自恣时满 {2} 夏', nextV: '下次安居：自 {0}（{1}）', same: '⚠ 同日受戒 — 需要时间才能正确排序',
+  dlTxt: '下载为 TXT', txtMade: '生成时间：{0}', dlFail: '无法保存文件',
   howH: '计算方法', h1: '前安居始于阿沙荼月满月的次日，止于阿湿缚庾阇月满月（自恣）；后安居始于室罗伐拏月满月的次日，止于迦提月满月。',
   h2: '若于前安居开始前受具足戒，则计当年前安居；若于后安居开始前，则计当年后安居；否则自次年起算。', h3: '长幼：先受具足戒者为上座；同日者依时间。',
   h4: '5 夏：有能力的比丘可离依止而住；10 夏：有能力的比丘可授具足戒（为和尚）— 尚需其他条件（大品）。',
@@ -239,6 +244,7 @@ vi: {
   vH: 'Tính hạ và thứ bậc', vD: 'Theo ngày và giờ thọ cụ túc giới', name: 'Tên', nameP: 'VD: Đại đức …', upaD: 'Ngày thọ cụ túc', needD: 'Hãy nhập ngày thọ cụ túc', senH: 'Thứ bậc hạ lạp', senD: 'Từ bậc trưởng thượng',
   senE: 'Các vị tỳ-kheo được thêm sẽ xếp ở đây theo thứ tự thọ cụ túc', noName: 'Chưa có tên', upa: 'Thọ cụ túc: {0}', vasW: 'hạ', gN: 'Tân tỳ-kheo', gM: 'Trung tọa', gT: 'Trưởng lão', v5: '5 hạ ✓', v10: '10 hạ ✓',
   early: 'Tiền an cư', late: 'Hậu an cư', nowIn: 'Đang trong {0} — đủ {2} hạ vào lễ Tự tứ {1}', nextV: 'Hạ kế tiếp: từ {0} ({1})', same: '⚠ Thọ cụ túc cùng ngày — cần giờ để xếp đúng thứ tự',
+  dlTxt: 'Tải về dạng TXT', txtMade: 'Tạo lúc: {0}', dlFail: 'Không thể lưu tệp',
   howH: 'Cách tính', h1: 'Tiền an cư bắt đầu ngày sau rằm Āsāḷha và kết thúc rằm Assayuja (Tự tứ); hậu an cư bắt đầu ngày sau rằm Sāvaṇa và kết thúc rằm Kattika.',
   h2: 'Nếu thọ cụ túc trước khi vào tiền an cư thì tính tiền an cư năm đó; nếu trước hậu an cư thì tính hậu an cư năm đó; nếu không thì bắt đầu tính từ năm sau.', h3: 'Thứ bậc: ai thọ cụ túc trước là trưởng; cùng ngày thì theo giờ.',
   h4: '5 hạ: tỳ-kheo có năng lực được sống không cần y chỉ; 10 hạ: tỳ-kheo có năng lực được truyền cụ túc (làm thầy tế độ) — còn cần các phẩm chất khác (Đại phẩm).',
@@ -341,7 +347,7 @@ var IC = {
   book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
   dawn: '<path d="M3 19h18M9 19a3 3 0 0 1 6 0M12 8.5v3.2M6 11l2 2.2M18 11l-2 2.2"/>', pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
-  go: '<path d="M8 5v14l11-7z"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+  go: '<path d="M8 5v14l11-7z"/>', dl: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 };
 function ic(k, s) { s = s || 20; return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
 function ring(fr, col, mid, sub, sz) {
@@ -433,8 +439,35 @@ function vassaInfo(u, now) {
   }
   return { count: count, next: next };
 }
+function monks() { return (ls('vnMonks') || []).slice().sort(function (a, b) { return a.t - b.t || (a.nt ? 1 : 0) - (b.nt ? 1 : 0); }); }
+/* ජ්‍යෙෂ්ඨත්ව ලැයිස්තුව TXT ලෙස (තෝරාගත් භාෂාවෙන්; Windows Notepad සඳහා BOM + CRLF) */
+function vasTxt() {
+  var now = new Date(), out = [t('title') + ' — ' + t('senH'), f('txtMade', full(now)), '========================================', ''];
+  monks().forEach(function (m, i) {
+    var u = new Date(m.t), v = vassaInfo(u, now), g = v.count >= 10 ? 'gT' : v.count >= 5 ? 'gM' : 'gN';
+    out.push((i + 1) + '. ' + (m.n || t('noName')));
+    out.push('   ' + f('upa', dtw(u) + (m.nt ? '' : ' · ' + tm(u))));
+    out.push('   ' + (L() === 'si' ? t('vasW') + ' ' + v.count : v.count + ' ' + t('vasW')) + ' · ' + t(g));
+    if (v.next) out.push('   ' + (v.next.inside ? f('nowIn', t(v.next.kind), dt(v.next.end), v.count + 1) : f('nextV', dt(v.next.start), t(v.next.kind))));
+    out.push('');
+  });
+  return out.join('\r\n');
+}
+function saveTxt(text, name) {
+  var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' }), fail = function (e) { console.error('vinaya txt:', e); toast(t('dlFail')); };
+  try {
+    if (typeof isNativeApp === 'function' && isNativeApp() && typeof nativeShareFile === 'function') return nativeShareFile(blob, name, name).catch(fail);   /* Android: Share / Save */
+    if (typeof isDesktopApp === 'function' && isDesktopApp() && typeof desktopSaveFile === 'function') return desktopSaveFile(blob, name).catch(fail);   /* Windows: Save as */
+    var file = null; try { file = new File([blob], name, { type: 'text/plain' }); } catch (e) {}
+    if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name }).catch(function () {});
+    var url = URL.createObjectURL(blob), a = doc.createElement('a');
+    a.href = url; a.download = name; doc.body.appendChild(a); a.click(); doc.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+  } catch (e) { fail(e); }
+}
+var IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function rVas() {
-  var Lm = (ls('vnMonks') || []).slice().sort(function (a, b) { return a.t - b.t || (a.nt ? 1 : 0) - (b.nt ? 1 : 0); }), now = new Date();
+  var Lm = monks(), now = new Date();
   var rows = Lm.map(function (m, i) {
     var u = new Date(m.t), v = vassaInfo(u, now), g = v.count >= 10 ? ['gT', 'g'] : v.count >= 5 ? ['gM', 'ok'] : ['gN', 'warn'];
     var same = Lm.some(function (o) { return o !== m && iso(new Date(o.t)) === iso(u) && (o.nt || m.nt); });
@@ -452,11 +485,13 @@ function rVas() {
       '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('name')) + '</span><input id="vnVN" placeholder="' + es(t('nameP')) + '"></label></div>' +
       '<div class="vn-row"><label class="vn-fld"><span>' + es(t('upaD')) + '</span><input type="date" id="vnVD"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnVT"></label></div>' +
       '<div class="vn-row"><button class="vn-btn" id="vnVAdd" type="button">' + ic('plus', 18) + es(t('add')) + '</button></div>') +
-    card(head('vassa', 'senH', Lm.length ? 'senD' : '') + (rows || '<div class="vn-empty">' + es(t('senE')) + '</div>')) +
+    card(head('vassa', 'senH', Lm.length ? 'senD' : '') + (rows || '<div class="vn-empty">' + es(t('senE')) + '</div>') +
+      (Lm.length ? '<div class="vn-row"><button class="vn-btn ghost" id="vnVTxt" type="button">' + ic('dl', 18) + es(t('dlTxt')) + '</button></div>' : '')) +
     card(head('book', 'howH') + (yr ? '<div class="vn-kv">' + yr + '</div>' : '') +
       '<ul class="vn-ul"><li>' + es(t('h1')) + '</li><li>' + es(t('h2')) + '</li><li>' + es(t('h3')) + '</li><li>' + es(t('h4')) + '</li></ul>');
 }
 function bVas() {
+  if ($('vnVTxt')) $('vnVTxt').onclick = function () { saveTxt(vasTxt(), 'Vassa_' + iso(new Date()) + '.txt'); };
   $('vnVAdd').onclick = function () {
     var d = $('vnVD').value; if (!d) { toast(t('needD')); return; }
     var hasT = !!$('vnVT').value, t0 = parse(d, $('vnVT').value || '12:00');
@@ -596,7 +631,7 @@ function bSat() {
 }
 
 /* ================================================================ පිටුව */
-var TABS = [['med', 'med', 'tMed', rMed, bMed], ['vas', 'vassa', 'tVas', rVas, bVas], ['par', 'night', 'tPar', rPar, bPar], ['sat', 'walk', 'tSat', rSat, bSat]];
+var TABS = [['med', 'med', 'tMed', rMed, bMed], ['par', 'night', 'tPar', rPar, bPar], ['sat', 'walk', 'tSat', rSat, bSat], ['vas', 'vassa', 'tVas', rVas, bVas]];   /* වස් ගණන අවසානයට */
 var P = null, pushed = false;
 var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;--vtx:#2b1a0e;--vtx2:#5d4030;--vmu:#8d7262;--vbd:#ead7b8;--vrobe:#b4471a;--vsaf:#e8902b;--vgold:#c9971c;--vgold2:#f3c75a;--vmar:#7a2614;--vok:#2f7d4f;--vwarn:#c27a06;--vbad:#b42318;--vsh:0 10px 28px rgba(107,29,20,.11),0 2px 6px rgba(107,29,20,.07);' +
   'position:fixed;left:0;top:0;right:0;bottom:0;z-index:3200;display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:linear-gradient(180deg,#f3dcc2 0%,#f8efe3 22%,var(--vbg) 100%);color:var(--vtx);font-family:"Noto Serif","Noto Serif Sinhala","Noto Serif Devanagari","Noto Sans Myanmar","Noto Sans Thai","Noto Serif SC",serif;line-height:1.7}' +
@@ -612,7 +647,7 @@ var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;
   '.vn-tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:8px 14px;background:linear-gradient(var(--vbg) 72%,transparent)}body.dark-mode .vn-tabs{background:linear-gradient(#0b1030 72%,transparent)}.vn-tabs::-webkit-scrollbar{display:none}' +
   '.vn-tab{flex:1 0 auto;min-width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 10px 7px;border-radius:16px;border:1.5px solid var(--vbd);background:var(--vcard);cursor:pointer;color:var(--vrobe)}' +
   '.vn-tab b{font-size:.78rem;color:var(--vtx2);white-space:nowrap}.vn-tab.on{background:linear-gradient(140deg,var(--vrobe),var(--vsaf));border-color:var(--vgold2);color:#fff;box-shadow:0 6px 16px rgba(180,71,26,.35)}.vn-tab.on b{color:#fff}' +
-  '.vn-card{background:var(--vcard);border:1px solid var(--vbd);border-radius:22px;box-shadow:var(--vsh);padding:16px 14px;margin:0 0 14px;animation:vnUp .3s ease}@keyframes vnUp{from{opacity:0;transform:translateY(6px)}}' +
+  '.vn-card.na{animation:none}.vn-card{background:var(--vcard);border:1px solid var(--vbd);border-radius:22px;box-shadow:var(--vsh);padding:16px 14px;margin:0 0 14px;animation:vnUp .3s ease}@keyframes vnUp{from{opacity:0;transform:translateY(6px)}}' +
   '.vn-ttl{display:flex;align-items:center;gap:11px;margin:0 0 12px}.vn-ic{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--vrobe),var(--vsaf))}' +
   '.vn-ttl h2{margin:0;font-size:1.1rem;line-height:1.35;color:var(--vmar)}.vn-ttl small{display:block;font-size:.76rem;font-weight:500;color:var(--vmu)}' +
   '.vn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}.vn-fld{flex:1 1 130px;display:flex;flex-direction:column;gap:3px}.vn-fld.w2{flex:3 1 180px}.vn-fld span{font-size:.74rem;font-weight:700;color:var(--vtx2)}' +
@@ -661,20 +696,39 @@ var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;
 function css() { if ($('vnStyle')) return; var s = doc.createElement('style'); s.id = 'vnStyle'; s.textContent = CSS; doc.head.appendChild(s); }
 var WHEEL = '<svg class="vn-wheel" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#ffe7a8" stroke-width="4"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="10"/><path stroke-width="3" d="M50 6v34M50 60v34M6 50h34M60 50h34M18.9 18.9l24 24M57.1 57.1l24 24M81.1 18.9l-24 24M42.9 57.1l-24 24"/></g><circle cx="50" cy="50" r="4" fill="#ffe7a8"/></svg>';
 
-function render() {
-  if (!P || !P.open) return;
-  var ov = P.ov, l = loc(), nm = localStorage.getItem('userLocName') || '', y = ov.scrollTop, tab = TABS.filter(function (x) { return x[0] === P.tab; })[0] || TABS[0];
-  var a = doc.activeElement; if (a && ov.contains(a) && /INPUT/.test(a.tagName) && P.auto) return;   // ටයිප් කරන අතර ස්වයං-යාවත්කාලීනය නොකරයි
-  ov.lang = L();
-  ov.innerHTML = '<div class="vn-wrap"><header class="vn-hero"><button class="vn-back" id="vnBack" type="button" aria-label="Back">' + ic('chev', 24) + '</button>' + WHEEL +
+function html(tab) {
+  var l = loc(), nm = localStorage.getItem('userLocName') || '';
+  return '<div class="vn-wrap"><header class="vn-hero"><button class="vn-back" id="vnBack" type="button" aria-label="Back">' + ic('chev', 24) + '</button>' + WHEEL +
     '<h1>' + es(t('title')) + '</h1><p>' + es(t('sub')) + '</p><div class="vn-pills"><span class="vn-pill">' + ic('pin', 15) + es(l.ok ? (nm || l.lat.toFixed(3) + '°, ' + l.lng.toFixed(3) + '°') : t('locNot')) + '</span>' +
     '<span class="vn-pill">' + ic('dawn', 15) + es(f('dawnToday', tm(dawnOf(new Date())))) + '</span></div></header>' +
     '<nav class="vn-tabs">' + TABS.map(function (x) { return '<button type="button" class="vn-tab' + (x === tab ? ' on' : '') + '" data-t="' + x[0] + '">' + ic(x[1], 24) + '<b>' + es(t(x[2])) + '</b></button>'; }).join('') + '</nav>' +
     '<main>' + tab[3]() + '</main></div><div id="vnToast"></div>';
+}
+function bindAll(tab) {
   $('vnBack').onclick = close;
-  ov.querySelector('.vn-tabs').onclick = function (e) { var b = e.target.closest('.vn-tab'); if (!b) return; P.tab = b.getAttribute('data-t'); ls('vnTab', P.tab); render(); };
+  P.ov.querySelector('.vn-tabs').onclick = function (e) { var b = e.target.closest('.vn-tab'); if (!b) return; P.tab = b.getAttribute('data-t'); ls('vnTab', P.tab); render(); };
   tab[4]();
-  ov.scrollTop = y;
+}
+/* silent = true: කාලය අනුව යාවත්කාලීනය — පිටුව නැවත නොඅඳී, වෙනස් වූ කාඩ්පත් පමණක් (සජීවිකරණයකින් තොරව) මාරු කරයි;
+   ටයිප් කළ අගයන්, විවෘත කළ කොටස් සහ scroll ස්ථානය එලෙසම රැඳේ */
+function render(silent) {
+  if (!P || !P.open) return;
+  var ov = P.ov, tab = TABS.filter(function (x) { return x[0] === P.tab; })[0] || TABS[0];
+  ov.lang = L();
+  if (!silent || !ov.querySelector('.vn-wrap')) { var y = ov.scrollTop; ov.innerHTML = html(tab); bindAll(tab); ov.scrollTop = y; return; }
+  var tmp = doc.createElement('div'); tmp.innerHTML = html(tab);
+  var oldH = ov.querySelector('.vn-hero'), newH = tmp.querySelector('.vn-hero');
+  if (oldH.outerHTML !== newH.outerHTML) oldH.parentNode.replaceChild(newH, oldH);
+  var om = ov.querySelector('main'), nm = tmp.querySelector('main'), os = om.children, ns = nm.children, changed = false;
+  if (os.length !== ns.length) { om.parentNode.replaceChild(nm, om); [].forEach.call(nm.children, function (c) { c.classList.add('na'); }); changed = true; }
+  else for (var i = ns.length - 1; i >= 0; i--) {
+    var o = os[i], n = ns[i]; if (o.outerHTML === n.outerHTML) continue;
+    [].forEach.call(o.querySelectorAll('input[id]'), function (inp) { var m = n.querySelector('#' + inp.id); if (m) m.value = inp.value; });
+    [].forEach.call(o.querySelectorAll('details'), function (d, k) { var m = n.querySelectorAll('details')[k]; if (m) m.open = d.open; });
+    if (o.outerHTML === n.outerHTML) continue;
+    n.classList.add('na'); om.replaceChild(n, o); changed = true;
+  }
+  bindAll(tab);
 }
 function onKey(e) { if (e.key === 'Escape') close(); }
 /* Back: මෙම පිටුව පමණක් වසයි (sunpage.js onPop() history.state.sp පරීක්ෂා කර අරුණ පිටුව විවෘතවම තබයි) */
@@ -688,7 +742,7 @@ function open() {
   ov.style.display = 'block'; ov.scrollTop = 0; doc.addEventListener('keydown', onKey);
   try { history.pushState({ vn: 1 }, ''); pushed = true; } catch (e) { pushed = false; }
   render();
-  P.iv = setInterval(function () { if (doc.hidden || !P.open) return; P.auto = true; render(); P.auto = false; }, 30000);
+  P.iv = setInterval(function () { if (doc.hidden || !P.open) return; var a = doc.activeElement; if (a && P.ov.contains(a) && /INPUT|SELECT/.test(a.tagName)) return; render(true); }, 30000);
 }
 W.addEventListener('popstate', onPop);
 W.openVinaya = function () { try { open(); } catch (e) { console.error('vinaya:', e); if (P) hide(); } };
