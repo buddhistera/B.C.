@@ -142,6 +142,7 @@ window.ZH_DICT = {
   "Sun & Moon Times": "日月时刻",
   "Now": "现在",
   "Dawn & Noon Times": "黎明与正午时刻",
+  "Vinaya Notes": "戒律笔记",
   "Dawn, sunrise, noon and sunset for the chosen day": "所选日期的黎明、日出、正午与日落",
   "Moon & Timings": "月亮与时刻",
   "Phase, illumination, moonrise/set and poya times": "月相、照亮度、月出/月落与布萨时刻",

@@ -12,7 +12,7 @@ var tr = function (s, e) { return en() ? TT(e) : s; };
 var P = null, R = null, T = null, pushed = false, busy = false;
 var RC = null, TLT = 0, MC = {}, MCK = []; // RC: 3D renderer kept between opens · TLT: timeline paint token · MC: painted timeline moons (same date → same image)
 
-var TX = { title: ['ඉර හා සඳෙහි පිහිටීම සහ වෙලාවන්', 'Sun & Moon Times'], loc: ['ස්ථානය ලබාගන්න', 'Get My Location'], now: ['දැන්', 'Now'],
+var TX = { title: ['ඉර හා සඳෙහි පිහිටීම සහ වෙලාවන්', 'Sun & Moon Times'], vin: ['විනය සටහන්', 'Vinaya Notes'], loc: ['ස්ථානය ලබාගන්න', 'Get My Location'], now: ['දැන්', 'Now'],
   hTimes: ['අරුණෝදය හා මධ්‍යහ්න වෙලාවන්', 'Dawn & Noon Times'], hTimesD: ['තෝරාගත් දිනයේ අරුණෝදය, ඉර උදාව, මධ්‍යහ්නය සහ ඉර බැසීම', 'Dawn, sunrise, noon and sunset for the chosen day'],
   rem: ['සිහි කැඳවීම්', 'Reminders'], chart: ['වාර්ෂික අරුණ සටහන', 'Annual dawn chart'], dawn: ['අරුණෝදය', 'Dawn'], sunrise: ['ඉර උදාව', 'Sunrise'], noon: ['මධ්‍යහ්නය', 'Noon'], sunset: ['ඉර බැසීම', 'Sunset'],
   hMoon: ['සඳෙහි පිහිටීම හා වෙලාවන්', 'Moon & Timings'], hMoonD: ['කලාව, දීප්තිය, සඳ උදාව/බැසීම සහ පෝය වේලාවන්', 'Phase, illumination, moonrise/set and poya times'],
@@ -29,7 +29,7 @@ var IC = { sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2
   dawn: '<path d="M3 19h18M9 19a3 3 0 0 1 6 0M12 8.5v3.2M6 11l2 2.2M18 11l-2 2.2M3.5 15.2h2.2M18.3 15.2h2.2"/>',
   moon: '<path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.7 6.7 0 0 0 10.6 10.6z"/>', globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.3 3 13.7 0 17M12 3.5c-3 3.3-3 13.7 0 17"/>',
   pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-  chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>', bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.8h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/>' };
+  chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>', book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/>', bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.8h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.3l3.3 2"/>' };
 function ic(n, s) { s = s || 18; return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
 function es(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -48,6 +48,7 @@ var CSS = '#spOverlay{--cd:#fffdf9;--bd:rgba(120,80,30,.14);--tx:#2b1a0e;--mu:#6
 '.sp-pl{display:inline-flex;align-items:center;gap:9px;margin:13px auto 0;padding:8px 15px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);font-size:.84rem;line-height:1.5;text-align:left;max-width:100%;white-space:pre-line}' +
 '.sp-pl .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}.sp-pl.off .dot{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.25)}.sp-co{opacity:.72;font-size:.76rem}' +
 '.sp-brow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}' +
+'.sp-vin{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;margin:14px 0 0;padding:12px 16px;border:1px solid rgba(255,214,140,.55);border-radius:999px;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer;color:#fff7ea;background:linear-gradient(135deg,#c3561c,#e98b2e 55%,#b4471a);box-shadow:0 5px 16px rgba(195,86,28,.45)}.sp-vin:active{transform:scale(.98)}' +
 '.sp-btn{flex:1 1 120px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}.sp-btn:disabled{opacity:.6}' +
 '.sp-btn.gold{color:#3b2200;border:0;background:linear-gradient(135deg,#fcd34d,#e8a317);box-shadow:0 4px 14px rgba(232,163,23,.4)}.sp-btn.sm{flex:0 0 48px;padding:0;height:48px}' +
 '.sp-card{background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:16px 14px;margin:0 0 16px;box-shadow:var(--sh)}body.dark-mode .sp-card{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}' +
@@ -208,6 +209,7 @@ function build() {
   var ov = $('spOverlay'); if (!ov) { ov = doc.createElement('div'); ov.id = 'spOverlay'; doc.body.appendChild(ov); }
   ov.innerHTML = '<div class="sp-sky"><i class="sp-st l1"></i><i class="sp-st l2"></i><i class="sp-st l3"></i></div><div class="sp-wrap">' +
   '<header class="sp-hero"><button class="sp-back" id="spBack" type="button" aria-label="Back">' + ic('chev', 24) + '</button><h1 data-k="title"></h1><p id="spSub"></p>' +
+  '<button class="sp-vin" id="spVin" type="button">' + ic('book', 19) + '<span data-k="vin"></span></button>' +
   '<div class="sp-pl off"><i class="dot"></i><div id="spStat"></div></div>' +
   '<div class="sp-brow"><button class="sp-btn gold" id="spLoc" type="button">' + ic('pin', 18) + '<span data-k="loc"></span></button><button class="sp-btn" id="spDate" type="button"></button>' +
   (typeof isNativeApp === 'function' && isNativeApp() ? '<button class="sp-btn" id="spRem" type="button">' + ic('bell', 18) + '<span data-k="rem"></span></button>' : '') +
@@ -228,11 +230,20 @@ function build() {
   $('spBack').onclick = close;
   $('spDate').onclick = function () { if (typeof openWheelPicker === 'function') openWheelPicker('sunDateInput'); };
   $('spLoc').onclick = fetchLoc;
+  $('spVin').onclick = openVin;   // විනය සටහන් — vinaya.js (පළමු වරට එබූ විට පමණක් load වේ)
   $('spChart').onclick = function () { if (typeof W.openDawnChart === 'function') W.openDawnChart(); };   // script.js → dawn-noon.html (offline)
   if ($('spRem')) $('spRem').onclick = function () { if (typeof W.openReminders === 'function') W.openReminders(); };   // Android ඇප් එක — reminders.js
   $('spNow').onclick = function () { var i = $('sunDateInput'); P.live = true; P.t = nowSec(); if (i && i.value !== todayStr()) { i.value = todayStr(); i.dispatchEvent(new Event('change')); } else upd(); };
   $('spSl').oninput = function () { P.t = +this.value; P.live = false; upd(); };
   return ov;
+}
+function openVin() {
+  if (typeof W.openVinaya === 'function') return W.openVinaya();
+  var b = $('spVin'); if (b) b.disabled = true;
+  var s = doc.createElement('script'); s.src = 'vinaya.js';
+  s.onload = function () { if (b) b.disabled = false; if (typeof W.openVinaya === 'function' && P && P.open) W.openVinaya(); };
+  s.onerror = function () { if (b) b.disabled = false; };
+  doc.head.appendChild(s);
 }
 function lab() { [].forEach.call(P.ov.querySelectorAll('[data-k]'), function (e) { var t = TX[e.getAttribute('data-k')]; if (t) e.textContent = tr(t[0], t[1]); }); var dn = $('sp_dawnNote'); if (dn) dn.textContent = dawnNote(); }
 function bar() {
@@ -569,7 +580,8 @@ function drop3d() { if (!RC) return; try { RC.r.dispose(); RC.r.forceContextLoss
 
 /* ---------- open / close ---------- */
 function onKey(e) { if (e.key === 'Escape') close(); }
-function onPop() { if (pushed) { pushed = false; hide(); } }
+/* උප පිටුවක් (විනය සටහන්, සිහි කැඳවීම් …) වසා Back එක එන විට history.state තවමත් මෙම පිටුවේ {sp:1} — එවිට මෙම පිටුව විවෘතවම තබයි */
+function onPop() { if (pushed && !(history.state && history.state.sp)) { pushed = false; hide(); } }
 function hide() { if (!P) return; P.open = false; clearInterval(P.iv); clearTimeout(P.bt); kill3d(); P.ov.style.display = 'none'; doc.documentElement.style.overflow = ''; doc.removeEventListener('keydown', onKey); if (P.tmp) { setGlobals(null, null); P.tmp = false; } try { if (typeof updateSinhalaAstroDate === 'function') updateSinhalaAstroDate(); } catch (e) {} }
 function close() { if (pushed) history.back(); else hide(); }
 function open() {

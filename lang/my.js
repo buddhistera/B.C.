@@ -133,6 +133,7 @@ window.MY_DICT = {
   "Sun & Moon Times": "နေ နှင့် လ အချိန်များ",
   "Now": "ယခု",
   "Dawn & Noon Times": "အရုဏ် နှင့် မွန်းတည့် အချိန်များ",
+  "Vinaya Notes": "ဝိနည်း မှတ်စုများ",
   "Dawn, sunrise, noon and sunset for the chosen day": "ရွေးထားသောနေ့၏ အရုဏ်၊ နေထွက်၊ မွန်းတည့် နှင့် နေဝင်",
   "Moon & Timings": "လ နှင့် အချိန်များ",
   "Phase, illumination, moonrise/set and poya times": "လအဆင့်၊ အလင်း၊ လထွက်/လဝင် နှင့် ဥပုသ်အချိန်များ",
