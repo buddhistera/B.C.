@@ -5,11 +5,11 @@
     "date": "2026-12-18"
   },
   "windows": {
-    "version": "1.0.8",
-    "url": "https://github.com/buddhistera/B.C./releases/download/windows-v1.0.8/Buddhist-Era-Setup.exe",
-    "page": "https://github.com/buddhistera/B.C./releases/tag/windows-v1.0.8",
-    "size": 6344345,
-    "date": "2026-12-14"
+    "version": "1.0.9",
+    "url": "https://github.com/buddhistera/B.C./releases/download/windows-v1.0.9/Buddhist-Era-Setup.exe",
+    "page": "https://github.com/buddhistera/B.C./releases/tag/windows-v1.0.9",
+    "size": 6388218,
+    "date": "2026-12-18"
   },
   "mac": {
     "version": "1.0.2",
