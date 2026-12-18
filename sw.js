@@ -24,7 +24,7 @@ const CORE_FILES = {
   '/': '2ed6b2582f',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '3f6135b9bd',
-  '/theme.css': '8fc812a463',
+  '/theme.css': '65cbde84a6',
   '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
@@ -80,7 +80,7 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-th.js': '44d75c097a',
   '/satipatthana-meaning-vi.js': '58503b0f5b',
   '/satipatthana-meaning-zh.js': '846db58d58',
-  '/vinaya.js': 'd0c43f9c96',
+  '/vinaya.js': '0f3ad0daba',
   '/dawn-noon.html': 'd6489508b6',
   '/html2canvas.min.js': 'e87e550794'
 };
