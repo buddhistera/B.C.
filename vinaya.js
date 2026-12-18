@@ -78,9 +78,10 @@ var TX = {
   markH: ['කැඩුණු දිනයක් සලකුණු කරන්න', 'Mark a broken day'],
   markD: ['යම් දිනයක පරිවාසය කැඩුණේ නම් හෝ එදින සමාදන් වීමට නොහැකි වූයේ නම්, එම දිනය තෝරා සලකුණු කරන්න (නැතහොත් පහත දින මත තට්ටු කරන්න). එම රාත්‍රිය ගණනට නොගැනෙන අතර අවසන් දිනය ඒ අනුව ඉදිරියට යයි. මානත්තයේදී එක් රාත්‍රියක් හෝ කැඩුණහොත් මුල සිට රාත්‍රී 6 ම නැවත පිරිය යුතුය.',
           'If the parivāsa was broken on a day, or could not be undertaken that day, pick that date and mark it (or tap the day below). That night is not counted and the end moves forward accordingly. In Mānatta, if even one night is broken, all 6 nights must be fulfilled again from the beginning.'],
-  markDate: ['කැඩුණු දිනය (එම රාත්‍රිය අවසන් වන අරුණේ දිනය)', 'Broken day (date of the dawn ending that night)'], mark: ['සලකුණු කරන්න', 'Mark'], marked: ['සලකුණු කළා', 'Marked'],
+  markDate: ['කැඩුණු දිනය (එම රාත්‍රිය ආරම්භ වූ දිනය)', 'Broken day (date on which that night began)'], mark: ['සලකුණු කරන්න', 'Mark'], marked: ['සලකුණු කළා', 'Marked'],
   abb: ['අබ්භාන කර්මය', 'Abbhāna'], abbD: ['භික්ෂූන් 20 කට නොඅඩු (වීසතිගණ) සංඝයා විසින්', 'by a Saṅgha of no fewer than 20 monks'],
   resetQ: ['මෙම ගණනය මකා නව එකක් අරඹන්නද?', 'Delete this count and start a new one?'],
+  r0: ['පරිවාසය හෝ මානත්තය දවසේ කුමන වේලාවක සමාදන් වුවද, ඊළඟ අරුණ දක්වා කාලය එක් රාත්‍රියක් (දිනයක්) ලෙස ගැනේ. පහත කොටුවල දිනය එම රාත්‍රිය ආරම්භ වූ දිනයයි.', 'Whatever time of day parivāsa or mānatta is undertaken, the time until the next dawn counts as one night (day). The date on each box below is the day on which that night began.'],
   r1: ['සංඝාදිසෙස ඇවතක් යම් දින ගණනක් වසන් කළේ නම්, එපමණ රාත්‍රී පරිවාසය වාසය කළ යුතුය.', 'If a saṅghādisesa offence was concealed for a number of days, parivāsa must be lived for that many nights.'],
   r2: ['පරිවාසයේ රත්තිච්ඡෙද 3: සහවාසය, විප්පවාසය, අනාරොචනාව — එවැනි රාත්‍රී ගණනට නොගැනේ.', 'The three breaks of parivāsa: living under the same roof, living apart, not announcing — such nights are not counted.'],
   r3: ['මානත්තය රාත්‍රී 6 කි (ඡාරත්තං). එක් රාත්‍රියක් හෝ කැඩුණහොත් මුල සිට නැවත පිරිය යුතුය.', 'Mānatta is 6 nights (chārattaṃ). If even one night is broken it must be fulfilled again from the beginning.'],
@@ -129,8 +130,9 @@ hi: {
   began: 'आरंभ: {0}', nights: 'रातें', done: 'पूर्ण', finAt: 'पूर्ण होने का अरुण', pvEnd: 'परिवास {0} के अरुण पर समाप्त — फिर मानत्त, 6 रातें', rest: 'मानत्त शुरू से फिर आरंभ: {0} बार',
   lgC: 'गिनी गई रात', lgF: 'आने वाली रात', lgX: 'टूटी / समादान नहीं', lgM: 'मानत्त की रातें', markH: 'टूटा हुआ दिन चिह्नित करें',
   markD: 'यदि किसी दिन परिवास टूट गया हो या उस दिन समादान न हो सका हो, तो वह तिथि चुनकर चिह्नित करें (या नीचे उस दिन पर टैप करें)। वह रात नहीं गिनी जाती और अंत उसी अनुसार आगे बढ़ता है। मानत्त में एक भी रात टूटे तो पूरी 6 रातें शुरू से फिर पूरी करनी होती हैं।',
-  markDate: 'टूटा दिन (उस रात को समाप्त करने वाले अरुण की तिथि)', mark: 'चिह्नित करें', marked: 'चिह्नित किया', abb: 'अब्भान कर्म', abbD: 'कम से कम 20 भिक्षुओं के संघ द्वारा', resetQ: 'यह गणना मिटाकर नई आरंभ करें?',
+  markDate: 'टूटा दिन (वह तिथि जिस दिन वह रात आरंभ हुई)', mark: 'चिह्नित करें', marked: 'चिह्नित किया', abb: 'अब्भान कर्म', abbD: 'कम से कम 20 भिक्षुओं के संघ द्वारा', resetQ: 'यह गणना मिटाकर नई आरंभ करें?',
   r1: 'यदि संघादिसेस आपत्ति कुछ दिनों तक छिपाई गई हो, तो उतनी ही रातें परिवास करना होता है।', r2: 'परिवास के तीन रत्तिच्छेद: सहवास, विप्पवास, अनारोचना — ऐसी रातें नहीं गिनी जातीं।',
+  r0: 'परिवास या मानत्त दिन में किसी भी समय समादान किया जाए, अगले अरुण तक का समय एक रात (दिन) गिना जाता है। नीचे के खानों में तिथि उस दिन की है जिस दिन वह रात आरंभ हुई।',
   r3: 'मानत्त 6 रातों का है (छारत्तं)। एक भी रात टूटे तो शुरू से फिर पूरा करना होता है।', r4: 'मानत्त पूर्ण होने पर कम से कम 20 भिक्षुओं के संघ द्वारा अब्भान किया जाता है।', srcCv: 'विनय पिटक, चूळवग्ग — कम्म-, पारिवासिक- और समुच्चय-खन्धक',
   sH: 'सत्ताहकरणीय', sD: 'वस्स के दौरान सात दिनों तक बाहर जाना', before: 'वस्स आरंभ होने में {0}', beginsOn: '{0} को वस्स समादान', ended: 'अब वस्स काल समाप्त हो चुका है', endedOn: '{0} की पवारणा के साथ', nextOn: 'अगला वस्स समादान: {0}',
   inV: '{0} चल रहा है — {1} की पवारणा तक', dEnd: 'वस्स समाप्त होने में {0} दिन', noData: 'इस वर्ष की वस्स तिथियाँ उपलब्ध नहीं', start: 'प्रस्थान आरंभ करें', earlier: 'पहले के प्रस्थान का समय दर्ज करें', set: 'सेट करें',
@@ -162,8 +164,9 @@ my: {
   began: 'စတင်: {0}', nights: 'ည', done: 'ပြည့်စုံပြီ', finAt: 'ပြည့်စုံမည့် အရုဏ်', pvEnd: 'ပရိဝါသ {0} အရုဏ်တွင် ပြီး — ထို့နောက် မာနတ် ၆ ည', rest: 'မာနတ် အစမှ ပြန်စရသည့် အကြိမ်: {0}',
   lgC: 'ရေတွက်ပြီး ည', lgF: 'လာမည့် ည', lgX: 'ပျက် / မဆောက်တည်နိုင်', lgM: 'မာနတ် ညများ', markH: 'ပျက်သည့်နေ့ကို မှတ်သားရန်',
   markD: 'တစ်နေ့နေ့တွင် ပရိဝါသ ပျက်ခဲ့လျှင် သို့မဟုတ် ထိုနေ့ ဆောက်တည်၍ မရလျှင် ထိုရက်ကို ရွေး၍ မှတ်ပါ (သို့မဟုတ် အောက်ပါ ရက်ကို နှိပ်ပါ)။ ထိုညကို မရေတွက်ဘဲ အဆုံးရက် ရှေ့သို့ ရွေ့သည်။ မာနတ်တွင် ည တစ်ညပင် ပျက်လျှင် ၆ ညလုံးကို အစမှ ပြန်ဖြည့်ရသည်။',
-  markDate: 'ပျက်သည့်နေ့ (ထိုညကို အဆုံးသတ်သော အရုဏ်၏ ရက်)', mark: 'မှတ်ရန်', marked: 'မှတ်ပြီး', abb: 'အဗ္ဘာန ကံ', abbD: 'ရဟန်း ၂၀ ထက် မနည်းသော သံဃာက', resetQ: 'ဤတွက်ချက်မှုကို ဖျက်၍ အသစ်စမလား?',
+  markDate: 'ပျက်သည့်နေ့ (ထိုည စတင်သည့် ရက်)', mark: 'မှတ်ရန်', marked: 'မှတ်ပြီး', abb: 'အဗ္ဘာန ကံ', abbD: 'ရဟန်း ၂၀ ထက် မနည်းသော သံဃာက', resetQ: 'ဤတွက်ချက်မှုကို ဖျက်၍ အသစ်စမလား?',
   r1: 'သံဃာဒိသေသ အာပတ်ကို ရက်အတော်ကြာ ဖုံးကွယ်ခဲ့လျှင် ထိုမျှ ညများ ပရိဝါသ ကျင့်ရသည်။', r2: 'ပရိဝါသ၏ ရတ္တိစ္ဆေဒ ၃ ပါး: သဟဝါသ၊ ဝိပ္ပဝါသ၊ အနာရောစနာ — ထိုညများ မရေတွက်။',
+  r0: 'ပရိဝါသ သို့မဟုတ် မာနတ်ကို နေ့၏ မည်သည့်အချိန်တွင် ဆောက်တည်စေကာမူ နောက်အရုဏ်အထိ အချိန်ကို ည (နေ့) တစ်ခုအဖြစ် ရေတွက်သည်။ အောက်ပါ အကွက်များရှိ ရက်သည် ထိုည စတင်သည့် ရက်ဖြစ်သည်။',
   r3: 'မာနတ်သည် ၆ ည (ဆာရတ္တံ) ဖြစ်သည်။ ည တစ်ညပင် ပျက်လျှင် အစမှ ပြန်ဖြည့်ရသည်။', r4: 'မာနတ် ပြည့်ပြီးနောက် ရဟန်း ၂၀ ထက်မနည်းသော သံဃာက အဗ္ဘာန ပြုရသည်။', srcCv: 'ဝိနည်းပိဋက၊ စူဠဝါ — ကမ္မ၊ ပါရိဝါသိက၊ သမုစ္စယ ခန္ဓက',
   sH: 'သတ္တာဟကရဏီယ', sD: 'ဝါတွင်း ခုနစ်ရက်အထိ ခရီးထွက်ခြင်း', before: 'ဝါဝင်ရန် {0} ကျန်', beginsOn: '{0} ဝါဆို', ended: 'ယခု ဝါကာလ ကုန်ဆုံးပြီ', endedOn: '{0} ပဝါရဏာဖြင့်', nextOn: 'နောက် ဝါဆို: {0}',
   inV: '{0} ကာလ — {1} ပဝါရဏာအထိ', dEnd: 'ဝါကျွတ်ရန် {0} ရက်', noData: 'ဤနှစ်၏ ဝါရက်များ မရရှိနိုင်', start: 'ထွက်ခွာခြင်း စတင်', earlier: 'အရင် ထွက်ခွာခဲ့သည့် အချိန် ထည့်ရန်', set: 'သတ်မှတ်',
@@ -195,8 +198,9 @@ th: {
   began: 'เริ่ม: {0}', nights: 'ราตรี', done: 'ครบแล้ว', finAt: 'ครบเมื่ออรุณของ', pvEnd: 'ปริวาสครบเมื่ออรุณของ {0} — แล้วประพฤติมานัต 6 ราตรี', rest: 'มานัตเริ่มใหม่ตั้งแต่ต้น: {0} ครั้ง',
   lgC: 'ราตรีที่นับแล้ว', lgF: 'ราตรีข้างหน้า', lgX: 'ขาด / สมาทานไม่ได้', lgM: 'ราตรีมานัต', markH: 'ทำเครื่องหมายวันที่ขาด',
   markD: 'ถ้าวันใดปริวาสขาด หรือสมาทานไม่ได้ในวันนั้น ให้เลือกวันนั้นแล้วทำเครื่องหมาย (หรือแตะที่วันด้านล่าง) ราตรีนั้นไม่นับ และวันสิ้นสุดเลื่อนออกไปตามนั้น ในมานัต ถ้าขาดแม้ราตรีเดียว ต้องประพฤติใหม่ทั้ง 6 ราตรีตั้งแต่ต้น',
-  markDate: 'วันที่ขาด (วันของอรุณที่สิ้นสุดราตรีนั้น)', mark: 'ทำเครื่องหมาย', marked: 'ทำเครื่องหมายแล้ว', abb: 'อัพภานกรรม', abbD: 'โดยสงฆ์ไม่น้อยกว่า 20 รูป (วีสติวรรค)', resetQ: 'ลบการนับนี้และเริ่มใหม่?',
+  markDate: 'วันที่ขาด (วันที่ราตรีนั้นเริ่มต้น)', mark: 'ทำเครื่องหมาย', marked: 'ทำเครื่องหมายแล้ว', abb: 'อัพภานกรรม', abbD: 'โดยสงฆ์ไม่น้อยกว่า 20 รูป (วีสติวรรค)', resetQ: 'ลบการนับนี้และเริ่มใหม่?',
   r1: 'ถ้าปิดอาบัติสังฆาทิเสสไว้กี่วัน ต้องอยู่ปริวาสเท่านั้นราตรี', r2: 'รัตติเฉท 3 ของปริวาส: สหวาสะ วิปปวาสะ อนาโรจนา — ราตรีเช่นนั้นไม่นับ',
+  r0: 'ไม่ว่าจะสมาทานปริวาสหรือมานัตเวลาใดของวัน เวลาจนถึงอรุณถัดไปนับเป็นหนึ่งราตรี (วัน) วันที่ในช่องด้านล่างคือวันที่ราตรีนั้นเริ่มต้น',
   r3: 'มานัต 6 ราตรี (ฉารัตตัง) ถ้าขาดแม้ราตรีเดียวต้องประพฤติใหม่ตั้งแต่ต้น', r4: 'เมื่อประพฤติมานัตครบ สงฆ์ไม่น้อยกว่า 20 รูปพึงอัพภาน', srcCv: 'พระวินัยปิฎก จูฬวรรค — กัมมขันธกะ ปาริวาสิกขันธกะ สมุจจยขันธกะ',
   sH: 'สัตตาหกรณียะ', sD: 'ไปค้างนอกในพรรษาไม่เกิน 7 วัน', before: 'อีก {0} จะเข้าพรรษา', beginsOn: 'เข้าพรรษา {0}', ended: 'ขณะนี้ออกพรรษาแล้ว', endedOn: 'ด้วยปวารณา {0}', nextOn: 'เข้าพรรษาครั้งถัดไป: {0}',
   inV: 'อยู่ใน{0} — ถึงปวารณา {1}', dEnd: 'อีก {0} วันจะออกพรรษา', noData: 'ไม่มีข้อมูลวันพรรษาของปีนี้', start: 'เริ่มออกเดินทาง', earlier: 'ใส่เวลาที่ออกเดินทางก่อนหน้านี้', set: 'ตั้งค่า',
@@ -228,8 +232,9 @@ zh: {
   began: '开始：{0}', nights: '夜', done: '已圆满', finAt: '圆满于黎明', pvEnd: '别住于 {0} 黎明结束 — 之后行摩那埵 6 夜', rest: '摩那埵从头重新开始：{0} 次',
   lgC: '已计之夜', lgF: '未来之夜', lgX: '中断 / 未能受持', lgM: '摩那埵之夜', markH: '标记中断的日子',
   markD: '若某日别住中断，或当日未能受持，请选该日期并标记（或点按下方的日子）。该夜不计入，结束日期相应延后。摩那埵中只要有一夜中断，必须从头重新圆满全部 6 夜。',
-  markDate: '中断日（结束该夜之黎明的日期）', mark: '标记', marked: '已标记', abb: '出罪羯磨', abbD: '由不少于 20 位比丘的僧团', resetQ: '删除此计算并重新开始？',
+  markDate: '中断日（该夜开始的日期）', mark: '标记', marked: '已标记', abb: '出罪羯磨', abbD: '由不少于 20 位比丘的僧团', resetQ: '删除此计算并重新开始？',
   r1: '若覆藏僧残罪若干日，须行同等夜数的别住。', r2: '别住的三种夜断：同宿、离宿、不告白 — 这样的夜不计入。',
+  r0: '无论在一天中何时受持别住或摩那埵，直至下一个黎明的时间算作一夜（一日）。下方各格中的日期为该夜开始的日期。',
   r3: '摩那埵为 6 夜（六夜）。只要有一夜中断，必须从头重新圆满。', r4: '摩那埵圆满后，须由不少于 20 位比丘的僧团为其出罪。', srcCv: '律藏·小品 — 羯磨犍度、别住犍度、集犍度',
   sH: '七日事', sD: '安居期间外出不超过七日', before: '距安居开始还有 {0}', beginsOn: '{0} 入安居', ended: '安居期已结束', endedOn: '于 {0} 自恣', nextOn: '下次入安居：{0}',
   inV: '现正{0} — 至 {1} 自恣', dEnd: '距安居结束 {0} 天', noData: '无法取得本年的安居日期', start: '开始外出', earlier: '输入较早的出发时间', set: '设定',
@@ -261,8 +266,9 @@ vi: {
   began: 'Bắt đầu: {0}', nights: 'đêm', done: 'Đã viên mãn', finAt: 'Viên mãn vào bình minh', pvEnd: 'Biệt trú xong vào bình minh {0} — sau đó Ma-na-đỏa 6 đêm', rest: 'Ma-na-đỏa làm lại từ đầu: {0} lần',
   lgC: 'Đêm đã tính', lgF: 'Đêm sắp tới', lgX: 'Bị gián đoạn / không thọ trì', lgM: 'Đêm Ma-na-đỏa', markH: 'Đánh dấu ngày bị gián đoạn',
   markD: 'Nếu ngày nào biệt trú bị gián đoạn hoặc ngày đó không thể thọ trì, hãy chọn ngày ấy và đánh dấu (hoặc chạm vào ngày bên dưới). Đêm đó không được tính và ngày kết thúc lùi lại tương ứng. Trong Ma-na-đỏa, chỉ cần một đêm gián đoạn thì phải làm lại đủ 6 đêm từ đầu.',
-  markDate: 'Ngày gián đoạn (ngày của bình minh kết thúc đêm đó)', mark: 'Đánh dấu', marked: 'Đã đánh dấu', abb: 'Yết-ma xuất tội', abbD: 'bởi Tăng không ít hơn 20 vị tỳ-kheo', resetQ: 'Xóa lần tính này và bắt đầu lại?',
+  markDate: 'Ngày gián đoạn (ngày mà đêm đó bắt đầu)', mark: 'Đánh dấu', marked: 'Đã đánh dấu', abb: 'Yết-ma xuất tội', abbD: 'bởi Tăng không ít hơn 20 vị tỳ-kheo', resetQ: 'Xóa lần tính này và bắt đầu lại?',
   r1: 'Nếu che giấu tội tăng tàn trong bao nhiêu ngày thì phải hành biệt trú bấy nhiêu đêm.', r2: 'Ba sự gián đoạn của biệt trú: ở chung, ở xa, không trình báo — những đêm như vậy không được tính.',
+  r0: 'Dù thọ trì biệt trú hay ma-na-đỏa vào bất cứ giờ nào trong ngày, thời gian đến bình minh kế tiếp được tính là một đêm (một ngày). Ngày ghi trên mỗi ô bên dưới là ngày đêm đó bắt đầu.',
   r3: 'Ma-na-đỏa là 6 đêm (chārattaṃ). Chỉ cần một đêm gián đoạn thì phải làm lại từ đầu.', r4: 'Khi Ma-na-đỏa viên mãn, Tăng không ít hơn 20 vị làm yết-ma xuất tội.', srcCv: 'Luật Tạng, Tiểu phẩm — chương Yết-ma, Biệt trú, Tập hợp',
   sH: 'Sattāhakaraṇīya', sD: 'Đi khỏi trú xứ tối đa bảy ngày trong mùa an cư', before: 'Còn {0} nữa vào an cư', beginsOn: 'Vào an cư {0}', ended: 'Mùa an cư đã kết thúc', endedOn: 'với lễ Tự tứ {0}', nextOn: 'Lần vào an cư tới: {0}',
   inV: 'Đang trong {0} — đến lễ Tự tứ {1}', dEnd: 'Còn {0} ngày đến mãn hạ', noData: 'Không có ngày an cư của năm nay', start: 'Bắt đầu — đi ngay', earlier: 'Nhập giờ đã đi trước đó', set: 'Đặt',
@@ -628,7 +634,7 @@ function parCalc(P0) {
 }
 function rPar() {
   var P0 = ls('vnPariv'), now = new Date();
-  var rules = card(head('book', 'byTip') + '<ul class="vn-ul"><li>' + es(t('r1')) + '</li><li>' + es(t('r2')) + '</li><li>' + es(t('r3')) + '</li><li>' + es(t('r4')) + '</li></ul>' +
+  var rules = card(head('book', 'byTip') + '<ul class="vn-ul"><li><b>' + es(t('r0')) + '</b></li><li>' + es(t('r1')) + '</li><li>' + es(t('r2')) + '</li><li>' + es(t('r3')) + '</li><li>' + es(t('r4')) + '</li></ul>' +
     '<div class="vn-pali sm">' + es(t('srcCv')) + '</div>');
   if (!P0) {
     return card(head('night', 'pNew', 'pNewD') +
@@ -639,7 +645,7 @@ function rPar() {
   }
   var R = parCalc(P0), title = t(P0.mode === 'pari' ? 'mPari' : P0.mode === 'mana' ? 'mMana' : 'mPM');
   var cells = R.cells.map(function (c) {
-    return '<button type="button" class="vn-nt' + (c.x ? ' x' : c.past ? ' c' : ' f') + (!c.x && c.ph === 'm' ? ' mn' : '') + (R.fin && c.d.getTime() === R.fin.getTime() ? ' last' : '') + '" data-k="' + c.k + '"><b>' + c.lbl + '</b>' + es(dts(c.d)) + '</button>';
+    return '<button type="button" class="vn-nt' + (c.x ? ' x' : c.past ? ' c' : ' f') + (!c.x && c.ph === 'm' ? ' mn' : '') + (R.fin && c.d.getTime() === R.fin.getTime() ? ' last' : '') + '" data-k="' + c.k + '"><b>' + c.lbl + '</b>' + es(dts(addD(c.d, -1))) + '</button>';
   }).join('');
   return card('<div class="vn-ttl"><div class="vn-ic">' + ic('night', 22) + '</div><h2>' + es(title + (P0.n ? ' — ' + P0.n : '')) + '<small>' + es(f('began', full(new Date(P0.t)))) + '</small></h2></div>' +
       '<div class="vn-flex">' + ring(R.prog / R.need, R.done ? 'var(--vok)' : 'var(--vsaf)', R.prog, '/ ' + R.need + ' ' + t('nights'), 96) +
@@ -650,9 +656,9 @@ function rPar() {
       '<div class="vn-nts" id="vnNts">' + cells + '</div>' +
       '<div class="vn-lg"><span><i class="c"></i>' + es(t('lgC')) + '</span><span><i></i>' + es(t('lgF')) + '</span><span><i class="x"></i>' + es(t('lgX')) + '</span>' + (P0.mode !== 'pari' ? '<span><i class="mn"></i>' + es(t('lgM')) + '</span>' : '') + '</div>' +
       (R.done && P0.mode !== 'pari' ? '<div class="vn-goal" style="margin-top:12px"><div class="t">' + es(t('abb')) + '</div><div class="k">' + es(t('abbD')) + '</div></div>' : '') +
-      '<div class="vn-row"><button class="vn-btn ghost sm" id="vnPReset" type="button">' + es(t('pNew')) + '</button></div>') +
+      '<div class="vn-row"><button class="vn-btn" id="vnPReset" type="button">' + ic('plus', 18) + es(t('pNew')) + '</button></div>') +
     card(head('flag', 'markH') + '<div class="vn-meta">' + es(t('markD')) + '</div>' +
-      '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('markDate')) + '</span>' + dateFld('vnXD', iso(now)) + '</label><button class="vn-btn" id="vnXGo" type="button">' + ic('flag', 18) + es(t('mark')) + '</button></div>') + rules;
+      '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('markDate')) + '</span>' + dateFld('vnXD', iso(dawnBefore(now) || now)) + '</label><button class="vn-btn" id="vnXGo" type="button">' + ic('flag', 18) + es(t('mark')) + '</button></div>') + rules;
 }
 function bPar() {
   if ($('vnPMode')) {
@@ -667,7 +673,7 @@ function bPar() {
   function tog(k) { var P0 = ls('vnPariv'); P0.x = P0.x || {}; if (P0.x[k]) delete P0.x[k]; else P0.x[k] = 1; ls('vnPariv', P0); render(); }
   $('vnNts').onclick = function (e) { var c = e.target.closest('.vn-nt'); if (c) tog(c.getAttribute('data-k')); };
   $('vnXGo').onclick = function () {
-    var v = $('vnXD').value; if (!v) return; var P0 = ls('vnPariv'); P0.x = P0.x || {};
+    var v = $('vnXD').value; if (!v) return; v = iso(addD(new Date(v + 'T12:00:00'), 1)); var P0 = ls('vnPariv'); P0.x = P0.x || {};
     if (!P0.x[v]) { P0.x[v] = 1; ls('vnPariv', P0); toast(t('marked')); render(); }
   };
   $('vnPReset').onclick = function () { if (confirm(t('resetQ'))) { ls('vnPariv', null); render(); } };
