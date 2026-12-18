@@ -656,7 +656,7 @@ function rPar() {
       '<div class="vn-nts" id="vnNts">' + cells + '</div>' +
       '<div class="vn-lg"><span><i class="c"></i>' + es(t('lgC')) + '</span><span><i></i>' + es(t('lgF')) + '</span><span><i class="x"></i>' + es(t('lgX')) + '</span>' + (P0.mode !== 'pari' ? '<span><i class="mn"></i>' + es(t('lgM')) + '</span>' : '') + '</div>' +
       (R.done && P0.mode !== 'pari' ? '<div class="vn-goal" style="margin-top:12px"><div class="t">' + es(t('abb')) + '</div><div class="k">' + es(t('abbD')) + '</div></div>' : '') +
-      '<div class="vn-row"><button class="vn-btn ghost sm" id="vnPReset" type="button">' + es(t('pNew')) + '</button></div>') +
+      '<div class="vn-row"><button class="vn-btn" id="vnPReset" type="button">' + ic('plus', 18) + es(t('pNew')) + '</button></div>') +
     card(head('flag', 'markH') + '<div class="vn-meta">' + es(t('markD')) + '</div>' +
       '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('markDate')) + '</span>' + dateFld('vnXD', iso(dawnBefore(now) || now)) + '</label><button class="vn-btn" id="vnXGo" type="button">' + ic('flag', 18) + es(t('mark')) + '</button></div>') + rules;
 }
