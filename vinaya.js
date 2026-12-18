@@ -354,7 +354,7 @@ var IC = {
   night: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16 4.5l.6 1.4 1.4.6-1.4.6L16 8.5l-.6-1.4-1.4-.6 1.4-.6z"/>',
   walk: '<circle cx="13" cy="4.5" r="2"/><path d="M11 21l2-6 3 3v3M9 11l3-3.5 3 2.5 3 1M12 7.5l-1.5 5.5"/><path d="M3 21h4"/>',
   book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 7.5h7M9 11h5"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
   dawn: '<path d="M3 19h18M9 19a3 3 0 0 1 6 0M12 8.5v3.2M6 11l2 2.2M18 11l-2 2.2"/>', pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   go: '<path d="M8 5v14l11-7z"/>', dl: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
 };
@@ -365,6 +365,12 @@ function ring(fr, col, mid, sub, sz) {
     '<circle cx="' + h + '" cy="' + h + '" r="' + r + '" fill="none" stroke="' + col + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + o + '" transform="rotate(-90 ' + h + ' ' + h + ')"/>' +
     '<text x="50%" y="' + (sub ? '47%' : '55%') + '" text-anchor="middle" font-size="' + (sz > 80 ? 20 : 17) + '" font-weight="800" fill="var(--vtx)">' + mid + '</text>' +
     (sub ? '<text x="50%" y="68%" text-anchor="middle" font-size="10" fill="var(--vmu)">' + es(sub) + '</text>' : '') + '</svg>';
+}
+/* දිනය: යෙදුමේ දින රෝදය (script.js openWheelPicker) — වර්ෂය පහසුවෙන් තේරිය හැක.
+   රෝදය නැති විට සාමාන්‍ය දින කොටුව. */
+function dateFld(id, v) {
+  if (typeof openWheelPicker !== 'function') return '<input type="date" id="' + id + '" value="' + (v || '') + '">';
+  return '<span class="vn-dw"><input type="text" readonly inputmode="none" class="vn-date" data-wheel="1" id="' + id + '" value="' + (v || '') + '" placeholder="—">' + ic('cal', 18) + '</span>';
 }
 function head(icon, a, b) { return '<div class="vn-ttl"><div class="vn-ic">' + ic(icon, 22) + '</div><h2>' + es(t(a)) + (b ? '<small>' + es(t(b)) + '</small>' : '') + '</h2></div>'; }
 function card(h) { return '<section class="vn-card">' + h + '</section>'; }
@@ -403,7 +409,7 @@ function rMed() {
   }).join('');
   return card(head('med', 'medH', 'medD') +
       '<div class="vn-meds" id="vnMedPick">' + MEDS.map(function (m) { return '<button type="button" class="vn-med' + (m.k === medSel ? ' on' : '') + '" data-k="' + m.k + '"><i style="background:' + m.c + '"></i><b>' + es(medName(m.k)) + '</b><small>' + es(PL(m.p, m.pi)) + '</small></button>'; }).join('') + '</div>' +
-      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('recv')) + '</span><input type="date" id="vnMD" value="' + iso(now) + '"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnMT" value="' + hm(now) + '"></label></div>' +
+      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('recv')) + '</span>' + dateFld('vnMD', iso(now)) + '</label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnMT" value="' + hm(now) + '"></label></div>' +
       '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('note')) + '</span><input id="vnMN" placeholder="' + es(t('noteP')) + '"></label><button class="vn-btn" id="vnMAdd" type="button">' + ic('plus', 18) + es(t('add')) + '</button></div>' +
       '<div class="vn-prev" id="vnMPrev"></div>' +
       '<div class="vn-hl">' + t('hl') + '</div>') +
@@ -559,7 +565,7 @@ function rVas() {
            (V[2] && V[3] ? '<div><span>' + Y + ' ' + es(t('late')) + '</span><b>' + es(dts(V[2]) + ' – ' + dts(V[3])) + '</b></div>' : '');
   return card(head('vassa', 'vH', 'vD') +
       '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('name')) + '</span><input id="vnVN" placeholder="' + es(t('nameP')) + '"></label></div>' +
-      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('upaD')) + '</span><input type="date" id="vnVD"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnVT"></label></div>' +
+      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('upaD')) + '</span>' + dateFld('vnVD', '') + '</label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnVT"></label></div>' +
       '<div class="vn-row" id="vnVOF" style="display:none"><label class="vn-fld w2"><span id="vnVOL"></span><input type="number" id="vnVO" min="1" inputmode="numeric"></label></div>' +
       '<div class="vn-row"><button class="vn-btn" id="vnVAdd" type="button">' + ic('plus', 18) + es(t('add')) + '</button></div>') +
     card(head('vassa', 'senH', Lm.length ? 'senD' : '') + (rows || '<div class="vn-empty">' + es(t('senE')) + '</div>') +
@@ -628,7 +634,7 @@ function rPar() {
     return card(head('night', 'pNew', 'pNewD') +
       '<div class="vn-seg" id="vnPMode"><button type="button" data-m="pari" class="on">' + es(t('mPari')) + '</button><button type="button" data-m="mana">' + es(t('mMana')) + '</button><button type="button" data-m="pm">' + es(t('mPM')) + '</button></div>' +
       '<div class="vn-row"><label class="vn-fld" id="vnPDaysF"><span>' + es(t('conc')) + '</span><input type="number" id="vnPDays" min="1" value="5" inputmode="numeric"></label><label class="vn-fld w2"><span>' + es(t('name')) + '</span><input id="vnPN"></label></div>' +
-      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('startD')) + '</span><input type="date" id="vnPD" value="' + iso(now) + '"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnPT" value="' + hm(now) + '"></label></div>' +
+      '<div class="vn-row"><label class="vn-fld"><span>' + es(t('startD')) + '</span>' + dateFld('vnPD', iso(now)) + '</label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnPT" value="' + hm(now) + '"></label></div>' +
       '<div class="vn-row"><button class="vn-btn" id="vnPGo" type="button">' + ic('go', 18) + es(t('go')) + '</button></div>') + rules;
   }
   var R = parCalc(P0), title = t(P0.mode === 'pari' ? 'mPari' : P0.mode === 'mana' ? 'mMana' : 'mPM');
@@ -646,7 +652,7 @@ function rPar() {
       (R.done && P0.mode !== 'pari' ? '<div class="vn-goal" style="margin-top:12px"><div class="t">' + es(t('abb')) + '</div><div class="k">' + es(t('abbD')) + '</div></div>' : '') +
       '<div class="vn-row"><button class="vn-btn ghost sm" id="vnPReset" type="button">' + es(t('pNew')) + '</button></div>') +
     card(head('flag', 'markH') + '<div class="vn-meta">' + es(t('markD')) + '</div>' +
-      '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('markDate')) + '</span><input type="date" id="vnXD" value="' + iso(now) + '"></label><button class="vn-btn" id="vnXGo" type="button">' + ic('flag', 18) + es(t('mark')) + '</button></div>') + rules;
+      '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('markDate')) + '</span>' + dateFld('vnXD', iso(now)) + '</label><button class="vn-btn" id="vnXGo" type="button">' + ic('flag', 18) + es(t('mark')) + '</button></div>') + rules;
 }
 function bPar() {
   if ($('vnPMode')) {
@@ -718,7 +724,7 @@ function rSat() {
       (S.left < 7 ? '<div class="vn-hl ok">✓ ' + es(t('lt7')) + '</div>' : '') +
       '<div class="vn-goal sm"><div class="k">' + es(t('dlK')) + '</div><div class="t">' + es(full(D2[6])) + '</div><div class="k">' + es(t('d7n')) + '</div></div>' +
       '<div class="vn-row"><button class="vn-btn big" id="vnSGo" type="button">' + ic('go', 20) + es(t('start')) + '</button></div>' +
-      '<details class="vn-det"><summary>' + es(t('earlier')) + '</summary><div class="vn-row"><label class="vn-fld"><span>' + es(t('startD')) + '</span><input type="date" id="vnSD" value="' + iso(now) + '"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnST" value="' + hm(now) + '"></label><button class="vn-btn ghost" id="vnSSet" type="button">' + es(t('set')) + '</button></div></details>');
+      '<details class="vn-det"><summary>' + es(t('earlier')) + '</summary><div class="vn-row"><label class="vn-fld"><span>' + es(t('startD')) + '</span>' + dateFld('vnSD', iso(now)) + '</label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnST" value="' + hm(now) + '"></label><button class="vn-btn ghost" id="vnSSet" type="button">' + es(t('set')) + '</button></div></details>');
   }
   return body + rules;
 }
@@ -752,7 +758,7 @@ var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;
   '.vn-ttl{display:flex;align-items:center;gap:11px;margin:0 0 12px}.vn-ic{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;color:var(--vbtx);background:var(--vbtn)}' +
   '.vn-ttl h2{margin:0;font-size:1.1rem;line-height:1.35;color:var(--vmar)}.vn-ttl small{display:block;font-size:.76rem;font-weight:500;color:var(--vmu)}' +
   '.vn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}.vn-fld{flex:1 1 130px;display:flex;flex-direction:column;gap:3px}.vn-fld.w2{flex:3 1 180px}.vn-fld span{font-size:.74rem;font-weight:700;color:var(--vtx2)}' +
-  '.vn-fld input{width:100%;min-height:42px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--vbd);background:var(--vc2);outline:none}.vn-fld input:focus{border-color:var(--vsaf)}body.dark-mode .vn-fld input{color-scheme:dark}' +
+  '.vn-fld input{width:100%;min-height:42px;padding:8px 11px;border-radius:12px;border:1.5px solid var(--vbd);background:var(--vc2);outline:none}.vn-fld input:focus{border-color:var(--vsaf)}.vn-dw{position:relative;display:block}.vn-dw svg{position:absolute;right:11px;top:50%;margin-top:-9px;color:var(--vrobe);pointer-events:none}.vn-fld input.vn-date{cursor:pointer;padding-right:36px;caret-color:transparent}body.dark-mode .vn-fld input{color-scheme:dark}' +
   '.vn-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;border-radius:14px;border:0;cursor:pointer;font-weight:800;color:var(--vbtx);background:var(--vbtn);box-shadow:var(--vsh)}' +
   '.vn-btn.ghost{background:var(--vc2);color:var(--vrobe);border:1.5px solid var(--vbd);box-shadow:none}.vn-btn.sm{min-height:34px;padding:5px 12px;font-size:.82rem}.vn-btn.big{flex:1;min-height:54px;font-size:1.05rem;border-radius:18px}.vn-btn:active{transform:scale(.97)}' +
   '.vn-seg{display:flex;background:var(--vc2);border:1.5px solid var(--vbd);border-radius:14px;padding:3px;gap:3px;margin-bottom:4px}.vn-seg button{flex:1;border:0;background:none;padding:7px 8px;border-radius:11px;cursor:pointer;font-weight:700;font-size:.82rem;color:var(--vtx2)}.vn-seg button.on{background:var(--vbtn);color:var(--vbtx)}' +
@@ -812,6 +818,9 @@ function html(tab) {
     '<main>' + tab[3]() + '</main></div><div id="vnToast"></div>';
 }
 function bindAll(tab) {
+  [].forEach.call(P.ov.querySelectorAll('[data-wheel]'), function (el) {
+    el.onclick = function () { var m = $('wheelPickerModal'); if (m) m.style.zIndex = '3300'; openWheelPicker(el.id); };
+  });
   $('vnBack').onclick = close;
   P.ov.querySelector('.vn-tabs').onclick = function (e) { var b = e.target.closest('.vn-tab'); if (!b) return; P.tab = b.getAttribute('data-t'); ls('vnTab', P.tab); render(); };
   tab[4]();
@@ -837,10 +846,17 @@ function render(silent) {
   }
   bindAll(tab);
 }
-function onKey(e) { if (e.key === 'Escape') close(); }
+function wheelOpen() { var wm = $('wheelPickerModal'); return wm && wm.style.display === 'flex' && typeof closeWheelPicker === 'function'; }
+function onKey(e) { if (e.key === 'Escape') { if (wheelOpen()) closeWheelPicker(); else close(); } }
 /* Back: මෙම පිටුව පමණක් වසයි (sunpage.js onPop() history.state.sp පරීක්ෂා කර අරුණ පිටුව විවෘතවම තබයි) */
-function onPop() { if (pushed && !(history.state && history.state.vn)) { pushed = false; hide(); } }
-function hide() { if (!P) return; P.open = false; clearInterval(P.iv); P.ov.style.display = 'none'; doc.removeEventListener('keydown', onKey); }
+/* දින රෝදය විවෘතව ඇති විට Back → රෝදය පමණක් වසයි, පිටුව විවෘතවම තබයි */
+function onPop() {
+  if (pushed && !(history.state && history.state.vn)) {
+    if (wheelOpen()) { closeWheelPicker(); history.pushState({ vn: 1 }, ''); return; }
+    pushed = false; hide();
+  }
+}
+function hide() { if (!P) return; P.open = false; if (wheelOpen()) closeWheelPicker(); clearInterval(P.iv); P.ov.style.display = 'none'; doc.removeEventListener('keydown', onKey); }
 function close() { if (pushed) history.back(); else hide(); }
 function open() {
   css();
