@@ -143,6 +143,7 @@ window.VI_DICT = {
   "Sun & Moon Times": "Giờ Mặt Trời & Mặt Trăng",
   "Now": "Bây giờ",
   "Dawn & Noon Times": "Giờ Bình minh & Chính ngọ",
+  "Time & Vassa Calculations": "Tính thời gian / hạ lạp",
   "Dawn, sunrise, noon and sunset for the chosen day": "Bình minh, mặt trời mọc, chính ngọ và mặt trời lặn của ngày đã chọn",
   "Moon & Timings": "Mặt Trăng & Thời điểm",
   "Phase, illumination, moonrise/set and poya times": "Tuần trăng, độ sáng, trăng mọc/lặn và thời điểm Uposatha",

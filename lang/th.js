@@ -135,6 +135,7 @@ window.TH_DICT = {
   "Sun & Moon Times": "เวลาดวงอาทิตย์และดวงจันทร์",
   "Now": "ขณะนี้",
   "Dawn & Noon Times": "เวลาอรุณและเที่ยงวัน",
+  "Time & Vassa Calculations": "การนับเวลา / พรรษา",
   "Dawn, sunrise, noon and sunset for the chosen day": "อรุณ พระอาทิตย์ขึ้น เที่ยงวัน และพระอาทิตย์ตก ของวันที่เลือก",
   "Moon & Timings": "ดวงจันทร์และเวลา",
   "Phase, illumination, moonrise/set and poya times": "ข้างขึ้นข้างแรม ความสว่าง เวลาดวงจันทร์ขึ้น/ตก และเวลาวันพระ",

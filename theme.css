@@ -107,6 +107,16 @@ html[data-theme] body.dark-mode #spOverlay .sp-hero,html[data-theme] body.dark-m
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-hero h1::after,html[data-theme] body:not(.dark-mode) #upOverlay .up-hero h1::after{background:linear-gradient(90deg,transparent,var(--t-ln1) 28%,var(--t-ln2) 50%,var(--t-ln1) 72%,transparent)}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-hero p,html[data-theme] body:not(.dark-mode) #upOverlay .up-hero p{color:var(--t-hero-tx)}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-back,html[data-theme] body:not(.dark-mode) #upOverlay .up-back{color:var(--t-hero-tx);background:var(--t-hero-in);border-color:var(--t-hero-bd)}
+/* කාල / වස් ගණනයන් (vinaya.js — #vnOverlay): අරුණ පිටුව මෙන් තේමාවේ වර්ණ, පසුබිම සහ hero */
+html[data-theme] body #vnOverlay{--vbg:var(--t-bg);--vcard:var(--t-card);--vc2:var(--t-elev);--vtx:var(--t-tx);--vtx2:var(--t-tx2);--vmu:var(--t-mu);--vbd:var(--t-bd);--vrobe:var(--t-ac);--vsaf:var(--t-ac);--vgold:var(--t-ln1);--vgold2:var(--t-ln2);--vmar:var(--t-ac2);--vsh:0 6px 22px var(--t-sh2);--vbtn:var(--t-btn);--vbtx:var(--t-btn-tx);--vhtx:var(--t-hero-tx);--vhbd:var(--t-hero-bd);--vhin:var(--t-hero-in);--vwheel:var(--t-ln1)}
+html[data-theme] body:not(.dark-mode) #vnOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/damask.webp) center top/360px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
+html[data-theme] body.dark-mode #vnOverlay{--vcard:var(--t-cardA);--vc2:rgba(255,255,255,.05);--vmar:var(--t-ac);--vsh:0 8px 28px rgba(0,0,0,.45);background:var(--t-rbg)}
+html[data-theme] body #vnOverlay .vn-hero::before{display:none}
+html[data-theme] body:not(.dark-mode) #vnOverlay .vn-hero{border:1px solid var(--t-hero-bd);background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/gold.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal;box-shadow:0 12px 26px var(--t-sh),inset 0 0 0 5px var(--t-hero-in),inset 0 0 0 6px var(--t-hero-ring)}
+html[data-theme="cream"] body:not(.dark-mode) #vnOverlay .vn-hero{background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(bg/gold.webp) center/cover}
+html[data-theme] body.dark-mode #vnOverlay .vn-hero{border:1px solid var(--t-bd);background:var(--t-dhero),url(bg/gold.webp) center/cover}
+html[data-theme] body.dark-mode #vnOverlay .vn-hero h1{color:var(--t-ac)}
+html[data-theme] body:not(.dark-mode) #vnOverlay .vn-hero h1{text-shadow:none}
 
 /* ================= සජ්ඣායනා පිටුව (chanting.js) ================= */
 html[data-theme] body #chOverlay{--m50:var(--s50);--m100:var(--s100);--m200:var(--s200);--m300:var(--s300);--m400:var(--s400);--m500:var(--s500);--m600:var(--s600);--m700:var(--s700);--m800:var(--s800);--m900:var(--s900);--m950:var(--s950);

@@ -2542,7 +2542,7 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
 /* Android Back බොත්තම (MainActivity.java): උප පිටුවක් (සජ්ඣායනා, අරුණ, උපෝසථ, තොරතුරු, සැකසුම් ආදී) විවෘතව ඇත්නම් true.
    false නම් ප්‍රධාන පිටුවේ සිටින නිසා Back එක් වරක් එබූ විට ඇප් එකෙන් ඉවත් වේ — history හි ඉතිරි වූ පැරණි පියවර නොසලකා. */
 window.beSubPageOpen = function () {
-    var ids = ['chOverlay', 'spOverlay', 'upOverlay', 'infoOverlay', 'gnOverlay', 'calOverlay', 'setOverlay', 'remOv', 'dawnChartOv'];
+    var ids = ['vnOverlay', 'chOverlay', 'spOverlay', 'upOverlay', 'infoOverlay', 'gnOverlay', 'calOverlay', 'setOverlay', 'remOv', 'dawnChartOv'];
     for (var i = 0; i < ids.length; i++) {
         var e = document.getElementById(ids[i]);
         if (!e) continue;
