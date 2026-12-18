@@ -19,7 +19,7 @@ function es(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (
 
 /* ---------------------------------------------------------------- පෙළ */
 var TX = {
-  title: ['විනය සටහන්', 'Vinaya Notes'],
+  title: ['කාල / වස් ගණනයන්', 'Time & Vassa Calculations'],
   sub: ['සත්තාහ, වස් සහ පරිවාස ගණනය — ඔබේ ස්ථානයේ අරුණ අනුව', 'Seven-day, vassa and parivāsa counts — by the dawn at your location'],
   locNot: ['ස්ථානය තෝරා නැත — කොළඹ අනුව', 'Location not set — using Colombo'],
   dawnToday: ['අද අරුණ {0}', "Today's dawn {0}"],
@@ -52,7 +52,9 @@ var TX = {
   senH: ['ජ්‍යෙෂ්ඨත්ව පිළිවෙළ', 'Order of seniority'], senD: ['වැඩිමහල් සිට', 'Most senior first'],
   senE: ['භික්ෂූන් වහන්සේලා එක් කළ විට උපසම්පදා පිළිවෙළට මෙහි පෙළගැසේ', 'Monks you add are listed here in order of upasampadā'],
   noName: ['නම නැත', 'No name'], upa: ['උපසම්පදාව: {0}', 'Upasampadā: {0}'], vasW: ['වස්', 'vassa'],
-  gN: ['නවක', 'Navaka'], gM: ['මජ්ඣිම', 'Majjhima'], gT: ['ථෙර', 'Thera'], v5: ['වස් 5 ✓', '5 vassa ✓'], v10: ['වස් 10 ✓', '10 vassa ✓'],
+  gN: ['නවක', 'Navaka'], gM: ['මජ්ඣිම', 'Majjhima'], gT: ['ථෙර', 'Thera'], gMT: ['මහා ථෙර', 'Mahāthera'],
+  thVas: ['වස්', 'Vassa'], thGr: ['තත්ත්වය', 'Status'], dlXls: ['Excel ලෙස බාගත කරන්න', 'Download as Excel'],
+  grN: ['වස් 0–4: නවක · 5–9: මජ්ඣිම · 10–19: ථෙර · 20 හා ඉහළ: මහා ථෙර', 'Vassa 0–4: Navaka · 5–9: Majjhima · 10–19: Thera · 20 and above: Mahāthera'], v5: ['වස් 5 ✓', '5 vassa ✓'], v10: ['වස් 10 ✓', '10 vassa ✓'],
   early: ['පෙරවස්', 'Early Vassa'], late: ['පසුවස්', 'Late Vassa'],
   nowIn: ['දැන් {0} කාලයයි — {1} පවාරණයෙන් වස {2} වේ', 'Now in the {0} — becomes {2} vassa at the Pavāraṇā on {1}'],
   nextV: ['ඊළඟ වස: {0} සිට ({1})', 'Next vassa: from {0} ({1})'],
@@ -103,7 +105,8 @@ var TX = {
 /* ------------- අනෙක් භාෂා (යතුර = ඉහත TX යතුර). නැති පෙළ ඉංග්‍රීසියෙන් පෙනේ ------------- */
 var VN_I18N = {
 hi: {
-  title: 'विनय टिप्पणियाँ', sub: 'सत्ताह, वस्स और परिवास की गणना — आपके स्थान के अरुणोदय के अनुसार', locNot: 'स्थान चुना नहीं गया — कोलंबो के अनुसार', dawnToday: 'आज अरुणोदय {0}',
+  title: "काल / वस्स गणनाएँ", gMT: "महाथेर", thVas: "वस्स", thGr: "स्थिति", dlXls: "Excel के रूप में डाउनलोड करें", grN: "वस्स 0–4: नवक · 5–9: मज्झिम · 10–19: थेर · 20 और अधिक: महाथेर",
+  sub: 'सत्ताह, वस्स और परिवास की गणना — आपके स्थान के अरुणोदय के अनुसार', locNot: 'स्थान चुना नहीं गया — कोलंबो के अनुसार', dawnToday: 'आज अरुणोदय {0}',
   tMed: 'सात-दिवसीय औषध', tVas: 'वस्स गणना', tPar: 'परिवास / मानत्त', tSat: 'सत्ताहकरणीय', uD: 'दिन', uH: 'घं.', uM: 'मि.',
   time: 'समय', add: 'जोड़ें', added: 'जोड़ा गया', rmQ: 'हटाएँ?', byTip: 'त्रिपिटक के अनुसार',
   medH: 'सत्ताहकालिक औषध', medD: 'ग्रहण के बाद सात दिन रखी जा सकती है — आठवें अरुण पर निस्सग्गिय', m_sappi: 'घी', m_nava: 'मक्खन', m_tela: 'तेल', m_madhu: 'शहद', m_phan: 'गुड़ / चीनी',
@@ -135,7 +138,8 @@ hi: {
   s1: 'सात दिनों में लौटना चाहिए। अट्ठकथा के अनुसार बाहर 6 अरुण बिताए जा सकते हैं; 7वाँ अरुण वस्स-आवास में ही ग्रहण करना होता है।', s2: 'सामान्यतः बुलाए जाने पर ही जाना चाहिए (पहिते); संबंधित व्यक्ति और कारण महावग्ग में दिए गए हैं।', srcMv: 'विनय पिटक, महावग्ग — वस्सूपनायिक-खन्धक'
 },
 my: {
-  title: 'ဝိနည်း မှတ်စုများ', sub: 'သတ္တာဟ၊ ဝါ နှင့် ပရိဝါသ တွက်ချက်မှု — သင့်နေရာ၏ အရုဏ်အတိုင်း', locNot: 'နေရာ မရွေးရသေး — ကိုလံဘိုအတိုင်း', dawnToday: 'ယနေ့ အရုဏ် {0}',
+  title: "အချိန် / ဝါ တွက်ချက်မှုများ", gMT: "မဟာထေရ", thVas: "ဝါ", thGr: "အဆင့်", dlXls: "Excel အဖြစ် ဒေါင်းလုဒ်လုပ်ရန်", grN: "ဝါ ၀–၄: နဝက · ၅–၉: မဇ္ဈိမ · ၁၀–၁၉: ထေရ · ၂၀ နှင့်အထက်: မဟာထေရ",
+  sub: 'သတ္တာဟ၊ ဝါ နှင့် ပရိဝါသ တွက်ချက်မှု — သင့်နေရာ၏ အရုဏ်အတိုင်း', locNot: 'နေရာ မရွေးရသေး — ကိုလံဘိုအတိုင်း', dawnToday: 'ယနေ့ အရုဏ် {0}',
   tMed: 'ခုနစ်ရက်ဆေး', tVas: 'ဝါ ရေတွက်ခြင်း', tPar: 'ပရိဝါသ / မာနတ်', tSat: 'သတ္တာဟကရဏီယ', uD: 'ရက်', uH: 'နာရီ', uM: 'မိနစ်',
   time: 'အချိန်', add: 'ထည့်ရန်', added: 'ထည့်ပြီး', rmQ: 'ဖယ်ရှားမလား?', byTip: 'တိပိဋကအရ',
   medH: 'သတ္တာဟကာလိက ဆေး', medD: 'အလှူခံပြီး ခုနစ်ရက် ထားနိုင် — ရှစ်ကြိမ်မြောက် အရုဏ်တွင် နိဿဂ္ဂိ ဖြစ်', m_sappi: 'ထောပတ်ကြည်', m_nava: 'ထောပတ်', m_tela: 'ဆီ', m_madhu: 'ပျားရည်', m_phan: 'တင်လဲ / သကြား',
@@ -167,7 +171,8 @@ my: {
   s1: 'ခုနစ်ရက်အတွင်း ပြန်လာရမည်။ အဋ္ဌကထာအရ အပြင်တွင် အရုဏ် ၆ ကြိမ် ကုန်လွန်နိုင်ပြီး သတ္တမ အရုဏ်ကို ဝါဆိုရာ ကျောင်းတွင်သာ ကြိုဆိုရမည်။', s2: 'ယေဘုယျအားဖြင့် ပင့်ခေါ်မှသာ (ပဟိတေ) သွားရမည်; သက်ဆိုင်သူများနှင့် အကြောင်းများကို မဟာဝါတွင် ပြထားသည်။', srcMv: 'ဝိနည်းပိဋက၊ မဟာဝါ — ဝဿူပနာယိက ခန္ဓက'
 },
 th: {
-  title: 'บันทึกพระวินัย', sub: 'นับสัตตาหะ พรรษา และปริวาส — ตามเวลาอรุณ ณ ที่อยู่ของท่าน', locNot: 'ยังไม่ได้เลือกตำแหน่ง — ใช้โคลัมโบ', dawnToday: 'อรุณวันนี้ {0}',
+  title: "การนับเวลา / พรรษา", gMT: "มหาเถระ", thVas: "พรรษา", thGr: "ฐานะ", dlXls: "ดาวน์โหลดเป็น Excel", grN: "พรรษา 0–4: นวกะ · 5–9: มัชฌิมะ · 10–19: เถระ · 20 ขึ้นไป: มหาเถระ",
+  sub: 'นับสัตตาหะ พรรษา และปริวาส — ตามเวลาอรุณ ณ ที่อยู่ของท่าน', locNot: 'ยังไม่ได้เลือกตำแหน่ง — ใช้โคลัมโบ', dawnToday: 'อรุณวันนี้ {0}',
   tMed: 'เภสัช 7 วัน', tVas: 'นับพรรษา', tPar: 'ปริวาส / มานัต', tSat: 'สัตตาหกรณียะ', uD: 'วัน', uH: 'ชม.', uM: 'นาที',
   time: 'เวลา', add: 'เพิ่ม', added: 'เพิ่มแล้ว', rmQ: 'ลบออก?', byTip: 'ตามพระไตรปิฎก',
   medH: 'สัตตาหกาลิก (เภสัช 5)', medD: 'รับประเคนแล้วเก็บไว้ได้ 7 วัน — เป็นนิสสัคคีย์เมื่ออรุณที่ 8', m_sappi: 'เนยใส', m_nava: 'เนยข้น', m_tela: 'น้ำมัน', m_madhu: 'น้ำผึ้ง', m_phan: 'น้ำอ้อย / น้ำตาล',
@@ -199,7 +204,8 @@ th: {
   s1: 'ต้องกลับภายใน 7 วัน ตามอรรถกถา อยู่ข้างนอกได้ 6 อรุณ อรุณที่ 7 ต้องรับที่อาวาสที่จำพรรษา', s2: 'โดยทั่วไปไปได้เมื่อมีผู้ส่งมานิมนต์ (ปหิเต) บุคคลและเหตุที่เกี่ยวข้องมีกล่าวไว้ในมหาวรรค', srcMv: 'พระวินัยปิฎก มหาวรรค — วัสสูปนายิกขันธกะ'
 },
 zh: {
-  title: '戒律笔记', sub: '七日、安居与别住的计算 — 依您所在地的黎明', locNot: '未设定位置 — 以科伦坡计算', dawnToday: '今日黎明 {0}',
+  title: "时间 / 戒腊计算", gMT: "大长老", thVas: "戒腊", thGr: "地位", dlXls: "下载为 Excel", grN: "戒腊 0–4：新学 · 5–9：中座 · 10–19：上座 · 20 以上：大长老",
+  sub: '七日、安居与别住的计算 — 依您所在地的黎明', locNot: '未设定位置 — 以科伦坡计算', dawnToday: '今日黎明 {0}',
   tMed: '七日药', tVas: '戒腊计算', tPar: '别住 / 摩那埵', tSat: '七日事', uD: '天', uH: '小时', uM: '分',
   time: '时间', add: '添加', added: '已添加', rmQ: '删除？', byTip: '依三藏',
   medH: '七日药 (sattāhakālika)', medD: '受后可存放七日 — 第八个黎明时成舍堕', m_sappi: '酥油', m_nava: '生酥（黄油）', m_tela: '油', m_madhu: '蜜', m_phan: '石蜜 / 糖',
@@ -231,7 +237,8 @@ zh: {
   s1: '须于七日内返回。依注释书，在外可过 6 个黎明；第 7 个黎明须在安居住处迎接。', s2: '通常须受邀请（被遣唤）方可前往；相关的人与事由见于大品。', srcMv: '律藏·大品 — 入雨安居犍度'
 },
 vi: {
-  title: 'Ghi chú Giới luật', sub: 'Tính bảy ngày, hạ an cư và biệt trú — theo giờ bình minh tại nơi bạn ở', locNot: 'Chưa chọn vị trí — tính theo Colombo', dawnToday: 'Bình minh hôm nay {0}',
+  title: "Tính thời gian / hạ lạp", gMT: "Đại trưởng lão", thVas: "Hạ", thGr: "Bậc", dlXls: "Tải về dạng Excel", grN: "Hạ 0–4: Tân tỳ-kheo · 5–9: Trung tọa · 10–19: Trưởng lão · từ 20: Đại trưởng lão",
+  sub: 'Tính bảy ngày, hạ an cư và biệt trú — theo giờ bình minh tại nơi bạn ở', locNot: 'Chưa chọn vị trí — tính theo Colombo', dawnToday: 'Bình minh hôm nay {0}',
   tMed: 'Thuốc bảy ngày', tVas: 'Tính hạ', tPar: 'Biệt trú / Ma-na-đỏa', tSat: 'Sattāhakaraṇīya', uD: 'ngày', uH: 'giờ', uM: 'phút',
   time: 'Giờ', add: 'Thêm', added: 'Đã thêm', rmQ: 'Xóa?', byTip: 'Theo Tam Tạng',
   medH: 'Thuốc bảy ngày (sattāhakālika)', medD: 'Được giữ bảy ngày sau khi thọ nhận — thành xả đọa vào bình minh thứ 8', m_sappi: 'Bơ lỏng (ghee)', m_nava: 'Bơ tươi', m_tela: 'Dầu', m_madhu: 'Mật ong', m_phan: 'Đường mía / đường',
@@ -439,26 +446,92 @@ function vassaInfo(u, now) {
   }
   return { count: count, next: next };
 }
+/* නවක 0–4 · මජ්ඣිම 5–9 · ථෙර 10–19 · මහා ථෙර 20+ */
+function grade(n) { return n >= 20 ? ['gMT', 'mt'] : n >= 10 ? ['gT', 'g'] : n >= 5 ? ['gM', 'ok'] : ['gN', 'warn']; }
 function monks() { return (ls('vnMonks') || []).slice().sort(function (a, b) { return a.t - b.t || (a.nt ? 1 : 0) - (b.nt ? 1 : 0); }); }
 /* ජ්‍යෙෂ්ඨත්ව ලැයිස්තුව TXT ලෙස (තෝරාගත් භාෂාවෙන්; Windows Notepad සඳහා BOM + CRLF) */
+function dnum(d) { return d.getFullYear() + '.' + p2(d.getMonth() + 1) + '.' + p2(d.getDate()); }
+function dshort(d) { return L() === 'si' ? d.getFullYear() + ' ' + SIS[d.getMonth()] + ' ' + d.getDate() : intl(d, { year: 'numeric', month: 'short', day: 'numeric' }); }
+/* ---- කුඩා .xlsx ලේඛකය (පුස්තකාලයක් නැතිව): ZIP (store) + SpreadsheetML ---- */
+var CRCT = null;
+function crc32(b) { if (!CRCT) { CRCT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRCT[n] = c >>> 0; } } var x = -1; for (var i = 0; i < b.length; i++) x = (x >>> 8) ^ CRCT[(x ^ b[i]) & 255]; return (x ^ -1) >>> 0; }
+function zip(files) {                       // [{n:name, s:string}] → Uint8Array
+  var enc = new TextEncoder(), parts = [], cen = [], off = 0;
+  function u16(v) { return [v & 255, (v >>> 8) & 255]; } function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+  files.forEach(function (f) {
+    var nm = enc.encode(f.n), d = enc.encode(f.s), c = crc32(d);
+    var h = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(c), u32(d.length), u32(d.length), u16(nm.length), u16(0));
+    parts.push(new Uint8Array(h), nm, d);
+    cen.push([].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(c), u32(d.length), u32(d.length), u16(nm.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off)), nm);
+    off += h.length + nm.length + d.length;
+  });
+  var cs = 0; cen.forEach(function (x) { cs += x.length; });
+  var cd = []; cen.forEach(function (x, i) { cd.push(i % 2 ? x : new Uint8Array(x)); });
+  var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(cs), u32(off), u16(0)));
+  var all = parts.concat(cd, [end]), len = 0; all.forEach(function (x) { len += x.length; });
+  var out = new Uint8Array(len), p = 0; all.forEach(function (x) { out.set(x, p); p += x.length; }); return out;
+}
+function xe(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function vasXlsx() {
+  var now = new Date(), Lm = monks(), r = 1, rows = [], COL = 'ABCDEF';
+  function cs(c, v, st) { return '<c r="' + c + r + '" t="inlineStr"' + (st ? ' s="' + st + '"' : '') + '><is><t xml:space="preserve">' + xe(v) + '</t></is></c>'; }
+  function cn(c, v, st) { return '<c r="' + c + r + '"' + (st ? ' s="' + st + '"' : '') + '><v>' + v + '</v></c>'; }
+  function row(cells, ht) { rows.push('<row r="' + r + '"' + (ht ? ' ht="' + ht + '" customHeight="1"' : '') + '>' + cells + '</row>'); r++; }
+  var serial = function (d) { return (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()) - Date.UTC(1899, 11, 30)) / DAY; };
+  row(cs('A', t('title') + ' — ' + t('senH'), 1), 26);
+  row(cs('A', f('txtMade', full(now)), 2));
+  r++;
+  var hdr = ['#', t('name'), t('upaD'), t('time'), t('thVas'), t('thGr')];
+  row(hdr.map(function (h, i) { return cs(COL[i], h, 3); }).join(''), 22);
+  var first = r;
+  Lm.forEach(function (m, i) {
+    var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count), gs = { warn: 8, ok: 9, g: 10, mt: 11 }[g[1]];
+    var sd = serial(u), day = Math.floor(sd);
+    row(cn('A', i + 1, 4) + cs('B', m.n || t('noName'), 5) + cn('C', day, 6) + (m.nt ? cs('D', '—', 7) : cn('D', ((u.getHours() * 60 + u.getMinutes()) / 1440).toFixed(10), 7)) + cn('E', v.count, 4) + cs('F', t(g[0]), gs));
+  });
+  r++; row(cs('A', t('grN'), 2));
+  var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="' + (first - 1) + '" topLeftCell="A' + first + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="9" customWidth="1"/><col min="5" max="5" width="8" customWidth="1"/><col min="6" max="6" width="16" customWidth="1"/></cols>' +
+    '<sheetData>' + rows.join('') + '</sheetData><mergeCells count="3"><mergeCell ref="A1:F1"/><mergeCell ref="A2:F2"/><mergeCell ref="A' + (r - 1) + ':F' + (r - 1) + '"/></mergeCells>' +
+    '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  var B = '<border><left style="thin"><color rgb="FFD9C3A3"/></left><right style="thin"><color rgb="FFD9C3A3"/></right><top style="thin"><color rgb="FFD9C3A3"/></top><bottom style="thin"><color rgb="FFD9C3A3"/></bottom><diagonal/></border>';
+  var fill = function (c) { return '<fill><patternFill patternType="solid"><fgColor rgb="FF' + c + '"/><bgColor indexed="64"/></patternFill></fill>'; };
+  var xf = function (font, fl, bd, nf, al) { return '<xf numFmtId="' + (nf || 0) + '" fontId="' + font + '" fillId="' + fl + '" borderId="' + bd + '" xfId="0"' + (nf ? ' applyNumberFormat="1"' : '') + (font ? ' applyFont="1"' : '') + (fl ? ' applyFill="1"' : '') + (bd ? ' applyBorder="1"' : '') + ' applyAlignment="1"><alignment vertical="center"' + (al ? ' horizontal="' + al + '"' : '') + ' wrapText="1"/></xf>'; };
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="hh:mm"/></numFmts>' +
+    '<fonts count="6"><font><sz val="11"/><name val="Iskoola Pota"/></font><font><b/><sz val="15"/><color rgb="FF7A2614"/><name val="Iskoola Pota"/></font><font><sz val="10"/><color rgb="FF8D7262"/><name val="Iskoola Pota"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Iskoola Pota"/></font><font><b/><sz val="11"/><name val="Iskoola Pota"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Iskoola Pota"/></font></fonts>' +
+    '<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + fill('B4471A') + fill('FDF0D5') + fill('DDF3E4') + fill('F7E3A8') + fill('7A2614') + '</fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' + B + '</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="12">' + xf(0, 0, 0) + xf(1, 0, 0) + xf(2, 0, 0) + xf(3, 2, 1, 0, 'center') + xf(4, 0, 1, 0, 'center') + xf(0, 0, 1) + xf(0, 0, 1, 164, 'center') + xf(0, 0, 1, 165, 'center') +
+      xf(4, 3, 1, 0, 'center') + xf(4, 4, 1, 0, 'center') + xf(4, 5, 1, 0, 'center') + xf(5, 6, 1, 0, 'center') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var data = zip([
+    { n: '[Content_Types].xml', s: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { n: '_rels/.rels', s: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { n: 'xl/workbook.xml', s: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Vassa" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+    { n: 'xl/_rels/workbook.xml.rels', s: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { n: 'xl/worksheets/sheet1.xml', s: sheet },
+    { n: 'xl/styles.xml', s: styles }
+  ]);
+  return new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
 function vasTxt() {
   var now = new Date(), out = [t('title') + ' — ' + t('senH'), f('txtMade', full(now)), '========================================', ''];
   monks().forEach(function (m, i) {
-    var u = new Date(m.t), v = vassaInfo(u, now), g = v.count >= 10 ? 'gT' : v.count >= 5 ? 'gM' : 'gN';
+    var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count)[0];
     out.push((i + 1) + '. ' + (m.n || t('noName')));
     out.push('   ' + f('upa', dtw(u) + (m.nt ? '' : ' · ' + tm(u))));
     out.push('   ' + (L() === 'si' ? t('vasW') + ' ' + v.count : v.count + ' ' + t('vasW')) + ' · ' + t(g));
-    if (v.next) out.push('   ' + (v.next.inside ? f('nowIn', t(v.next.kind), dt(v.next.end), v.count + 1) : f('nextV', dt(v.next.start), t(v.next.kind))));
     out.push('');
   });
   return out.join('\r\n');
 }
-function saveTxt(text, name) {
-  var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' }), fail = function (e) { console.error('vinaya txt:', e); toast(t('dlFail')); };
+function saveFile(blob, name) {
+  var fail = function (e) { console.error('vinaya save:', e); toast(t('dlFail')); };
   try {
     if (typeof isNativeApp === 'function' && isNativeApp() && typeof nativeShareFile === 'function') return nativeShareFile(blob, name, name).catch(fail);   /* Android: Share / Save */
     if (typeof isDesktopApp === 'function' && isDesktopApp() && typeof desktopSaveFile === 'function') return desktopSaveFile(blob, name).catch(fail);   /* Windows: Save as */
-    var file = null; try { file = new File([blob], name, { type: 'text/plain' }); } catch (e) {}
+    var file = null; try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
     if (IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: name }).catch(function () {});
     var url = URL.createObjectURL(blob), a = doc.createElement('a');
     a.href = url; a.download = name; doc.body.appendChild(a); a.click(); doc.body.removeChild(a);
@@ -469,15 +542,15 @@ var IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platfor
 function rVas() {
   var Lm = monks(), now = new Date();
   var rows = Lm.map(function (m, i) {
-    var u = new Date(m.t), v = vassaInfo(u, now), g = v.count >= 10 ? ['gT', 'g'] : v.count >= 5 ? ['gM', 'ok'] : ['gN', 'warn'];
+    var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count);
     var same = Lm.some(function (o) { return o !== m && iso(new Date(o.t)) === iso(u) && (o.nt || m.nt); });
-    var nx = v.next ? (v.next.inside ? f('nowIn', t(v.next.kind), dt(v.next.end), v.count + 1) : f('nextV', dt(v.next.start), t(v.next.kind))) : '';
-    return '<div class="vn-monk"><div class="vn-rank">' + (i + 1) + '</div><div class="vn-inf"><h3>' + es(m.n || t('noName')) + '</h3>' +
-      '<div class="vn-meta">' + es(f('upa', dtw(u) + (m.nt ? '' : ' · ' + tm(u)))) + '</div>' +
-      '<div><span class="vn-tag ' + g[1] + '">' + es(t(g[0])) + '</span>' + (v.count >= 5 ? '<span class="vn-tag ok">' + es(t('v5')) + '</span>' : '') + (v.count >= 10 ? '<span class="vn-tag g">' + es(t('v10')) + '</span>' : '') + '</div>' +
-      (nx ? '<div class="vn-meta">' + es(nx) + '</div>' : '') + (same ? '<div class="vn-meta" style="color:var(--vwarn)">' + es(t('same')) + '</div>' : '') +
-      '</div><div class="vn-vno"><b>' + v.count + '</b><span>' + es(t('vasW')) + '</span></div><button class="vn-x" data-dm="' + m.id + '" type="button" aria-label="✕">✕</button></div>';
+    return '<tr><td class="n">' + (i + 1) + '</td><td class="nm">' + es(m.n || t('noName')) + '</td><td>' + dnum(u) + '</td>' +
+      '<td>' + (m.nt ? (same ? '<span title="' + es(t('same')) + '" style="color:var(--vwarn)">⚠</span>' : '—') : p2(u.getHours()) + ':' + p2(u.getMinutes())) + '</td>' +
+      '<td class="v">' + v.count + '</td><td><span class="vn-gb ' + g[1] + '">' + es(t(g[0])) + '</span></td>' +
+      '<td><button class="vn-x in" data-dm="' + m.id + '" type="button" aria-label="✕">✕</button></td></tr>';
   }).join('');
+  if (rows) rows = '<div class="vn-tw"><table class="vn-tb"><thead><tr><th>#</th><th>' + es(t('name')) + '</th><th>' + es(t('upaD')) + '</th><th>' + es(t('time')) + '</th><th>' + es(t('thVas')) + '</th><th>' + es(t('thGr')) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<div class="vn-meta" style="margin-top:8px">' + es(t('grN')) + '</div>';
   var Y = now.getFullYear(), V = vas(Y);
   var yr = (V[0] && V[1] ? '<div><span>' + Y + ' ' + es(t('early')) + '</span><b>' + es(dts(V[0]) + ' – ' + dts(V[1])) + '</b></div>' : '') +
            (V[2] && V[3] ? '<div><span>' + Y + ' ' + es(t('late')) + '</span><b>' + es(dts(V[2]) + ' – ' + dts(V[3])) + '</b></div>' : '');
@@ -486,12 +559,13 @@ function rVas() {
       '<div class="vn-row"><label class="vn-fld"><span>' + es(t('upaD')) + '</span><input type="date" id="vnVD"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnVT"></label></div>' +
       '<div class="vn-row"><button class="vn-btn" id="vnVAdd" type="button">' + ic('plus', 18) + es(t('add')) + '</button></div>') +
     card(head('vassa', 'senH', Lm.length ? 'senD' : '') + (rows || '<div class="vn-empty">' + es(t('senE')) + '</div>') +
-      (Lm.length ? '<div class="vn-row"><button class="vn-btn ghost" id="vnVTxt" type="button">' + ic('dl', 18) + es(t('dlTxt')) + '</button></div>' : '')) +
+      (Lm.length ? '<div class="vn-row"><button class="vn-btn" id="vnVXls" type="button">' + ic('dl', 18) + es(t('dlXls')) + '</button><button class="vn-btn ghost" id="vnVTxt" type="button">' + ic('dl', 18) + es(t('dlTxt')) + '</button></div>' : '')) +
     card(head('book', 'howH') + (yr ? '<div class="vn-kv">' + yr + '</div>' : '') +
       '<ul class="vn-ul"><li>' + es(t('h1')) + '</li><li>' + es(t('h2')) + '</li><li>' + es(t('h3')) + '</li><li>' + es(t('h4')) + '</li></ul>');
 }
 function bVas() {
-  if ($('vnVTxt')) $('vnVTxt').onclick = function () { saveTxt(vasTxt(), 'Vassa_' + iso(new Date()) + '.txt'); };
+  if ($('vnVTxt')) $('vnVTxt').onclick = function () { saveFile(new Blob(['\ufeff' + vasTxt()], { type: 'text/plain;charset=utf-8' }), 'Vassa_' + iso(new Date()) + '.txt'); };
+  if ($('vnVXls')) $('vnVXls').onclick = function () { try { saveFile(vasXlsx(), 'Vassa_' + iso(new Date()) + '.xlsx'); } catch (e) { console.error(e); toast(t('dlFail')); } };
   $('vnVAdd').onclick = function () {
     var d = $('vnVD').value; if (!d) { toast(t('needD')); return; }
     var hasT = !!$('vnVT').value, t0 = parse(d, $('vnVT').value || '12:00');
@@ -668,6 +742,12 @@ var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;
   '.vn-dots{display:flex;gap:3px;margin-top:8px}.vn-dots span{flex:1;height:16px;border-radius:5px;background:var(--vbd);display:grid;place-items:center}.vn-dots i{font-style:normal;font-size:.6rem;font-weight:800;color:var(--vmu)}' +
   '.vn-dots span.d{background:var(--vsaf)}.vn-dots span.d i{color:#fff}.vn-dots span.n{box-shadow:0 0 0 2px var(--vgold)}.vn-dots span.x{background:rgba(180,35,24,.2)}.vn-dots span.x i{color:var(--vbad)}.st-bad .vn-dots span.d{background:var(--vbad)}.vn-dots span.x.d i,.st-bad .vn-dots span.d i{color:#fff}' +
   '.vn-tag{display:inline-block;font-size:.7rem;font-weight:800;border-radius:20px;padding:1px 9px;margin:3px 4px 0 0}.vn-tag.ok{background:rgba(47,125,79,.16);color:var(--vok)}.vn-tag.warn{background:rgba(194,122,6,.16);color:var(--vwarn)}.vn-tag.bad{background:rgba(180,35,24,.16);color:var(--vbad)}.vn-tag.g{background:rgba(201,151,28,.2);color:var(--vgold)}' +
+  '.vn-tw{overflow-x:auto;margin:0 -4px;-webkit-overflow-scrolling:touch}.vn-tb{width:100%;border-collapse:separate;border-spacing:0;font-size:.78rem;line-height:1.45;border:1px solid var(--vbd);border-radius:14px;overflow:hidden}' +
+  '.vn-tb th{background:linear-gradient(140deg,var(--vrobe),var(--vsaf));color:#fff;font-weight:800;font-size:.68rem;line-height:1.3;padding:7px 3px;text-align:center}' +
+  '.vn-tb td{padding:7px 3px;border-top:1px solid var(--vbd);text-align:center;vertical-align:middle;background:var(--vc2)}.vn-tb tr:nth-child(even) td{background:var(--vcard)}' +
+  '.vn-tb td.n{color:var(--vmu);font-weight:800}.vn-tb td.nm{text-align:left;font-weight:700;min-width:80px}.vn-tb td.v{font-size:1.15rem;font-weight:800;color:var(--vrobe)}.vn-tb td:nth-child(3),.vn-tb td:nth-child(4){white-space:nowrap}' +
+  '.vn-gb{display:inline-block;padding:3px 6px;border-radius:8px;font-size:.74rem;font-weight:800;border:1.5px solid;white-space:nowrap}.vn-gb.warn{color:var(--vwarn);border-color:var(--vwarn);background:rgba(194,122,6,.1)}.vn-gb.ok{color:var(--vok);border-color:var(--vok);background:rgba(47,125,79,.1)}' +
+  '.vn-gb.g{color:var(--vgold);border-color:var(--vgold);background:rgba(201,151,28,.14)}.vn-gb.mt{color:#fff;border-color:#7a2614;background:linear-gradient(140deg,#7a2614,var(--vrobe))}.vn-x.in{position:static;width:24px;height:24px;font-size:.7rem}' +
   '.vn-rank{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(140deg,#7a2614,var(--vrobe));border:2px solid var(--vgold2)}' +
   '.vn-vno{flex:none;text-align:center;min-width:56px}.vn-vno b{display:block;font-size:1.6rem;line-height:1;color:var(--vrobe)}.vn-vno span{font-size:.7rem;color:var(--vmu);font-weight:700}' +
   '.vn-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:6px}.vn-kv div{background:var(--vc2);border:1px solid var(--vbd);border-radius:14px;padding:8px 11px}.vn-kv span{display:block;font-size:.72rem;color:var(--vmu);font-weight:700}.vn-kv b{font-size:.96rem}' +

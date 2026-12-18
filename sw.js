@@ -80,7 +80,7 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-th.js': '44d75c097a',
   '/satipatthana-meaning-vi.js': '58503b0f5b',
   '/satipatthana-meaning-zh.js': '846db58d58',
-  '/vinaya.js': 'ea025ab2b4',
+  '/vinaya.js': '4bc6ed1e70',
   '/dawn-noon.html': 'd6489508b6',
   '/html2canvas.min.js': 'e87e550794'
 };
