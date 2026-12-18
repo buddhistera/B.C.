@@ -53,7 +53,9 @@ var TX = {
   senE: ['භික්ෂූන් වහන්සේලා එක් කළ විට උපසම්පදා පිළිවෙළට මෙහි පෙළගැසේ', 'Monks you add are listed here in order of upasampadā'],
   noName: ['නම නැත', 'No name'], upa: ['උපසම්පදාව: {0}', 'Upasampadā: {0}'], vasW: ['වස්', 'vassa'],
   gN: ['නවක', 'Navaka'], gM: ['මජ්ඣිම', 'Majjhima'], gT: ['ථෙර', 'Thera'], gMT: ['මහා ථෙර', 'Mahāthera'],
-  thVas: ['වස්', 'Vassa'], thGr: ['තත්ත්වය', 'Status'], dlXls: ['Excel ලෙස බාගත කරන්න', 'Download as Excel'],
+  thVas: ['වස්', 'Vassa'], gno: ['වග්ග අංකය', 'Group no.'], up: ['ඉහළට', 'Move up'],
+  vgoH: ['මෙම දිනයේම, මෙම වේලාවේම උපසම්පදා වූ {0} නමක් දැනටමත් ඇත. වග්ගයේ පිළිවෙළ අනුව මෙම නමේ අංකය:', '{0} already received upasampadā at this same date and time. This monk’s number in the group order:'],
+  vgoN: ['එකම වේලාවේ උපසම්පදා වූ අය වග්ගයේ පිළිවෙළ (1, 2, 3 …) අනුව පෙළගැසේ; ▲ මගින් පිළිවෙළ වෙනස් කළ හැක.', 'Monks ordained at the same time are ordered by their place in the group (1, 2, 3 …); use ▲ to change the order.'], thGr: ['තත්ත්වය', 'Status'], dlXls: ['Excel ලෙස බාගත කරන්න', 'Download as Excel'],
   grN: ['වස් 0–4: නවක · 5–9: මජ්ඣිම · 10–19: ථෙර · 20 හා ඉහළ: මහා ථෙර', 'Vassa 0–4: Navaka · 5–9: Majjhima · 10–19: Thera · 20 and above: Mahāthera'], v5: ['වස් 5 ✓', '5 vassa ✓'], v10: ['වස් 10 ✓', '10 vassa ✓'],
   early: ['පෙරවස්', 'Early Vassa'], late: ['පසුවස්', 'Late Vassa'],
   nowIn: ['දැන් {0} කාලයයි — {1} පවාරණයෙන් වස {2} වේ', 'Now in the {0} — becomes {2} vassa at the Pavāraṇā on {1}'],
@@ -105,7 +107,7 @@ var TX = {
 /* ------------- අනෙක් භාෂා (යතුර = ඉහත TX යතුර). නැති පෙළ ඉංග්‍රීසියෙන් පෙනේ ------------- */
 var VN_I18N = {
 hi: {
-  title: "काल / वस्स गणनाएँ", gMT: "महाथेर", thVas: "वस्स", thGr: "स्थिति", dlXls: "Excel के रूप में डाउनलोड करें", grN: "वस्स 0–4: नवक · 5–9: मज्झिम · 10–19: थेर · 20 और अधिक: महाथेर",
+  title: "काल / वस्स गणनाएँ", gMT: "महाथेर", thVas: "वस्स", gno: "वर्ग क्रमांक", up: "ऊपर", vgoH: "इसी तिथि और इसी समय {0} भिक्षुओं की उपसम्पदा पहले से दर्ज है। वर्ग के क्रम के अनुसार इस भिक्षु का क्रमांक:", vgoN: "एक ही समय उपसम्पदा पाने वाले वर्ग के क्रम (1, 2, 3 …) से रखे जाते हैं; ▲ से क्रम बदलें।", thGr: "स्थिति", dlXls: "Excel के रूप में डाउनलोड करें", grN: "वस्स 0–4: नवक · 5–9: मज्झिम · 10–19: थेर · 20 और अधिक: महाथेर",
   sub: 'सत्ताह, वस्स और परिवास की गणना — आपके स्थान के अरुणोदय के अनुसार', locNot: 'स्थान चुना नहीं गया — कोलंबो के अनुसार', dawnToday: 'आज अरुणोदय {0}',
   tMed: 'सात-दिवसीय औषध', tVas: 'वस्स गणना', tPar: 'परिवास / मानत्त', tSat: 'सत्ताहकरणीय', uD: 'दिन', uH: 'घं.', uM: 'मि.',
   time: 'समय', add: 'जोड़ें', added: 'जोड़ा गया', rmQ: 'हटाएँ?', byTip: 'त्रिपिटक के अनुसार',
@@ -138,7 +140,7 @@ hi: {
   s1: 'सात दिनों में लौटना चाहिए। अट्ठकथा के अनुसार बाहर 6 अरुण बिताए जा सकते हैं; 7वाँ अरुण वस्स-आवास में ही ग्रहण करना होता है।', s2: 'सामान्यतः बुलाए जाने पर ही जाना चाहिए (पहिते); संबंधित व्यक्ति और कारण महावग्ग में दिए गए हैं।', srcMv: 'विनय पिटक, महावग्ग — वस्सूपनायिक-खन्धक'
 },
 my: {
-  title: "အချိန် / ဝါ တွက်ချက်မှုများ", gMT: "မဟာထေရ", thVas: "ဝါ", thGr: "အဆင့်", dlXls: "Excel အဖြစ် ဒေါင်းလုဒ်လုပ်ရန်", grN: "ဝါ ၀–၄: နဝက · ၅–၉: မဇ္ဈိမ · ၁၀–၁၉: ထေရ · ၂၀ နှင့်အထက်: မဟာထေရ",
+  title: "အချိန် / ဝါ တွက်ချက်မှုများ", gMT: "မဟာထေရ", thVas: "ဝါ", gno: "ဝဂ် အမှတ်", up: "အပေါ်သို့", vgoH: "ဤရက်၊ ဤအချိန်တွင် ပဉ္စင်းခံသူ {0} ပါး ရှိပြီး ဖြစ်သည်။ ဝဂ်အစီအစဉ်အရ ဤရဟန်း၏ အမှတ်:", vgoN: "တစ်ချိန်တည်း ပဉ္စင်းခံသူများကို ဝဂ်အစီအစဉ် (၁၊ ၂၊ ၃ …) အတိုင်း စီသည်; ▲ ဖြင့် အစီအစဉ် ပြောင်းနိုင်သည်။", thGr: "အဆင့်", dlXls: "Excel အဖြစ် ဒေါင်းလုဒ်လုပ်ရန်", grN: "ဝါ ၀–၄: နဝက · ၅–၉: မဇ္ဈိမ · ၁၀–၁၉: ထေရ · ၂၀ နှင့်အထက်: မဟာထေရ",
   sub: 'သတ္တာဟ၊ ဝါ နှင့် ပရိဝါသ တွက်ချက်မှု — သင့်နေရာ၏ အရုဏ်အတိုင်း', locNot: 'နေရာ မရွေးရသေး — ကိုလံဘိုအတိုင်း', dawnToday: 'ယနေ့ အရုဏ် {0}',
   tMed: 'ခုနစ်ရက်ဆေး', tVas: 'ဝါ ရေတွက်ခြင်း', tPar: 'ပရိဝါသ / မာနတ်', tSat: 'သတ္တာဟကရဏီယ', uD: 'ရက်', uH: 'နာရီ', uM: 'မိနစ်',
   time: 'အချိန်', add: 'ထည့်ရန်', added: 'ထည့်ပြီး', rmQ: 'ဖယ်ရှားမလား?', byTip: 'တိပိဋကအရ',
@@ -171,7 +173,7 @@ my: {
   s1: 'ခုနစ်ရက်အတွင်း ပြန်လာရမည်။ အဋ္ဌကထာအရ အပြင်တွင် အရုဏ် ၆ ကြိမ် ကုန်လွန်နိုင်ပြီး သတ္တမ အရုဏ်ကို ဝါဆိုရာ ကျောင်းတွင်သာ ကြိုဆိုရမည်။', s2: 'ယေဘုယျအားဖြင့် ပင့်ခေါ်မှသာ (ပဟိတေ) သွားရမည်; သက်ဆိုင်သူများနှင့် အကြောင်းများကို မဟာဝါတွင် ပြထားသည်။', srcMv: 'ဝိနည်းပိဋက၊ မဟာဝါ — ဝဿူပနာယိက ခန္ဓက'
 },
 th: {
-  title: "การนับเวลา / พรรษา", gMT: "มหาเถระ", thVas: "พรรษา", thGr: "ฐานะ", dlXls: "ดาวน์โหลดเป็น Excel", grN: "พรรษา 0–4: นวกะ · 5–9: มัชฌิมะ · 10–19: เถระ · 20 ขึ้นไป: มหาเถระ",
+  title: "การนับเวลา / พรรษา", gMT: "มหาเถระ", thVas: "พรรษา", gno: "ลำดับในคณะ", up: "เลื่อนขึ้น", vgoH: "มีผู้อุปสมบทวันและเวลาเดียวกันนี้แล้ว {0} รูป ลำดับของรูปนี้ในคณะ:", vgoN: "ผู้อุปสมบทพร้อมกันเรียงตามลำดับในคณะ (1, 2, 3 …) กด ▲ เพื่อเปลี่ยนลำดับ", thGr: "ฐานะ", dlXls: "ดาวน์โหลดเป็น Excel", grN: "พรรษา 0–4: นวกะ · 5–9: มัชฌิมะ · 10–19: เถระ · 20 ขึ้นไป: มหาเถระ",
   sub: 'นับสัตตาหะ พรรษา และปริวาส — ตามเวลาอรุณ ณ ที่อยู่ของท่าน', locNot: 'ยังไม่ได้เลือกตำแหน่ง — ใช้โคลัมโบ', dawnToday: 'อรุณวันนี้ {0}',
   tMed: 'เภสัช 7 วัน', tVas: 'นับพรรษา', tPar: 'ปริวาส / มานัต', tSat: 'สัตตาหกรณียะ', uD: 'วัน', uH: 'ชม.', uM: 'นาที',
   time: 'เวลา', add: 'เพิ่ม', added: 'เพิ่มแล้ว', rmQ: 'ลบออก?', byTip: 'ตามพระไตรปิฎก',
@@ -204,7 +206,7 @@ th: {
   s1: 'ต้องกลับภายใน 7 วัน ตามอรรถกถา อยู่ข้างนอกได้ 6 อรุณ อรุณที่ 7 ต้องรับที่อาวาสที่จำพรรษา', s2: 'โดยทั่วไปไปได้เมื่อมีผู้ส่งมานิมนต์ (ปหิเต) บุคคลและเหตุที่เกี่ยวข้องมีกล่าวไว้ในมหาวรรค', srcMv: 'พระวินัยปิฎก มหาวรรค — วัสสูปนายิกขันธกะ'
 },
 zh: {
-  title: "时间 / 戒腊计算", gMT: "大长老", thVas: "戒腊", thGr: "地位", dlXls: "下载为 Excel", grN: "戒腊 0–4：新学 · 5–9：中座 · 10–19：上座 · 20 以上：大长老",
+  title: "时间 / 戒腊计算", gMT: "大长老", thVas: "戒腊", gno: "同坛序号", up: "上移", vgoH: "此日期、此时间已有 {0} 位受具足戒者。此位在同坛中的序号：", vgoN: "同时受戒者按同坛次序（1、2、3 …）排列；用 ▲ 调整次序。", thGr: "地位", dlXls: "下载为 Excel", grN: "戒腊 0–4：新学 · 5–9：中座 · 10–19：上座 · 20 以上：大长老",
   sub: '七日、安居与别住的计算 — 依您所在地的黎明', locNot: '未设定位置 — 以科伦坡计算', dawnToday: '今日黎明 {0}',
   tMed: '七日药', tVas: '戒腊计算', tPar: '别住 / 摩那埵', tSat: '七日事', uD: '天', uH: '小时', uM: '分',
   time: '时间', add: '添加', added: '已添加', rmQ: '删除？', byTip: '依三藏',
@@ -237,7 +239,7 @@ zh: {
   s1: '须于七日内返回。依注释书，在外可过 6 个黎明；第 7 个黎明须在安居住处迎接。', s2: '通常须受邀请（被遣唤）方可前往；相关的人与事由见于大品。', srcMv: '律藏·大品 — 入雨安居犍度'
 },
 vi: {
-  title: "Tính thời gian / hạ lạp", gMT: "Đại trưởng lão", thVas: "Hạ", thGr: "Bậc", dlXls: "Tải về dạng Excel", grN: "Hạ 0–4: Tân tỳ-kheo · 5–9: Trung tọa · 10–19: Trưởng lão · từ 20: Đại trưởng lão",
+  title: "Tính thời gian / hạ lạp", gMT: "Đại trưởng lão", thVas: "Hạ", gno: "Thứ tự trong nhóm", up: "Lên trên", vgoH: "Đã có {0} vị thọ cụ túc cùng ngày giờ này. Số thứ tự của vị này trong nhóm:", vgoN: "Các vị thọ cụ túc cùng lúc được xếp theo thứ tự trong nhóm (1, 2, 3 …); dùng ▲ để đổi thứ tự.", thGr: "Bậc", dlXls: "Tải về dạng Excel", grN: "Hạ 0–4: Tân tỳ-kheo · 5–9: Trung tọa · 10–19: Trưởng lão · từ 20: Đại trưởng lão",
   sub: 'Tính bảy ngày, hạ an cư và biệt trú — theo giờ bình minh tại nơi bạn ở', locNot: 'Chưa chọn vị trí — tính theo Colombo', dawnToday: 'Bình minh hôm nay {0}',
   tMed: 'Thuốc bảy ngày', tVas: 'Tính hạ', tPar: 'Biệt trú / Ma-na-đỏa', tSat: 'Sattāhakaraṇīya', uD: 'ngày', uH: 'giờ', uM: 'phút',
   time: 'Giờ', add: 'Thêm', added: 'Đã thêm', rmQ: 'Xóa?', byTip: 'Theo Tam Tạng',
@@ -446,7 +448,10 @@ function vassaInfo(u, now) {
 }
 /* නවක 0–4 · මජ්ඣිම 5–9 · ථෙර 10–19 · මහා ථෙර 20+ */
 function grade(n) { return n >= 20 ? ['gMT', 'mt'] : n >= 10 ? ['gT', 'g'] : n >= 5 ? ['gM', 'ok'] : ['gN', 'warn']; }
-function monks() { return (ls('vnMonks') || []).slice().sort(function (a, b) { return a.t - b.t || (a.nt ? 1 : 0) - (b.nt ? 1 : 0); }); }
+/* එකම දිනයේ, එකම වේලාවේ (වේලාව ඇතුළත් කළ) උපසම්පදා = එකම වග්ගය → වග්ගයේ අංකය (o) අනුව පිළිවෙළ */
+function monks() { return (ls('vnMonks') || []).slice().sort(function (a, b) { return a.t - b.t || (a.nt ? 1 : 0) - (b.nt ? 1 : 0) || (a.o || 0) - (b.o || 0) || a.id - b.id; }); }
+function grp(l, t0) { return l.filter(function (m) { return !m.nt && m.t === t0; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0) || a.id - b.id; }); }
+function renum(l, t0) { grp(l, t0).forEach(function (m, i) { m.o = i + 1; }); }
 /* ජ්‍යෙෂ්ඨත්ව ලැයිස්තුව TXT ලෙස (තෝරාගත් භාෂාවෙන්; Windows Notepad සඳහා BOM + CRLF) */
 function dnum(d) { return d.getFullYear() + '.' + p2(d.getMonth() + 1) + '.' + p2(d.getDate()); }
 function dshort(d) { return L() === 'si' ? d.getFullYear() + ' ' + SIS[d.getMonth()] + ' ' + d.getDate() : intl(d, { year: 'numeric', month: 'short', day: 'numeric' }); }
@@ -471,7 +476,7 @@ function zip(files) {                       // [{n:name, s:string}] → Uint8Arr
 }
 function xe(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function vasXlsx() {
-  var now = new Date(), Lm = monks(), r = 1, rows = [], COL = 'ABCDEF';
+  var now = new Date(), Lm = monks(), r = 1, rows = [], hasG = Lm.some(function (m) { return !m.nt && grp(Lm, m.t).length > 1; }), COL = hasG ? 'ABCDEFG' : 'ABCDEF', LC = COL[COL.length - 1];
   function cs(c, v, st) { return '<c r="' + c + r + '" t="inlineStr"' + (st ? ' s="' + st + '"' : '') + '><is><t xml:space="preserve">' + xe(v) + '</t></is></c>'; }
   function cn(c, v, st) { return '<c r="' + c + r + '"' + (st ? ' s="' + st + '"' : '') + '><v>' + v + '</v></c>'; }
   function row(cells, ht) { rows.push('<row r="' + r + '"' + (ht ? ' ht="' + ht + '" customHeight="1"' : '') + '>' + cells + '</row>'); r++; }
@@ -479,19 +484,19 @@ function vasXlsx() {
   row(cs('A', t('title') + ' — ' + t('senH'), 1), 26);
   row(cs('A', f('txtMade', full(now)), 2));
   r++;
-  var hdr = ['#', t('name'), t('upaD'), t('time'), t('thVas'), t('thGr')];
+  var hdr = ['#', t('name'), t('upaD'), t('time')].concat(hasG ? [t('gno')] : [], [t('thVas'), t('thGr')]);
   row(hdr.map(function (h, i) { return cs(COL[i], h, 3); }).join(''), 22);
   var first = r;
   Lm.forEach(function (m, i) {
     var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count), gs = { warn: 8, ok: 9, g: 10, mt: 11 }[g[1]];
     var sd = serial(u), day = Math.floor(sd);
-    row(cn('A', i + 1, 4) + cs('B', m.n || t('noName'), 5) + cn('C', day, 6) + (m.nt ? cs('D', '—', 7) : cn('D', ((u.getHours() * 60 + u.getMinutes()) / 1440).toFixed(10), 7)) + cn('E', v.count, 4) + cs('F', t(g[0]), gs));
+    row(cn('A', i + 1, 4) + cs('B', m.n || t('noName'), 5) + cn('C', day, 6) + (m.nt ? cs('D', '—', 7) : cn('D', ((u.getHours() * 60 + u.getMinutes()) / 1440).toFixed(10), 7)) + (hasG ? (!m.nt && grp(Lm, m.t).length > 1 ? cn('E', m.o, 4) : cs('E', '', 4)) : '') + cn(hasG ? 'F' : 'E', v.count, 4) + cs(hasG ? 'G' : 'F', t(g[0]), gs));
   });
   r++; row(cs('A', t('grN'), 2));
   var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
     '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="' + (first - 1) + '" topLeftCell="A' + first + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
-    '<cols><col min="1" max="1" width="5" customWidth="1"/><col min="2" max="2" width="30" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="9" customWidth="1"/><col min="5" max="5" width="8" customWidth="1"/><col min="6" max="6" width="16" customWidth="1"/></cols>' +
-    '<sheetData>' + rows.join('') + '</sheetData><mergeCells count="3"><mergeCell ref="A1:F1"/><mergeCell ref="A2:F2"/><mergeCell ref="A' + (r - 1) + ':F' + (r - 1) + '"/></mergeCells>' +
+    '<cols>' + [5, 30, 14, 9].concat(hasG ? [10] : [], [8, 16]).map(function (w, k) { return '<col min="' + (k + 1) + '" max="' + (k + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>' +
+    '<sheetData>' + rows.join('') + '</sheetData><mergeCells count="3"><mergeCell ref="A1:' + LC + '1"/><mergeCell ref="A2:' + LC + '2"/><mergeCell ref="A' + (r - 1) + ':' + LC + (r - 1) + '"/></mergeCells>' +
     '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>';
   var B = '<border><left style="thin"><color rgb="FFD9C3A3"/></left><right style="thin"><color rgb="FFD9C3A3"/></right><top style="thin"><color rgb="FFD9C3A3"/></top><bottom style="thin"><color rgb="FFD9C3A3"/></bottom><diagonal/></border>';
   var fill = function (c) { return '<fill><patternFill patternType="solid"><fgColor rgb="FF' + c + '"/><bgColor indexed="64"/></patternFill></fill>'; };
@@ -518,7 +523,7 @@ function vasTxt() {
   monks().forEach(function (m, i) {
     var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count)[0];
     out.push((i + 1) + '. ' + (m.n || t('noName')));
-    out.push('   ' + f('upa', dtw(u) + (m.nt ? '' : ' · ' + tm(u))));
+    out.push('   ' + f('upa', dtw(u) + (m.nt ? '' : ' · ' + tm(u))) + (!m.nt && grp(monks(), m.t).length > 1 ? ' · ' + t('gno') + ' ' + m.o : ''));
     out.push('   ' + (L() === 'si' ? t('vasW') + ' ' + v.count : v.count + ' ' + t('vasW')) + ' · ' + t(g));
     out.push('');
   });
@@ -541,20 +546,21 @@ function rVas() {
   var Lm = monks(), now = new Date();
   var rows = Lm.map(function (m, i) {
     var u = new Date(m.t), v = vassaInfo(u, now), g = grade(v.count);
-    var same = Lm.some(function (o) { return o !== m && iso(new Date(o.t)) === iso(u) && (o.nt || m.nt); });
+    var same = Lm.some(function (o) { return o !== m && iso(new Date(o.t)) === iso(u) && (o.nt || m.nt); }), gs = m.nt ? 0 : grp(Lm, m.t).length;
     return '<tr><td class="n">' + (i + 1) + '</td><td class="nm">' + es(m.n || t('noName')) + '</td><td>' + dnum(u) + '</td>' +
-      '<td>' + (m.nt ? (same ? '<span title="' + es(t('same')) + '" style="color:var(--vwarn)">⚠</span>' : '—') : p2(u.getHours()) + ':' + p2(u.getMinutes())) + '</td>' +
+      '<td>' + (m.nt ? (same ? '<span title="' + es(t('same')) + '" style="color:var(--vwarn)">⚠</span>' : '—') : p2(u.getHours()) + ':' + p2(u.getMinutes()) + (gs > 1 ? '<span class="vn-go">' + (m.o || '') + '</span>' : '')) + '</td>' +
       '<td class="v">' + v.count + '</td><td><span class="vn-gb ' + g[1] + '">' + es(t(g[0])) + '</span></td>' +
-      '<td><button class="vn-x in" data-dm="' + m.id + '" type="button" aria-label="✕">✕</button></td></tr>';
+      '<td class="ac">' + (gs > 1 && m.o > 1 ? '<button class="vn-x in up" data-up="' + m.id + '" type="button" aria-label="' + es(t('up')) + '">▲</button>' : '') + '<button class="vn-x in" data-dm="' + m.id + '" type="button" aria-label="✕">✕</button></td></tr>';
   }).join('');
   if (rows) rows = '<div class="vn-tw"><table class="vn-tb"><thead><tr><th>#</th><th>' + es(t('name')) + '</th><th>' + es(t('upaD')) + '</th><th>' + es(t('time')) + '</th><th>' + es(t('thVas')) + '</th><th>' + es(t('thGr')) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<div class="vn-meta" style="margin-top:8px">' + es(t('grN')) + '</div>';
+    '<div class="vn-meta" style="margin-top:8px">' + es(t('grN')) + (Lm.some(function (m) { return !m.nt && grp(Lm, m.t).length > 1; }) ? '<br>' + es(t('vgoN')) : '') + '</div>';
   var Y = now.getFullYear(), V = vas(Y);
   var yr = (V[0] && V[1] ? '<div><span>' + Y + ' ' + es(t('early')) + '</span><b>' + es(dts(V[0]) + ' – ' + dts(V[1])) + '</b></div>' : '') +
            (V[2] && V[3] ? '<div><span>' + Y + ' ' + es(t('late')) + '</span><b>' + es(dts(V[2]) + ' – ' + dts(V[3])) + '</b></div>' : '');
   return card(head('vassa', 'vH', 'vD') +
       '<div class="vn-row"><label class="vn-fld w2"><span>' + es(t('name')) + '</span><input id="vnVN" placeholder="' + es(t('nameP')) + '"></label></div>' +
       '<div class="vn-row"><label class="vn-fld"><span>' + es(t('upaD')) + '</span><input type="date" id="vnVD"></label><label class="vn-fld"><span>' + es(t('time')) + '</span><input type="time" id="vnVT"></label></div>' +
+      '<div class="vn-row" id="vnVOF" style="display:none"><label class="vn-fld w2"><span id="vnVOL"></span><input type="number" id="vnVO" min="1" inputmode="numeric"></label></div>' +
       '<div class="vn-row"><button class="vn-btn" id="vnVAdd" type="button">' + ic('plus', 18) + es(t('add')) + '</button></div>') +
     card(head('vassa', 'senH', Lm.length ? 'senD' : '') + (rows || '<div class="vn-empty">' + es(t('senE')) + '</div>') +
       (Lm.length ? '<div class="vn-row"><button class="vn-btn" id="vnVXls" type="button">' + ic('dl', 18) + es(t('dlXls')) + '</button><button class="vn-btn ghost" id="vnVTxt" type="button">' + ic('dl', 18) + es(t('dlTxt')) + '</button></div>' : '')) +
@@ -564,14 +570,36 @@ function rVas() {
 function bVas() {
   if ($('vnVTxt')) $('vnVTxt').onclick = function () { saveFile(new Blob(['\ufeff' + vasTxt()], { type: 'text/plain;charset=utf-8' }), 'Vassa_' + iso(new Date()) + '.txt'); };
   if ($('vnVXls')) $('vnVXls').onclick = function () { try { saveFile(vasXlsx(), 'Vassa_' + iso(new Date()) + '.xlsx'); } catch (e) { console.error(e); toast(t('dlFail')); } };
+  function grpCheck() {                     /* එකම දිනය + වේලාව ඇති අය සිටී නම් වග්ග අංකය ඉල්ලයි */
+    var d = $('vnVD').value, tv = $('vnVT').value, n = 0;
+    if (d && tv) n = grp(ls('vnMonks') || [], parse(d, tv).getTime()).length;
+    $('vnVOF').style.display = n ? '' : 'none';
+    if (n) { $('vnVOL').textContent = f('vgoH', n); $('vnVO').max = n + 1; if (!$('vnVO').value || +$('vnVO').value > n + 1) $('vnVO').value = n + 1; }
+  }
+  $('vnVD').onchange = grpCheck; $('vnVT').onchange = grpCheck; $('vnVT').oninput = grpCheck; grpCheck();
   $('vnVAdd').onclick = function () {
     var d = $('vnVD').value; if (!d) { toast(t('needD')); return; }
-    var hasT = !!$('vnVT').value, t0 = parse(d, $('vnVT').value || '12:00');
-    var l = ls('vnMonks') || []; l.push({ id: Date.now(), n: $('vnVN').value.trim(), t: t0.getTime(), nt: !hasT });
-    ls('vnMonks', l); toast(t('added')); render();
+    var hasT = !!$('vnVT').value, t0 = parse(d, $('vnVT').value || '12:00'), l = ls('vnMonks') || [], nm = { id: Date.now(), n: $('vnVN').value.trim(), t: t0.getTime(), nt: !hasT };
+    if (hasT) {
+      var g = grp(l, nm.t);
+      if (g.length) {
+        renum(l, nm.t);
+        var k = Math.max(1, Math.min(g.length + 1, parseInt($('vnVO').value, 10) || g.length + 1));
+        g.forEach(function (m) { if (m.o >= k) m.o++; });
+        nm.o = k;
+      }
+    }
+    l.push(nm); ls('vnMonks', l); toast(t('added')); render();
   };
+  [].forEach.call(P.ov.querySelectorAll('[data-up]'), function (b) {
+    b.onclick = function () {
+      var l = ls('vnMonks') || [], id = +b.getAttribute('data-up'), m = l.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+      renum(l, m.t); var g = grp(l, m.t), i = g.indexOf(m); if (i < 1) return;
+      g[i - 1].o = i + 1; m.o = i; ls('vnMonks', l); render();
+    };
+  });
   [].forEach.call(P.ov.querySelectorAll('[data-dm]'), function (b) {
-    b.onclick = function () { if (!confirm(t('rmQ'))) return; var id = +b.getAttribute('data-dm'); ls('vnMonks', (ls('vnMonks') || []).filter(function (m) { return m.id !== id; })); render(); };
+    b.onclick = function () { if (!confirm(t('rmQ'))) return; var id = +b.getAttribute('data-dm'), l0 = ls('vnMonks') || [], gone = l0.filter(function (m) { return m.id === id; })[0], l = l0.filter(function (m) { return m.id !== id; }); if (gone && !gone.nt) renum(l, gone.t); ls('vnMonks', l); render(); };
   });
 }
 
@@ -746,7 +774,7 @@ var CSS = '#vnOverlay{--vbg:#f7efe2;--vcard:rgba(255,252,246,.94);--vc2:#fbf2e2;
   '.vn-tb td{padding:7px 3px;border-top:1px solid var(--vbd);text-align:center;vertical-align:middle;background:var(--vc2)}.vn-tb tr:nth-child(even) td{background:var(--vcard)}' +
   '.vn-tb td.n{color:var(--vmu);font-weight:800}.vn-tb td.nm{text-align:left;font-weight:700;min-width:80px}.vn-tb td.v{font-size:1.15rem;font-weight:800;color:var(--vrobe)}.vn-tb td:nth-child(3),.vn-tb td:nth-child(4){white-space:nowrap}' +
   '.vn-gb{display:inline-block;padding:3px 6px;border-radius:8px;font-size:.74rem;font-weight:800;border:1.5px solid;white-space:nowrap}.vn-gb.warn{color:var(--vwarn);border-color:var(--vwarn);background:rgba(194,122,6,.1)}.vn-gb.ok{color:var(--vok);border-color:var(--vok);background:rgba(47,125,79,.1)}' +
-  '.vn-gb.g{color:var(--vgold);border-color:var(--vgold);background:rgba(201,151,28,.14)}.vn-gb.mt{color:var(--vbtx);border-color:var(--vgold);background:var(--vbtn)}.vn-x.in{position:static;width:24px;height:24px;font-size:.7rem}' +
+  '.vn-gb.g{color:var(--vgold);border-color:var(--vgold);background:rgba(201,151,28,.14)}.vn-gb.mt{color:var(--vbtx);border-color:var(--vgold);background:var(--vbtn)}.vn-x.in{position:static;width:24px;height:24px;font-size:.7rem}.vn-tb td.ac{white-space:nowrap}.vn-x.in.up{margin-right:3px;color:var(--vrobe);font-size:.62rem}.vn-go{display:inline-block;margin-left:3px;min-width:16px;padding:0 4px;border-radius:8px;background:var(--vbtn);color:var(--vbtx);font-size:.66rem;font-weight:800;line-height:1.5}' +
   '.vn-rank{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--vbtx);background:var(--vbtn);border:2px solid var(--vgold2)}' +
   '.vn-vno{flex:none;text-align:center;min-width:56px}.vn-vno b{display:block;font-size:1.6rem;line-height:1;color:var(--vrobe)}.vn-vno span{font-size:.7rem;color:var(--vmu);font-weight:700}' +
   '.vn-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:6px}.vn-kv div{background:var(--vc2);border:1px solid var(--vbd);border-radius:14px;padding:8px 11px}.vn-kv span{display:block;font-size:.72rem;color:var(--vmu);font-weight:700}.vn-kv b{font-size:.96rem}' +

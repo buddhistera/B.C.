@@ -83,7 +83,7 @@ window.HI_DICT = {
   "Sun & Moon Times": "सूर्य और चंद्रमा के समय",
   "Now": "अभी",
   "Dawn & Noon Times": "अरुणोदय और मध्याह्न के समय",
-  "Vinaya Notes": "विनय टिप्पणियाँ",
+  "Time & Vassa Calculations": "काल / वस्स गणनाएँ",
   "Dawn, sunrise, noon and sunset for the chosen day": "चुने गए दिन का अरुणोदय, सूर्योदय, मध्याह्न और सूर्यास्त",
   "Moon & Timings": "चंद्रमा और समय",
   "Phase, illumination, moonrise/set and poya times": "कला, प्रकाश, चंद्रोदय/अस्त और पोय के समय",
