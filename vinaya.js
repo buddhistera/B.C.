@@ -39,7 +39,7 @@ var TX = {
   lastB: ['{0} අරුණට පෙර', 'before the dawn of {0}'], lastK: ['අවසන් අවස්ථාව', 'Last chance'],
   forf: ['නිස්සග්ගිය වී ඇත', 'Forfeited'], forfS: ['{0} අරුණේ සිට', 'since the dawn of {0}'],
   dawnN: ['අරුණ', 'dawn'], medRm: ['මෙම බෙහෙත ලැයිස්තුවෙන් ඉවත් කරන්නද? (දුන්නා / වැළඳුවා / අවසන්)', 'Remove this tonic from the list? (given away / used up)'],
-  hl: ['<b>අරුණු ගණන් ගන්නා ආකාරය:</b> පිළිගත් දිනය ඇරඹුණු, දැනටමත් පසු වූ අරුණ <b>1 වන අරුණ</b> ලෙස ගැනේ. ඉන් ඉදිරියට එන <b>අරුණු 6 ක්</b> ගතවන තුරු පමණක් බෙහෙත ළඟ තබා ගත හැක. ඉදිරියට එන <b>7 වන අරුණ — එනම් 8 වන අරුණ — උදාවන විටම</b> එය නිසඟි වේ.',
+  hl: ['<b>අරුණු ගණන් ගන්නා ආකාරය:</b> පිළිගත් දිනයේදී දැනටමත් පසු වූ අරුණ <b>1 වන අරුණ</b> ලෙස ගැනේ. ඉන් ඉදිරියට එන <b>අරුණු 6 ක්</b> ගතවන තුරු පමණක් බෙහෙත ළඟ තබා ගත හැක. — එනම් <b>8 වන අරුණ — උදාවන විටම</b> එය නිසඟි වේ.',
        '<b>How the dawns are counted:</b> the dawn that began the day of receiving — already past — is taken as the <b>1st dawn</b>. The tonic may be kept only while the <b>next 6 dawns</b> pass. It is forfeited <b>the moment the 7th dawn from now — that is, the 8th dawn — rises</b>.'],
   mb1: ['විනය දිනය ඇරඹෙන්නේ අරුණෙනි — එබැවින් අරුණට පෙර (උදා: පාන්දර 4 ට) පිළිගත්තද එය පෙර දිනයටම අයත් වේ.', 'The Vinaya day begins at dawn — so something received before dawn (e.g. at 4 a.m.) belongs to the previous day.'],
   mb2: ['දින හත ඇතුළත අධිෂ්ඨාන කළොත්, දුන්නොත්, නැති වුවොත්, විනාශ වුවොත්, දැවී ගියොත්, පැහැර ගත්තොත් හෝ විශ්වාසයෙන් ගත්තොත් ඇවැත් නැත.', 'There is no offence if, within the seven days, it is determined, given away, lost, destroyed, burnt, stolen or taken on trust.'],
