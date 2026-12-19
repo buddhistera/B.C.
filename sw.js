@@ -33,7 +33,7 @@ const CORE_FILES = {
   '/info.js': '58873d2484',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
-  '/sunpage.js': '2b7559110a',
+  '/sunpage.js': 'fd40df4a5d',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': '23f95b49c6'
 };
@@ -80,7 +80,7 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-th.js': '44d75c097a',
   '/satipatthana-meaning-vi.js': '58503b0f5b',
   '/satipatthana-meaning-zh.js': '846db58d58',
-  '/vinaya.js': '9b546a1b91',
+  '/vinaya.js': '17e1766bd1',
   '/dawn-noon.html': 'd6489508b6',
   '/html2canvas.min.js': 'e87e550794'
 };
