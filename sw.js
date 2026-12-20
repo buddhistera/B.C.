@@ -33,7 +33,7 @@ const CORE_FILES = {
   '/info.js': '58873d2484',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
-  '/sunpage.js': 'fd40df4a5d',
+  '/sunpage.js': '728344c375',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': '23f95b49c6'
 };
