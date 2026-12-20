@@ -10,6 +10,9 @@ const out = process.argv[2] ? resolve(process.argv[2]) : resolve(here, '..', 'ww
 const SKIP = new Set(['.git', '.github', 'android-app', 'desktop-app', 'node_modules', '.well-known', 'README.md', 'sitemap.xml',
   'vercel.json', '.vercelignore', '.nojekyll', '.gitignore', 'sw.js', 'CLAUDE.md', 'build.log', 'app-version.json']);
 
+// leaflet/ (සිතියම, sunpage.js → openMap) පරිගණක ඇප් එකට පමණි (desktop-app → "prepare-www www"); Android ඇප් එකට ඇතුළත් නොකරයි
+if (!process.argv[2]) SKIP.add('leaflet');
+
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 let n = 0;

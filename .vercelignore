@@ -5,3 +5,6 @@ desktop-app
 
 # Android ඇප් එකට පමණි (සිහි කැඳවීම් / widget) — වෙබ් අඩවියට අවශ්‍ය නැත
 reminders.js
+
+# සිතියම (Leaflet) — Windows / macOS ඇප් එකට පමණි, වෙබ් අඩවියට අවශ්‍ය නැත
+leaflet

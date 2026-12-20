@@ -218,21 +218,148 @@ function askMove(x) {
     if (W.BEReminders) W.BEReminders.sync();   // නව ස්ථානයට සිහි කැඳවීම් නැවත ගණනය
   };
 }
-function setStat(msg) {
+function setStat(msg, help) {
   var el = $('spStat'); if (!el) return; var l = loc(), nm = LS.getItem('userLocName') || '', c = l.lat.toFixed(4) + '°, ' + l.lng.toFixed(4) + '°';
   el.parentNode.className = 'sp-pl' + (l.ok && !msg ? '' : ' off');
-  if (msg) { el.textContent = msg; return; }
-  if (!l.ok) { el.textContent = tr('ස්ථානය තෝරා නැත — කොළඹ අනුව පෙන්වයි', 'Location not set — showing Colombo'); return; }
-  var t = tr('නම නිවැරදි කරන්න', 'Correct the name');
-  el.innerHTML = '<b>' + es(nm || c) + '</b><button class="sp-ed" id="spEd" type="button" title="' + es(t) + '" aria-label="' + es(t) + '">✏️</button>' + (nm ? '<br><span class="sp-co">' + c + '</span>' : '');
-  $('spEd').onclick = editName;
+  if (msg) { el.textContent = msg; if (help) addHelp(el); return; }
+  if (!l.ok) { el.textContent = tr('ස්ථානය තෝරා නැත — කොළඹ අනුව පෙන්වයි', 'Location not set — showing Colombo'); addHelp(el); return; }
+  var t = tr('නම නිවැරදි කරන්න', 'Correct the name'), t2 = tr('සිතියමෙන් ස්ථානය නිවැරදි කරන්න', 'Correct the location on a map');
+  var a = parseFloat(LS.getItem('userLocAcc')), rough = desk() && a > 1500 && LS.getItem('userLocPicked') !== '1', ak = a >= 10000 ? Math.round(a / 1000) : Math.round(a / 100) / 10;
+  el.innerHTML = '<b>' + es(nm || c) + '</b><button class="sp-ed" id="spEd" type="button" title="' + es(t) + '" aria-label="' + es(t) + '">✏️</button>' +
+    (desk() ? '<button class="sp-ed" id="spMapB" type="button" title="' + es(t2) + '" aria-label="' + es(t2) + '">🗺️</button>' : '') + (nm ? '<br><span class="sp-co">' + c + '</span>' : '') +
+    (rough ? '<br><span class="sp-co">' + es(en() ? F('Approximate location (±{0} km). For exact times and name, pick your place on the map.', ak) : 'ආසන්න ස්ථානයකි (කි.මී. ±' + ak + '). නිවැරදි වේලාවන් / නම සඳහා සිතියමෙන් ඔබේ ස්ථානය තෝරන්න.') + '</span>' : '');
+  $('spEd').onclick = editName; if ($('spMapB')) $('spMapB').onclick = function () { openMap(); };
+  if (rough) addHelp(el);
 }
+/* ---------- සිතියමෙන් ස්ථානය තේරීම ----------
+   පරිගණකවල (Windows ඇප් එක) GPS නැත: Windows ස්ථානය අනුමාන කරන්නේ Wi-Fi ජාල (මීටර් සිය ගණනක්) හෝ IP ලිපිනයෙන් (කි.මී. දස ගණනක් වැරදි විය හැක).
+   ඒ නිසා Windows ඇප් එකේ පමණක්, සිතියමේ ඔබේ නිවැරදි ස්ථානය එක් වරක් තට්ටු කර සුරැකිය හැක (userLocPicked = '1').
+   Android ඇප් එකට / වෙබ් අඩවියට මෙය නොපෙන්වයි (Android ඇප් එක ආසන්න ස්ථානය පමණක් භාවිතා කරයි — Play Data safety).
+   සිතියම: Leaflet (leaflet/ ෆෝල්ඩරය, පළමු වරට විවෘත කරන විට පමණක් load වේ) + OpenStreetMap; සෙවීම: Open-Meteo Geocoding (farPlace හි මෙන්). */
+function desk() { return typeof isDesktopApp === 'function' && isDesktopApp(); }   // Windows / macOS ඇප් එක (Tauri)
+function winOS() { return desk() && /Windows/i.test(navigator.userAgent || ''); }
+function winSettings() { try { W.__TAURI__.core.invoke('open_url', { url: 'ms-settings:privacy-location' }).catch(function () {}); } catch (e) {} }   // src-tauri/src/main.rs → open_url
+function addHelp(el) {
+  if (!desk()) return;   // සිතියම පරිගණක ඇප් එකට පමණි (Windows / macOS) — වෙබ් අඩවිය / Android ඇප් එක පෙර පරිදිම
+  var d = doc.createElement('div'); d.className = 'sp-cds'; d.style.margin = '7px 0 0';
+  d.innerHTML = '<button class="sp-cd" type="button" data-a="m">🗺️ ' + es(tr('සිතියමෙන් තෝරන්න', 'Pick on map')) + '</button>' +
+    (winOS() ? '<button class="sp-cd" type="button" data-a="s">⚙️ ' + es(tr('Windows ස්ථාන සැකසුම්', 'Windows location settings')) + '</button>' : '');
+  d.onclick = function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (!b) return; if (b.getAttribute('data-a') === 'm') openMap(); else winSettings(); };
+  el.appendChild(d);
+}
+var LFP = null;
+function loadLf() {
+  if (W.L && W.L.map) return Promise.resolve(); if (LFP) return LFP;
+  LFP = new Promise(function (ok, no) {
+    var c = doc.createElement('link'); c.rel = 'stylesheet'; c.href = 'leaflet/leaflet.css'; doc.head.appendChild(c);
+    var s = doc.createElement('script'); s.src = 'leaflet/leaflet.js'; s.onload = function () { ok(); }; s.onerror = function () { LFP = null; c.remove(); s.remove(); no(); }; doc.head.appendChild(s);
+  });
+  return LFP;
+}
+var MCSS = '#spMapOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:3300;display:flex;flex-direction:column;background:#fffdf9;color:#2b1a0e}body.dark-mode #spMapOv{background:#0b1030;color:#e8ecf8}' +
+'.spm-h{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid rgba(160,86,29,.25)}.spm-h b{flex:1;font-size:1rem;line-height:1.35}' +
+'.spm-x{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(160,86,29,.35);background:none;color:inherit;font-size:1.1rem;cursor:pointer}' +
+'.spm-s{position:relative;padding:8px 10px;z-index:1001}.spm-s input{width:100%;box-sizing:border-box;font:inherit;padding:9px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.7);background:#fff;color:#3a2a10}' +
+'.spm-r{position:absolute;left:10px;right:10px;top:100%;max-height:45vh;overflow:auto;background:#fff;color:#2b1a0e;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.spm-r:empty{display:none}' +
+'.spm-r button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid #eee;background:none;color:inherit;font:inherit;cursor:pointer}.spm-r button:hover{background:#fbf3e6}.spm-r small{color:#6b5a4a}.spm-r div{padding:9px 12px;color:#6b5a4a}' +
+'#spMapEl{flex:1;min-height:220px;background:#e8e2d6}' +
+'.spm-f{padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(160,86,29,.25)}.spm-i{font-size:.8rem;opacity:.88;margin-bottom:8px;line-height:1.45}.spm-i b{font-variant-numeric:tabular-nums}' +
+'.spm-b{display:flex;gap:8px;flex-wrap:wrap}.spm-b button{flex:1 1 140px;padding:11px 12px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid rgba(160,86,29,.4);background:none;color:inherit}' +
+'.spm-b .ok{border:0;color:#3b2200;background:linear-gradient(135deg,#fcd34d,#e8a317)}.spm-b button:disabled{opacity:.5;cursor:default}.spm-pin{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}';
+var PINSVG = '<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43s15-14.2 15-26A15 15 0 0 0 2 17c0 11.8 15 26 15 26z" fill="#c2410c" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>';
+async function openMap() {
+  if ($('spMapOv')) return;
+  if (!$('spMapCss')) { var st = doc.createElement('style'); st.id = 'spMapCss'; st.textContent = MCSS; doc.head.appendChild(st); }
+  if (!navigator.onLine) { setStat(tr('සිතියම සඳහා අන්තර්ජාල සම්බන්ධතාවය අවශ්‍යයි.', 'The map needs an internet connection.')); setTimeout(function () { setStat(); }, 4000); return; }
+  var ov = doc.createElement('div'); ov.id = 'spMapOv';
+  ov.innerHTML = '<div class="spm-h"><b>' + es(tr('සිතියමෙන් ඔබේ ස්ථානය තෝරන්න', 'Pick your location on the map')) + '</b><button class="spm-x" id="spmX" type="button" aria-label="Close">✕</button></div>' +
+    '<div class="spm-s"><input id="spmQ" type="search" autocomplete="off" maxlength="60"><div class="spm-r" id="spmR"></div></div><div id="spMapEl"></div>' +
+    '<div class="spm-f"><div class="spm-i" id="spmI"></div><div class="spm-b"><button id="spmMe" type="button">📍 ' + es(tr('මගේ ස්ථානය', 'My location')) + '</button>' +
+    '<button class="ok" id="spmOk" type="button" disabled>✓ ' + es(tr('මෙම ස්ථානය සුරකින්න', 'Use this location')) + '</button></div></div>';
+  doc.body.appendChild(ov);
+  var q = $('spmQ'); q.placeholder = tr('නගරය / ගම සොයන්න (උදා: මහරගම)', 'Search a town or village');
+  function close() { try { if (m) m.remove(); } catch (e) {} ov.remove(); doc.removeEventListener('keydown', esc, true); }
+  function esc(e) { if (e.key === 'Escape') { e.stopPropagation(); if ($('spmR').innerHTML) $('spmR').innerHTML = ''; else close(); } }
+  doc.addEventListener('keydown', esc, true); $('spmX').onclick = close;
+  var m = null, mk = null, circ = null, cur = null;
+  function info(extra) {
+    $('spmI').innerHTML = es(cur ? tr('ලකුණ ඔබ සිටින තැනට නොවේ නම්, සිතියම මත නිවැරදි තැන තට්ටු කරන්න (හෝ ලකුණ ඇදගෙන යන්න).', 'If the pin is not where you are, tap the right spot on the map (or drag the pin).')
+      : tr('සිතියම මත ඔබ සිටින තැන තට්ටු කරන්න. ඉහළින් නගරයේ නම සොයා ඉක්මනින් එතැනට යා හැක.', 'Tap where you are on the map. Search a town above to jump there.')) +
+      (extra ? '<br>' + es(extra) : '') + (cur ? '<br><b>' + cur[0].toFixed(5) + '°, ' + cur[1].toFixed(5) + '°</b>' : '');
+  }
+  info(tr('සිතියම load වෙමින්...', 'Loading the map...'));
+  try { await loadLf(); } catch (e) { close(); setStat(tr('සිතියම load කළ නොහැකි විය. අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.', 'Could not load the map. Check your internet connection.')); return; }
+  if (!ov.isConnected) return;
+  var L = W.L, l = loc(), a0 = parseFloat(LS.getItem('userLocAcc')), picked = LS.getItem('userLocPicked') === '1';
+  m = L.map('spMapEl', { zoomControl: true }).setView(l.ok ? [l.lat, l.lng] : [7.87, 80.7], l.ok ? 15 : 7);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+  var PIN = L.divIcon({ className: 'spm-pin', html: PINSVG, iconSize: [34, 44], iconAnchor: [17, 43] });
+  function put(la, lo, z) {
+    cur = [la, lo];
+    if (!mk) { mk = L.marker(cur, { icon: PIN, draggable: true, keyboard: false }).addTo(m); mk.on('dragend', function () { var p = mk.getLatLng(); put(p.lat, p.lng); }); } else mk.setLatLng(cur);
+    if (z) m.setView(cur, z); $('spmOk').disabled = false; info();
+  }
+  function ring(la, lo, r) {
+    if (circ) { circ.remove(); circ = null; } if (!(r > 150)) return null;
+    circ = L.circle([la, lo], { radius: r, color: '#e8a317', weight: 2, fillColor: '#fcd34d', fillOpacity: .15, interactive: false }).addTo(m); return circ;
+  }
+  if (l.ok) {
+    put(l.lat, l.lng);
+    if (!picked && ring(l.lat, l.lng, a0)) { m.fitBounds(circ.getBounds(), { padding: [20, 20] });
+      info(en() ? F('The yellow circle is where you may be (±{0} km). Zoom in and tap your exact place.', Math.round(a0 / 100) / 10) : 'කහ කවය = ඔබ සිටිය හැකි ප්‍රදේශය (කි.මී. ±' + Math.round(a0 / 100) / 10 + '). විශාලනය කර ඔබේ නිවැරදි ස්ථානය තට්ටු කරන්න.'); }
+  } else info();
+  m.on('click', function (e) { $('spmR').innerHTML = ''; put(e.latlng.lat, e.latlng.lng); });
+  setTimeout(function () { try { m.invalidateSize(); } catch (e) {} }, 60);
+  $('spmMe').onclick = async function () {
+    var b = this; if (!navigator.geolocation) return; b.disabled = true; info(tr('ස්ථානය සොයමින්...', 'Detecting location...'));
+    try { var p = await once({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }, 30000), la = p.coords.latitude, lo = p.coords.longitude, r = p.coords.accuracy || 0;
+      put(la, lo); if (ring(la, lo, r)) m.fitBounds(circ.getBounds(), { padding: [20, 20] }); else m.setView([la, lo], 16);
+      if (r > 150) info(en() ? F('Accuracy ±{0} km — tap your exact place inside the yellow circle.', Math.round(r / 100) / 10) : 'නිරවද්‍යතාව කි.මී. ±' + Math.round(r / 100) / 10 + ' — කහ කවය තුළ ඔබේ නිවැරදි ස්ථානය තට්ටු කරන්න.');
+    } catch (e) { info(e && e.code === 1 ? tr('ස්ථාන අවසරය නැත. සිතියම මත ඔබේ ස්ථානය තට්ටු කරන්න.', 'No location permission. Tap your place on the map.') : tr('ස්ථානය සොයාගත නොහැකි විය. සිතියම මත ඔබේ ස්ථානය තට්ටු කරන්න.', 'Could not detect the location. Tap your place on the map.')); }
+    finally { b.disabled = false; }
+  };
+  var qt = 0, qn = 0;
+  q.oninput = function () { clearTimeout(qt); var v = q.value.trim(); if (v.length < 2) { $('spmR').innerHTML = ''; return; } qt = setTimeout(function () { search(v); }, 400); };
+  q.onkeydown = function (e) { if (e.key === 'Enter') { clearTimeout(qt); var v = q.value.trim(); if (v.length >= 2) search(v); } };
+  async function search(v) {
+    var n = ++qn, lang = typeof currentLang !== 'undefined' ? currentLang : (en() ? 'en' : 'si'), box = $('spmR'), rs = [];
+    try { var r = await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&format=json&language=' + encodeURIComponent(lang) + '&name=' + encodeURIComponent(v)); if (r.ok) rs = (await r.json()).results || []; } catch (e) {}
+    if (n !== qn || !ov.isConnected) return;
+    if (!rs.length) { box.innerHTML = '<div>' + es(tr('හමු නොවීය — සිතියම මත තට්ටු කරන්න.', 'Not found — tap on the map instead.')) + '</div>'; return; }
+    box.innerHTML = rs.map(function (x, i) { var seen = {}, sub = [x.admin2, x.admin1, x.country].filter(function (s) { if (!s || s === x.name || seen[s]) return false; seen[s] = 1; return true; }).join(', ');
+      return '<button type="button" data-i="' + i + '">' + es(x.name) + (sub ? '<br><small>' + es(sub) + '</small>' : '') + '</button>'; }).join('');
+    [].forEach.call(box.querySelectorAll('button'), function (b) { b.onclick = function () { var x = rs[+b.getAttribute('data-i')]; box.innerHTML = ''; ring(0, 0, 0); put(x.latitude, x.longitude, 15);
+      info(tr('ඔබ සිටින නිවැරදි තැන තට්ටු කර ලකුණ මාරු කරන්න.', 'Now tap your exact place to move the pin.')); }; });
+  }
+  $('spmOk').onclick = function () { if (!cur) return; var c = cur; close(); pickSave(c[0], c[1]); };
+}
+function pickSave(la, lo) {
+  la = Math.round(la * 1e5) / 1e5; lo = Math.round(lo * 1e5) / 1e5;
+  setGlobals(la, lo); LS.setItem('userLat', la); LS.setItem('userLng', lo); LS.setItem('userLocAcc', 30); LS.setItem('userLocPicked', '1');
+  LS.removeItem('userLocName'); LS.removeItem('userLocManual'); LS.removeItem('userLocCands');
+  if (P) { P.tmp = false; P.rv = true; } showName();
+  if (typeof updateSunTimes === 'function') { try { updateSunTimes(); } catch (e) {} } if (P && P.open) { setStat(); refresh(); } revName();
+  if (W.BEReminders) W.BEReminders.sync();   // නව ස්ථානයට සිහි කැඳවීම් නැවත ගණනය
+}
+W.openLocationMap = openMap;
 function twa() { return (doc.referrer || '').indexOf('android-app://') === 0; }
 function inApp() { if (typeof isNativeApp === 'function' && isNativeApp()) return false; return /FBAN|FBAV|Instagram|Viber|Line\/|; wv\)/i.test(navigator.userAgent || ''); }
 function once(opts, lim) { return new Promise(function (ok, no) { var done = false, t = setTimeout(function () { if (!done) { done = true; no({ code: 3 }); } }, lim);
   navigator.geolocation.getCurrentPosition(function (p) { if (!done) { done = true; clearTimeout(t); ok(p); } }, function (e) { if (!done) { done = true; clearTimeout(t); no(e); } }, opts); }); }
 function locErr(err) {
   var c = err && err.code, saved = !!(LS.getItem('userLat') && LS.getItem('userLng')), m;
+  if (desk() && !winOS()) {   // macOS ඇප් එක
+    m = c === 1 ? tr('ස්ථාන අවසරය නැත. System Settings → Privacy & Security → Location Services හි මෙම ඇප් එකට ON කර නැවත උත්සාහ කරන්න — නැතිනම් සිතියමෙන් ඔබේ ස්ථානය තෝරන්න.', 'Location access is off. Turn it ON for this app in System Settings → Privacy & Security → Location Services, then try again — or pick your place on the map.')
+      : tr('පරිගණකයට ස්ථානය සොයාගත නොහැකි විය (Wi-Fi ON කර නැවත උත්සාහ කළ හැක). වඩාත් නිවැරදි ක්‍රමය: සිතියමෙන් ඔබේ ස්ථානය තෝරන්න.', 'The computer could not find your location (turning Wi-Fi on may help). The most accurate way: pick your place on the map.');
+    if (saved) m += tr('\nපෙර සුරැකි ස්ථානය තවමත් භාවිතා වේ.', '\nThe last saved location is still being used.');
+    setStat(m, true); return;
+  }
+  if (desk()) {   // Windows ඇප් එක (Tauri / WebView2): ස්ථානය එන්නේ Windows Location Service එකෙන්
+    m = c === 1 ? tr('Windows ස්ථාන අවසරය නැත. පහත "Windows ස්ථාන සැකසුම්" → "Location services" සහ "Let desktop apps access your location" ON කර නැවත උත්සාහ කරන්න — නැතිනම් සිතියමෙන් ඔබේ ස්ථානය තෝරන්න.', 'Windows location access is off. Open "Windows location settings" below, turn ON "Location services" and "Let desktop apps access your location", then try again — or pick your place on the map.')
+      : tr('Windows හට ස්ථානය සොයාගත නොහැකි විය (පරිගණකවල GPS නැත; Wi-Fi ON කර නැවත උත්සාහ කළ හැක). වඩාත් නිවැරදි ක්‍රමය: සිතියමෙන් ඔබේ ස්ථානය තෝරන්න.', 'Windows could not find your location (computers have no GPS; turning Wi-Fi on may help). The most accurate way: pick your place on the map.');
+    if (saved) m += tr('\nපෙර සුරැකි ස්ථානය තවමත් භාවිතා වේ.', '\nThe last saved location is still being used.');
+    setStat(m, true); return;
+  }
   if (c === 1) { m = tr('අවසර නැත. Browser / දුරකථන Settings වල මෙම අඩවියට (හෝ app එකට) Location අවසරය "Allow" කර නැවත උත්සාහ කරන්න.', 'Permission denied. Allow Location for this site/app in browser or phone settings, then try again.');
     if (twa()) m += tr('\n(Android Settings → Apps → මෙම app / Chrome → Permissions → Location)', '\n(Android Settings → Apps → this app / Chrome → Permissions → Location)'); }
   else if (c === 2) m = tr('ස්ථානය ලබාගත නොහැක. දුරකථනයේ Location (GPS) ON කර, Wi-Fi/Mobile data සමග, හැකිනම් විවෘත ස්ථානයක සිට නැවත උත්සාහ කරන්න.', 'Location unavailable. Turn ON device Location, keep Wi-Fi/mobile data on, and try again (preferably outdoors).');
@@ -240,20 +367,21 @@ function locErr(err) {
   else m = tr('ස්ථානය ලබා ගැනීමට නොහැකි විය.', 'Unable to retrieve location.');
   if (inApp()) m += tr('\n(මෙය app එකක් ඇතුළත browser එකක් විය හැක — Chrome / Safari වලින් විවෘත කරන්න.)', '\n(This looks like an in-app browser — please open the page in Chrome / Safari.)');
   if (saved) m += tr('\nපෙර සුරැකි ස්ථානය තවමත් භාවිතා වේ.', '\nThe last saved location is still being used.');
-  setStat(m);
+  setStat(m, true);
 }
 async function revName() { // BigDataCloud first (as location.js), OpenStreetMap as a fallback
   var l = loc(); if (!l.ok || !navigator.onLine || LS.getItem('userLocManual') === '1') return;   // අතින් දැමූ නම ආරක්ෂා කරයි
   var lang = typeof currentLang !== 'undefined' ? currentLang : (en() ? 'en' : 'si');
   async function tryGet(url) { var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 7000); try { var r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(t); } }
   // නගරයේ නම සඳහා පමණි: ඛණ්ඩාංක දශමස්ථාන 2කට (කි.මී. 1ක් පමණ) වට කර යවයි — නිවැරදි ස්ථානය ඇප් එකෙන් පිටතට නොයයි
-  function q(v) { return Math.round(v * 100) / 100; }
+  var pick = desk() && LS.getItem('userLocPicked') === '1';   // සිතියමෙන් තේරූ ස්ථානය: මධ්‍ය ලක්ෂ්‍යය පමණි, දශමස්ථාන 3 (මීටර් 100ක් පමණ)
+  function q(v) { return pick ? Math.round(v * 1000) / 1000 : Math.round(v * 100) / 100; }
   /* මායිම් පරීක්ෂාව: ස්ථානය "වෙනස් විය හැකි" කවය (accuracy) මත තවත් ලක්ෂ්‍ය 4ක (උ/ද/නැ/බ) නම් ද බලයි.
      සියල්ලෙම එකම නගරය / දිස්ත්‍රික්කය නම් → එය නිසැකයි. වෙනස් නම් → "X අවට" පමණක්, දිස්ත්‍රික්කය නොපෙන්වයි,
      ✏️ එබූ විට ඒ විකල්ප නම් තෝරා ගැනීමට පෙන්වයි. */
   var acc = parseFloat(LS.getItem('userLocAcc')), r = Math.min(Math.max(acc > 0 ? acc : 2000, 800), 3000);
   var dLa = r / 111320, dLo = r / (111320 * Math.cos(l.lat * D)), seen = {}, pts = [];
-  [[0, 0], [dLa, 0], [-dLa, 0], [0, dLo], [0, -dLo]].forEach(function (o) { var a = q(l.lat + o[0]), b = q(l.lng + o[1]), k = a + ',' + b; if (!seen[k]) { seen[k] = 1; pts.push([a, b]); } });
+  (pick ? [[0, 0]] : [[0, 0], [dLa, 0], [-dLa, 0], [0, dLo], [0, -dLo]]).forEach(function (o) { var a = q(l.lat + o[0]), b = q(l.lng + o[1]), k = a + ',' + b; if (!seen[k]) { seen[k] = 1; pts.push([a, b]); } });
   function one(pt) {
     return tryGet('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + pt[0] + '&longitude=' + pt[1] + '&localityLanguage=' + lang).then(function (j) {
       var ad = ((j.localityInfo || {}).administrative || []).filter(function (x) { return x && x.adminLevel === 5; }), dd = ad.filter(function (x) { return /district|දිස්ත්/i.test((x.description || '') + ' ' + (x.name || '')); });
@@ -285,9 +413,14 @@ async function fetchLoc() {
   try {
     try { if (navigator.permissions && navigator.permissions.query) { var pm = await navigator.permissions.query({ name: 'geolocation' }); if (pm.state === 'denied') { locErr({ code: 1 }); return; } } } catch (e) {}
     var pos;
-    try { pos = await once({ enableHighAccuracy: false, timeout: 8000, maximumAge: 120000 }, 33000); }   // පැරණි (මිනිත්තු 10ක්) ස්ථානය වෙනුවට මිනිත්තු 2ක් ඇතුළත එකක් පමණි
+    try { pos = await once({ enableHighAccuracy: desk(), timeout: desk() ? 15000 : 8000, maximumAge: 120000 }, 33000); }   // පැරණි (මිනිත්තු 10ක්) ස්ථානය වෙනුවට මිනිත්තු 2ක් ඇතුළත එකක් පමණි
     catch (e1) { if (e1 && e1.code === 1) throw e1; setStat(tr('GPS මගින් සොයමින් පවතී (තත්පර 30ක් පමණ ගත විය හැක)...', 'Trying GPS (may take up to 30 seconds)...')); pos = await once({ enableHighAccuracy: !(typeof isNativeApp === 'function' && isNativeApp()),   /* Android ඇප් එක ආසන්න ස්ථානය පමණක් ඉල්ලයි → GPS නොඉල්ලයි */ timeout: 30000, maximumAge: 0 }, 55000); }
     var la = pos.coords.latitude, lo = pos.coords.longitude, oLa = parseFloat(LS.getItem('userLat')), oLo = parseFloat(LS.getItem('userLng'));
+    // සිතියමෙන් තේරූ ස්ථානය: අලුත් (ආසන්න) ස්ථානය එයට ළඟ නම් → සිතියමේ ස්ථානයම තබා ගනී (එය වඩා නිවැරදියි)
+    if (desk() && LS.getItem('userLocPicked') === '1' && isFinite(oLa) && isFinite(oLo) && km(oLa, oLo, la, lo) < Math.max(3, (pos.coords.accuracy || 0) / 1000 * 1.5)) {
+      setStat(tr('සිතියමෙන් තේරූ (වඩා නිවැරදි) ස්ථානය තවමත් භාවිතා වේ.', 'Your map-picked (more accurate) location is still being used.')); setTimeout(function () { if (!busy) setStat(); }, 4000); return;
+    }
+    LS.removeItem('userLocPicked');
     // අතින් නිවැරදි කළ නම: කි.මී. 3කට වඩා ඈතට ගියොත් පමණක් ඉවත් කර නැවත ස්වයංක්‍රීයව සොයයි
     var keep = LS.getItem('userLocManual') === '1' && isFinite(oLa) && isFinite(oLo) && km(oLa, oLo, la, lo) < 3;
     setGlobals(la, lo); LS.setItem('userLat', la); LS.setItem('userLng', lo); LS.setItem('userLocAcc', Math.round(pos.coords.accuracy || 0));

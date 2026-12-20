@@ -28,10 +28,12 @@ async fn save_file(app: tauri::AppHandle, name: String, data: String) -> Result<
     }
 }
 
-/// බාහිර සබැඳි (https / mailto) පරිගණකයේ පෙරනිමි browser / email ඇප් එකේ විවෘත කරයි.
+/// බාහිර සබැඳි (https / mailto / Windows ස්ථාන සැකසුම්) පරිගණකයේ පෙරනිමි browser / email ඇප් එකේ විවෘත කරයි.
 #[tauri::command]
 fn open_url(app: tauri::AppHandle, url: String) -> Result<(), String> {
-    let ok = url.starts_with("https://") || url.starts_with("http://") || url.starts_with("mailto:");
+    // ms-settings:privacy-location → Windows "Location" සැකසුම් පිටුව (sunpage.js → winSettings)
+    let ok = url.starts_with("https://") || url.starts_with("http://") || url.starts_with("mailto:")
+        || url == "ms-settings:privacy-location";
     if !ok {
         return Err("blocked".into());
     }
