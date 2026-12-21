@@ -83,21 +83,21 @@ const OPTIONAL_FILES = {
   '/vinaya.js': '22134cd3fa',
   '/dawn-noon.html': 'd6489508b6',
   '/html2canvas.min.js': 'e87e550794',
-  '/guide.js': '4b9ee6b328'
+  '/guide.js': '4c84678531'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
 // update එකේදී: hash එක නොවෙනස් නම් පිටපත් කරයි; වෙනස් නම් (එය භාවිත කළ අයට පමණක්) අලුතින් ගනී.
 const LAZY_FILES = {
   '/pali-script.js': '6f33d6f815',
-  '/lang/hi.js': 'be107c9dac',
-  '/lang/my.js': '61f4ba1897',
-  '/lang/th.js': '30e3e72326',
+  '/lang/hi.js': '176392e3f3',
+  '/lang/my.js': '660d930793',
+  '/lang/th.js': '521f1864e1',
   '/lang/hi-calc.js': '39cf96b451',
   '/lang/my-calc.js': '28da8427e6',
   '/lang/th-calc.js': '7e3a144cbc',
   '/lang/zh-calc.js': '72607c06a9',
-  '/lang/zh.js': '17a0ab50e3',
+  '/lang/zh.js': 'c70c047ae2',
   '/fonts/AbhayaUni-Variable.woff2': '07a454c27a',
   '/fonts/OFL.txt': '72c71eb683',
   '/fonts/NotoSansDevanagari.woff2': 'dbec927017',
@@ -112,7 +112,7 @@ const LAZY_FILES = {
   '/fonts/AbhayaLibre-Regular.woff2': '5022b0b4d0',
   '/fonts/AbhayaLibre-SemiBold.woff2': '720e121809',
   '/lang/vi-calc.js': '940144ed00',
-  '/lang/vi.js': 'cca36739ff'
+  '/lang/vi.js': '880e1ca6e7'
 };
 
 // ------------------------------------------------------------
