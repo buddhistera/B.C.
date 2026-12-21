@@ -21,19 +21,19 @@ const RESET = 1;
 
 // අනිවාර්ය ගොනු — එකක් හෝ නොලැබුණොත් update එක අත්හැර පැරණි අනුවාදයම දිගටම ක්‍රියා කරයි
 const CORE_FILES = {
-  '/': '2ed6b2582f',                              // index.html
+  '/': '7f3e237e53',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '3f6135b9bd',
-  '/theme.css': '65cbde84a6',
+  '/theme.css': '52d83c616d',
   '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
   '/script.js': 'a6730dbc85',
   '/calculation.js': '8d27a903c8',
-  '/info.js': '58873d2484',
+  '/info.js': '25f80b7e73',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
-  '/sunpage.js': '728344c375',
+  '/sunpage.js': 'b41fd12811',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': '23f95b49c6'
 };
@@ -82,21 +82,22 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-zh.js': '846db58d58',
   '/vinaya.js': '22134cd3fa',
   '/dawn-noon.html': 'd6489508b6',
-  '/html2canvas.min.js': 'e87e550794'
+  '/html2canvas.min.js': 'e87e550794',
+  '/guide.js': '4c84678531'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
 // update එකේදී: hash එක නොවෙනස් නම් පිටපත් කරයි; වෙනස් නම් (එය භාවිත කළ අයට පමණක්) අලුතින් ගනී.
 const LAZY_FILES = {
   '/pali-script.js': '6f33d6f815',
-  '/lang/hi.js': 'be107c9dac',
-  '/lang/my.js': '61f4ba1897',
-  '/lang/th.js': '30e3e72326',
+  '/lang/hi.js': '176392e3f3',
+  '/lang/my.js': '660d930793',
+  '/lang/th.js': '521f1864e1',
   '/lang/hi-calc.js': '39cf96b451',
   '/lang/my-calc.js': '28da8427e6',
   '/lang/th-calc.js': '7e3a144cbc',
   '/lang/zh-calc.js': '72607c06a9',
-  '/lang/zh.js': '17a0ab50e3',
+  '/lang/zh.js': 'c70c047ae2',
   '/fonts/AbhayaUni-Variable.woff2': '07a454c27a',
   '/fonts/OFL.txt': '72c71eb683',
   '/fonts/NotoSansDevanagari.woff2': 'dbec927017',
@@ -111,7 +112,7 @@ const LAZY_FILES = {
   '/fonts/AbhayaLibre-Regular.woff2': '5022b0b4d0',
   '/fonts/AbhayaLibre-SemiBold.woff2': '720e121809',
   '/lang/vi-calc.js': '940144ed00',
-  '/lang/vi.js': 'cca36739ff'
+  '/lang/vi.js': '880e1ca6e7'
 };
 
 // ------------------------------------------------------------
