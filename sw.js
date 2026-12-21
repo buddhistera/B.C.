@@ -30,7 +30,7 @@ const CORE_FILES = {
   '/mm-poya.js': 'f67d310aa6',
   '/script.js': 'a6730dbc85',
   '/calculation.js': '8d27a903c8',
-  '/info.js': '63bb3c4f18',
+  '/info.js': '25f80b7e73',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
   '/sunpage.js': 'b41fd12811',
@@ -83,7 +83,7 @@ const OPTIONAL_FILES = {
   '/vinaya.js': '22134cd3fa',
   '/dawn-noon.html': 'd6489508b6',
   '/html2canvas.min.js': 'e87e550794',
-  '/guide.js': 'b569b9b38c'
+  '/guide.js': '4b9ee6b328'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.
