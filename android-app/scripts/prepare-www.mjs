@@ -10,8 +10,8 @@ const out = process.argv[2] ? resolve(process.argv[2]) : resolve(here, '..', 'ww
 const SKIP = new Set(['.git', '.github', 'android-app', 'desktop-app', 'node_modules', '.well-known', 'README.md', 'sitemap.xml',
   'vercel.json', '.vercelignore', '.nojekyll', '.gitignore', 'sw.js', 'CLAUDE.md', 'build.log', 'app-version.json']);
 
-// leaflet/ (සිතියම, sunpage.js → openMap) පරිගණක ඇප් එකට පමණි (desktop-app → "prepare-www www"); Android ඇප් එකට ඇතුළත් නොකරයි
-if (!process.argv[2]) SKIP.add('leaflet');
+// lib/leaflet/ (සිතියම, sunpage.js → openMap) පරිගණක ඇප් එකට පමණි (desktop-app → "prepare-www www"); Android ඇප් එකට ඇතුළත් නොකරයි
+const ANDROID = !process.argv[2];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -21,5 +21,6 @@ for (const name of readdirSync(root)) {
   cpSync(join(root, name), join(out, name), { recursive: true });
   n++;
 }
+if (ANDROID) rmSync(join(out, 'lib', 'leaflet'), { recursive: true, force: true });   // lib/leaflet → පරිගණක ඇප් එකට පමණි
 if (!existsSync(join(out, 'index.html'))) throw new Error('index.html not found in ' + root);
 console.log(`www ready: ${n} items copied from ${root}`);

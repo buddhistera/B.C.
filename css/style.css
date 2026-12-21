@@ -1,16 +1,16 @@
 /* ---- අකුරු: ඇප් එක සමඟම ඇති ඒවා (fonts/) — Google Fonts / අන්තර්ජාලය අවශ්‍ය නැත.
    unicode-range නිසා එක් එක් ගොනුව බාගත / load වන්නේ එම අකුරු පිටුවේ ඇති විට පමණි. ---- */
 /* රාශි සලකුණු ♈–♓ (Noto Sans Symbols, OFL) */
-@font-face{font-family:'Noto Sans';src:url(fonts/NotoSans-Latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+0300-036F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Noto Serif';src:url(fonts/NotoSerif-Latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+0300-036F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Noto Sans Sinhala';src:url(fonts/NotoSansSinhala.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0D80-0DFF,U+111E1-111F4,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Serif Sinhala';src:url(fonts/NotoSerifSinhala.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0D80-0DFF,U+111E1-111F4,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Sans Devanagari';src:url(fonts/NotoSansDevanagari.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Serif Devanagari';src:url(fonts/NotoSerifDevanagari.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Sans Myanmar';src:url(fonts/NotoSansMyanmar.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Serif Myanmar';src:url(fonts/NotoSerifMyanmar.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Sans Thai';src:url(fonts/NotoSansThai.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
-@font-face{font-family:'Noto Serif Thai';src:url(fonts/NotoSerifThai.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Sans';src:url(../fonts/NotoSans-Latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+0300-036F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Serif';src:url(../fonts/NotoSerif-Latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+0300-036F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans Sinhala';src:url(../fonts/NotoSansSinhala.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0D80-0DFF,U+111E1-111F4,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Serif Sinhala';src:url(../fonts/NotoSerifSinhala.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0D80-0DFF,U+111E1-111F4,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Sans Devanagari';src:url(../fonts/NotoSansDevanagari.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Serif Devanagari';src:url(../fonts/NotoSerifDevanagari.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Sans Myanmar';src:url(../fonts/NotoSansMyanmar.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Serif Myanmar';src:url(../fonts/NotoSerifMyanmar.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Sans Thai';src:url(../fonts/NotoSansThai.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Serif Thai';src:url(../fonts/NotoSerifThai.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
 
 /* Buddhist Era — merged stylesheet (base + cream & gold theme). Assets in bg/ */
 :root {
@@ -1019,14 +1019,14 @@ body.dark-mode #miniMoonVisual.v3d{background:transparent;box-shadow:0 0 22px 5p
 body.dark-mode #ui-title.header{filter:drop-shadow(0 1px 0 #5a3a08) drop-shadow(0 0 10px rgba(255,200,90,.45))}
 
 /* ---------- MAIN PAGE ---------- */
-body:not(.dark-mode){background:var(--cr);background-image:linear-gradient(rgba(251,244,228,.9),rgba(251,244,228,.9)),url(bg/damask.webp);background-size:auto,380px auto;background-attachment:fixed;display:block}
+body:not(.dark-mode){background:var(--cr);background-image:linear-gradient(rgba(251,244,228,.9),rgba(251,244,228,.9)),url(../img/bg/damask.webp);background-size:auto,380px auto;background-attachment:fixed;display:block}
 body .app-container{max-width:768px;margin:0 auto;border-radius:0;background:transparent;background-image:none;box-shadow:none;border:0;padding:calc(10px + var(--safe-t)) 12px 6px}
 body.dark-mode .app-container{background:transparent;border:0;box-shadow:none}
 body.dark-mode .app-container::before{display:none}
 .hm-hero{position:relative;overflow:hidden;border-radius:28px;margin:0 0 14px;padding:16px 14px 14px;text-align:center;color:var(--br);isolation:isolate;
- background:linear-gradient(180deg,rgba(255,248,230,.7),rgba(246,230,196,.5)),url(bg/waves.webp) 30% 40%/cover;border:1px solid rgba(180,128,28,.45);
+ background:linear-gradient(180deg,rgba(255,248,230,.7),rgba(246,230,196,.5)),url(../img/bg/waves.webp) 30% 40%/cover;border:1px solid rgba(180,128,28,.45);
  box-shadow:0 14px 30px rgba(120,80,20,.2),inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 5px rgba(255,248,228,.5),inset 0 0 0 6px rgba(190,140,40,.35)}
-.hm-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(bg/gold-lines.svg) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(100,65,10,.3))}
+.hm-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(../img/bg/gold-lines.svg) center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(100,65,10,.3))}
 /* header පසුබිම = waves රූපය පමණයි — flowers ස්ථරය (.hm-orn) පෙන්වන්නේ නැත */
 .hm-orn{display:none!important}
 .hm-hero .header{background:none;border:0;box-shadow:none;border-radius:0;padding:14px 8px 6px;font-family:var(--ff-serif);font-size:2.1rem;font-weight:800;letter-spacing:.02em;position:relative;z-index:2}
@@ -1049,11 +1049,11 @@ body:not(.dark-mode) .label-text{color:#4a2d0a}
 .buddhist-calendar-row{padding:4px 0 12px}
 
 .pali-box{margin:0 0 14px;padding:24px 20px;border-radius:24px;position:relative;overflow:hidden;font-family:var(--ff-serif);min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column}
-body:not(.dark-mode) .pali-box{background:linear-gradient(rgba(255,246,228,.7),rgba(250,228,196,.5)),url(bg/pearl.webp) center/cover;color:#5a3410;border:1px solid #c8991f;box-shadow:0 8px 20px rgba(120,80,20,.18),inset 0 0 0 5px rgba(255,250,236,.65),inset 0 0 0 6px rgba(190,140,40,.4)}
-body.dark-mode .pali-box{background:linear-gradient(rgba(14,16,34,.84),rgba(14,16,34,.92)),url(bg/pearl.webp) center/cover;border:1px solid rgba(242,212,120,.4);color:#f2d478}
+body:not(.dark-mode) .pali-box{background:linear-gradient(rgba(255,246,228,.7),rgba(250,228,196,.5)),url(../img/bg/pearl.webp) center/cover;color:#5a3410;border:1px solid #c8991f;box-shadow:0 8px 20px rgba(120,80,20,.18),inset 0 0 0 5px rgba(255,250,236,.65),inset 0 0 0 6px rgba(190,140,40,.4)}
+body.dark-mode .pali-box{background:linear-gradient(rgba(14,16,34,.84),rgba(14,16,34,.92)),url(../img/bg/pearl.webp) center/cover;border:1px solid rgba(242,212,120,.4);color:#f2d478}
 
 /* main page – dark hero */
-body.dark-mode .hm-hero{color:#f5e6bf;background:linear-gradient(rgba(10,12,32,.88),rgba(14,16,40,.95)),url(bg/waves.webp) 30% 40%/cover;border-color:rgba(242,212,120,.4);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 5px rgba(8,10,28,.5),inset 0 0 0 6px rgba(242,212,120,.3)}
+body.dark-mode .hm-hero{color:#f5e6bf;background:linear-gradient(rgba(10,12,32,.88),rgba(14,16,40,.95)),url(../img/bg/waves.webp) 30% 40%/cover;border-color:rgba(242,212,120,.4);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 0 0 5px rgba(8,10,28,.5),inset 0 0 0 6px rgba(242,212,120,.3)}
 body.dark-mode .hm-hero .label,body.dark-mode .hm-hero #ui-label-date{color:#f2d478}
 body.dark-mode .custom-date-container{background:rgba(255,255,255,.07);border:1px solid rgba(242,212,120,.4)}
 body.dark-mode .poya-wrap{background:rgba(8,10,30,.6);border-color:rgba(242,212,120,.45);box-shadow:inset 0 0 12px rgba(242,212,120,.08)}
@@ -1072,8 +1072,8 @@ body.dark-mode .bn-item{color:#d9b55a}
 body.dark-mode .bn-item:hover,body.dark-mode .bn-item:active,body.dark-mode .bn-item.active{background:rgba(242,212,120,.16);color:#ffe28a}
 
 /* ---------- SUN PAGE (light mode) ---------- */
-body:not(.dark-mode) #spOverlay{background:linear-gradient(rgba(252,247,236,.9),rgba(252,247,236,.94)),url(bg/damask.webp) center top/360px auto,#fbf6ee}
-body:not(.dark-mode) #spOverlay .sp-hero{color:var(--br);border:1px solid rgba(180,128,28,.5);background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(bg/gold.webp) center/cover;box-shadow:0 12px 26px rgba(120,80,20,.22),inset 0 0 0 5px rgba(255,248,228,.5),inset 0 0 0 6px rgba(190,140,40,.35)}
+body:not(.dark-mode) #spOverlay{background:linear-gradient(rgba(252,247,236,.9),rgba(252,247,236,.94)),url(../img/bg/damask.webp) center top/360px auto,#fbf6ee}
+body:not(.dark-mode) #spOverlay .sp-hero{color:var(--br);border:1px solid rgba(180,128,28,.5);background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(../img/bg/gold.webp) center/cover;box-shadow:0 12px 26px rgba(120,80,20,.22),inset 0 0 0 5px rgba(255,248,228,.5),inset 0 0 0 6px rgba(190,140,40,.35)}
 body:not(.dark-mode) #spOverlay .sp-hero h1::after{background:linear-gradient(90deg,transparent,#8a5a10 28%,#fff0b0 50%,#8a5a10 72%,transparent)}
 body:not(.dark-mode) #spOverlay .sp-hero p{color:#4a2d0a;font-weight:600;text-shadow:0 1px 0 rgba(255,250,230,.6)}
 body:not(.dark-mode) #spOverlay .sp-back{color:#6b430c;background:rgba(255,248,228,.7);border-color:rgba(180,128,28,.5)}
@@ -1081,11 +1081,11 @@ body:not(.dark-mode) #spOverlay .sp-back{color:#6b430c;background:rgba(255,248,2
 /* ---------- CHANTING ---------- */
 body:not(.dark-mode) #chOverlay{--m950:#3a2306;--m900:#4e300a;--m800:#6b4410;--m700:#8a5a14;--m600:#a8741c;--m500:#c08a28;--m400:#d4a54a;--m300:#e3c27c;--m200:#efd9a4;--m100:#f6e8c6;--m50:#fbf3df;
  --bg:#fbf5e6;--card:#fffdf7;--elev:#fdf8ec;--subtle:#f5ebd2;--tint:#f1e4c4;--pali-bg:#fbf1d8;--tx:#2b1b08;--tx2:#4d3716;--muted:#8a7248;--bd:#e6d6ac;--bd2:#d4bd84;--sh:0 4px 14px rgba(120,80,20,.12);--shs:0 1px 4px rgba(120,80,20,.1);
- background:linear-gradient(rgba(251,245,230,.9),rgba(251,245,230,.92)),url(bg/swirl.webp) center top/620px auto,#fbf5e6}
-body:not(.dark-mode) #chOverlay .ch-hero{color:var(--br);background:linear-gradient(rgba(255,248,228,.45),rgba(250,236,200,.4)),url(bg/flowers.webp) center/cover;border-bottom:1px solid rgba(180,128,28,.4)}
+ background:linear-gradient(rgba(251,245,230,.9),rgba(251,245,230,.92)),url(../img/bg/swirl.webp) center top/620px auto,#fbf5e6}
+body:not(.dark-mode) #chOverlay .ch-hero{color:var(--br);background:linear-gradient(rgba(255,248,228,.45),rgba(250,236,200,.4)),url(../img/bg/flowers.webp) center/cover;border-bottom:1px solid rgba(180,128,28,.4)}
 body:not(.dark-mode) #chOverlay .ch-hero::after{background:linear-gradient(90deg,transparent,#b4801c,#ffe9a0,#b4801c,transparent)}
 body:not(.dark-mode) #chOverlay .ch-hero p{color:#4a2d0a;opacity:1;font-weight:600}
-body.dark-mode #chOverlay .ch-hero{background:radial-gradient(ellipse 85% 75% at 50% 24%,rgba(255,176,64,.2),rgba(80,40,10,.12) 55%,transparent 80%),linear-gradient(180deg,rgba(7,6,10,.86),rgba(12,10,16,.9) 70%,rgba(18,13,10,.92)),url(bg/flowers.webp) center/cover}
+body.dark-mode #chOverlay .ch-hero{background:radial-gradient(ellipse 85% 75% at 50% 24%,rgba(255,176,64,.2),rgba(80,40,10,.12) 55%,transparent 80%),linear-gradient(180deg,rgba(7,6,10,.86),rgba(12,10,16,.9) 70%,rgba(18,13,10,.92)),url(../img/bg/flowers.webp) center/cover}
 body.dark-mode #chOverlay .ch-hero::before{content:"";position:absolute;left:50%;top:6%;width:120%;height:90%;transform:translateX(-50%);z-index:0;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 26%,rgba(255,190,80,.42),rgba(255,140,40,.14) 45%,transparent 72%);animation:chFlick 3.2s ease-in-out infinite}
 @keyframes chFlick{0%,100%{opacity:.85}20%{opacity:1}35%{opacity:.78}55%{opacity:.98}75%{opacity:.84}}
 body.dark-mode #chOverlay .ch-hero h1{color:#ffe3a0;text-shadow:0 0 14px rgba(255,180,70,.6),0 2px 6px rgba(0,0,0,.8)}
@@ -1100,7 +1100,7 @@ body.dark-mode .hm-hero .header{background:none;border:0;box-shadow:none}
 body.dark-mode .hm-hero .poya-status{filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 8px rgba(210,220,240,.3))}
 
 /* uposatha hero (light) */
-body:not(.dark-mode) #upOverlay .up-hero{color:var(--br);border:1px solid rgba(180,128,28,.5);background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(bg/gold.webp) center/cover;box-shadow:0 12px 26px rgba(120,80,20,.22),inset 0 0 0 5px rgba(255,248,228,.5),inset 0 0 0 6px rgba(190,140,40,.35)}
+body:not(.dark-mode) #upOverlay .up-hero{color:var(--br);border:1px solid rgba(180,128,28,.5);background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(../img/bg/gold.webp) center/cover;box-shadow:0 12px 26px rgba(120,80,20,.22),inset 0 0 0 5px rgba(255,248,228,.5),inset 0 0 0 6px rgba(190,140,40,.35)}
 body:not(.dark-mode) #upOverlay .up-hero h1::after{background:linear-gradient(90deg,transparent,#8a5a10 28%,#fff0b0 50%,#8a5a10 72%,transparent)}
 
 /* landscape */
@@ -1124,7 +1124,7 @@ body:not(.dark-mode) #upOverlay .up-hero h1::after{background:linear-gradient(90
 
 /* ---------- WHEEL DATE PICKER: cream + gold, 3D drum ---------- */
 body .modal-wheel{background:rgba(58,38,12,.45)}
-body:not(.dark-mode) .wheel-picker-container{background:linear-gradient(rgba(255,250,236,.93),rgba(245,231,200,.95)),url(bg/damask.webp) center/300px auto;border:1px solid #c8991f;box-shadow:0 26px 54px rgba(60,35,5,.45),inset 0 0 0 5px rgba(255,249,232,.7),inset 0 0 0 6px rgba(190,140,40,.45)}
+body:not(.dark-mode) .wheel-picker-container{background:linear-gradient(rgba(255,250,236,.93),rgba(245,231,200,.95)),url(../img/bg/damask.webp) center/300px auto;border:1px solid #c8991f;box-shadow:0 26px 54px rgba(60,35,5,.45),inset 0 0 0 5px rgba(255,249,232,.7),inset 0 0 0 6px rgba(190,140,40,.45)}
 body:not(.dark-mode) .wheel-picker-close{background:linear-gradient(180deg,#fffaf0,#f1e1ba);color:#6b430c;border:1px solid #c8991f;box-shadow:0 4px 12px rgba(60,35,5,.35),inset 0 1px 0 #fff}
 .wheel-columns{border-radius:18px;padding:0 2px;gap:2px;box-sizing:border-box}
 .wheel-item{white-space:nowrap;transition:none;backface-visibility:hidden}
@@ -1151,7 +1151,7 @@ body.dark-mode .wheel-ok-btn{background:linear-gradient(180deg,#f2d478,#b8891c);
 
 /* ---------- DARK MODE: Sun & Uposatha headers = only the background image, darkened (no colour tints) ---------- */
 html body.dark-mode #spOverlay .sp-hero,
-html body.dark-mode #upOverlay .up-hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(bg/gold.webp) center/cover}
+html body.dark-mode #upOverlay .up-hero{background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(../img/bg/gold.webp) center/cover}
 
 /* ---------- Chanting header title: silver lettering (visible on the wheel / lamp in both themes) ---------- */
 html body.dark-mode #chOverlay .ch-hero h1,

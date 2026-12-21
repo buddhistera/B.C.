@@ -302,10 +302,10 @@
  "meaningToggle": true,
  "meaningInline": true,
  "meaningLangs": {
-  "hi": "satipatthana-meaning-hi.js",
-  "zh": "satipatthana-meaning-zh.js",
-  "my": "satipatthana-meaning-my.js",
-  "th": "satipatthana-meaning-th.js",
-  "vi": "satipatthana-meaning-vi.js"
+  "hi": "data/satipatthana-meaning-hi.js",
+  "zh": "data/satipatthana-meaning-zh.js",
+  "my": "data/satipatthana-meaning-my.js",
+  "th": "data/satipatthana-meaning-th.js",
+  "vi": "data/satipatthana-meaning-vi.js"
  }
 };

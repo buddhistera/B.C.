@@ -4,7 +4,7 @@
 #  ---------------------------------------------------------------------
 #  එක් එක් තේමාවේ මූලික වර්ණ කිහිපය (SPEC) පමණක් වෙනස් කර මෙය ධාවනය කරන්න;
 #  අනෙක් සියලු වර්ණ (ලා / තද ස්වර, රාමු, පෙළ, පිටු මොඩියුල විචල්‍ය) ස්වයංක්‍රීයව ගණනය වේ.
-#  ප්‍රතිදානය: theme.css (repo මුලේ). පිටු රීති (RULES) මෙම ගොනුවේ පහළින් ඇත.
+#  ප්‍රතිදානය: css/theme.css. පිටු රීති (RULES) මෙම ගොනුවේ පහළින් ඇත.
 # =====================================================================
 import os
 
@@ -244,5 +244,5 @@ for id, p in SPEC.items():
 
 RULES = open(os.path.join(os.path.dirname(__file__), 'theme-rules.css'), encoding='utf-8').read()
 out.append(RULES)
-open(os.path.join(ROOT, 'theme.css'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+open(os.path.join(ROOT, 'css', 'theme.css'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('theme.css written (%d themes)' % len(SPEC))

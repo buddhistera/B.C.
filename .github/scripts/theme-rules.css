@@ -5,17 +5,17 @@
 
 /* ================= ප්‍රධාන පිටුව ================= */
 html[data-theme] body:not(.dark-mode){background-color:var(--t-bg);
- background-image:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/damask.webp);
+ background-image:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/damask.webp);
  background-size:auto,auto,380px auto;background-blend-mode:normal,var(--t-blend),normal;background-attachment:fixed}
 html[data-theme] body.dark-mode::before{background:var(--t-dbg);background-size:400% 400%}
 html[data-theme] body.dark-mode{background-color:var(--t-bg)}
 
 html[data-theme] body .hm-hero{color:var(--t-hero-tx);
- background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/waves.webp) 30% 40%/cover;
+ background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/waves.webp) 30% 40%/cover;
  background-blend-mode:normal,var(--t-blend),normal;border-color:var(--t-hero-bd);
  box-shadow:0 14px 30px var(--t-sh),inset 0 1px 0 var(--t-hero-hl,rgba(255,255,255,.8)),inset 0 0 0 5px var(--t-hero-in),inset 0 0 0 6px var(--t-hero-ring)}
 html[data-theme]:not([data-theme="cream"]):not([data-theme="midnight"]) body .hm-hero::after{background:var(--t-frame);filter:none;
- -webkit-mask:url(bg/gold-lines.svg) center/100% 100% no-repeat;mask:url(bg/gold-lines.svg) center/100% 100% no-repeat}
+ -webkit-mask:url(../img/bg/gold-lines.svg) center/100% 100% no-repeat;mask:url(../img/bg/gold-lines.svg) center/100% 100% no-repeat}
 html[data-theme] body .hm-hero .header::after{background:linear-gradient(90deg,transparent,var(--t-ln1) 25%,var(--t-ln2) 50%,var(--t-ln1) 75%,transparent)}
 html[data-theme] body .hm-hero .label,html[data-theme] body .hm-hero #ui-label-date,html[data-theme] body .hm-hero .tithi-astro-date{color:var(--t-hero-lb)}
 html[data-theme] body .custom-date-container,html[data-theme] body.dark-mode .custom-date-container{background:var(--t-in-bg)!important;border:1px solid var(--t-in-bd)!important}
@@ -44,11 +44,11 @@ html[data-theme] body.dark-mode .panel-header{color:var(--t-ac);border-bottom-co
 html[data-theme] body.dark-mode .val-text,html[data-theme] body.dark-mode .label-text{color:var(--t-tx)}
 
 /* පාළි පෙට්ටිය */
-html[data-theme] body:not(.dark-mode) .pali-box{background:linear-gradient(180deg,var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/pearl.webp) center/cover;
+html[data-theme] body:not(.dark-mode) .pali-box{background:linear-gradient(180deg,var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/pearl.webp) center/cover;
  background-blend-mode:normal,var(--t-blend),normal;color:var(--t-tx2);border:1px solid var(--t-bd2);box-shadow:0 8px 20px var(--t-sh2),inset 0 0 0 5px rgba(255,255,255,.55),inset 0 0 0 6px var(--t-bd)}
-html[data-theme="cream"] body:not(.dark-mode) .pali-box{background:linear-gradient(rgba(255,246,228,.7),rgba(250,228,196,.5)),url(bg/pearl.webp) center/cover;color:#5a3410;border-color:#c8991f}
-html[data-theme] body.dark-mode .pali-box{background:linear-gradient(var(--t-cardB),var(--t-cardB)),url(bg/pearl.webp) center/cover;border:1px solid var(--t-bd2);color:var(--t-ac2)}
-html[data-theme="midnight"] body.dark-mode .pali-box{background:linear-gradient(rgba(14,16,34,.84),rgba(14,16,34,.92)),url(bg/pearl.webp) center/cover;color:#f2d478}
+html[data-theme="cream"] body:not(.dark-mode) .pali-box{background:linear-gradient(rgba(255,246,228,.7),rgba(250,228,196,.5)),url(../img/bg/pearl.webp) center/cover;color:#5a3410;border-color:#c8991f}
+html[data-theme] body.dark-mode .pali-box{background:linear-gradient(var(--t-cardB),var(--t-cardB)),url(../img/bg/pearl.webp) center/cover;border:1px solid var(--t-bd2);color:var(--t-ac2)}
+html[data-theme="midnight"] body.dark-mode .pali-box{background:linear-gradient(rgba(14,16,34,.84),rgba(14,16,34,.92)),url(../img/bg/pearl.webp) center/cover;color:#f2d478}
 
 /* පහළ මෙනු තීරුව */
 html[data-theme] body .bottom-nav,html[data-theme] body.dark-mode .bottom-nav{background:var(--t-nav)}
@@ -59,7 +59,7 @@ html[data-theme] body.dark-mode .bn-item:hover,html[data-theme] body.dark-mode .
 
 /* දින තේරීමේ රෝදය */
 html[data-theme] body .modal-wheel{background:var(--t-scrim)}
-html[data-theme] body:not(.dark-mode) .wheel-picker-container{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/damask.webp) center/300px auto;
+html[data-theme] body:not(.dark-mode) .wheel-picker-container{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/damask.webp) center/300px auto;
  background-blend-mode:normal,var(--t-blend),normal;border:1px solid var(--t-bd2);box-shadow:0 26px 54px var(--t-sh),inset 0 0 0 5px rgba(255,255,255,.6),inset 0 0 0 6px var(--t-bd)}
 html[data-theme] body.dark-mode .wheel-picker-container{background:linear-gradient(var(--t-card),var(--t-bg));border:1px solid var(--t-bd2)}
 html[data-theme] body .wheel-picker-close,html[data-theme] body.dark-mode .wheel-picker-close{background:var(--t-card);color:var(--t-ac);border:1px solid var(--t-bd2)}
@@ -77,16 +77,26 @@ html[data-theme] body #langPick .lp-opt.on{background:var(--t-btn);color:var(--t
 /* ================= සූර්ය / චන්ද්‍ර පිටුව (sunpage.js) සහ උපෝසථ පිටුව (uposatha.js) ================= */
 html[data-theme] body #spOverlay,html[data-theme] body #upOverlay{--cd:var(--t-card);--bd:var(--t-bd);--tx:var(--t-tx);--mu:var(--t-mu);--bg2:var(--t-tint);--ac:var(--t-ac);--tl:var(--t-subtle);--sh:0 6px 22px var(--t-sh2)}
 html[data-theme] body #upOverlay{--cd:var(--t-card)}
-html[data-theme] body:not(.dark-mode) #spOverlay,html[data-theme] body:not(.dark-mode) #upOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/damask.webp) center top/360px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
+html[data-theme] body:not(.dark-mode) #spOverlay,html[data-theme] body:not(.dark-mode) #upOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/damask.webp) center top/360px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
 html[data-theme] body.dark-mode #spOverlay,html[data-theme] body.dark-mode #upOverlay{--cd:var(--t-cardA);--bd:var(--t-bd);--bg2:var(--t-acs);--tl:rgba(255,255,255,.05);--sh:0 8px 28px rgba(0,0,0,.45);background:var(--t-rbg)}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-hero,html[data-theme] body:not(.dark-mode) #upOverlay .up-hero{color:var(--t-hero-tx);border:1px solid var(--t-hero-bd);
- background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/gold.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal;
+ background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/gold.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal;
  box-shadow:0 12px 26px var(--t-sh),inset 0 0 0 5px var(--t-hero-in),inset 0 0 0 6px var(--t-hero-ring)}
-html[data-theme="cream"] body:not(.dark-mode) #spOverlay .sp-hero,html[data-theme="cream"] body:not(.dark-mode) #upOverlay .up-hero{background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(bg/gold.webp) center/cover}
-html[data-theme] body.dark-mode #spOverlay .sp-hero,html[data-theme] body.dark-mode #upOverlay .up-hero{background:var(--t-dhero),url(bg/gold.webp) center/cover}
+html[data-theme="cream"] body:not(.dark-mode) #spOverlay .sp-hero,html[data-theme="cream"] body:not(.dark-mode) #upOverlay .up-hero{background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(../img/bg/gold.webp) center/cover}
+html[data-theme] body.dark-mode #spOverlay .sp-hero,html[data-theme] body.dark-mode #upOverlay .up-hero{background:var(--t-dhero),url(../img/bg/gold.webp) center/cover}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-hero h1::after,html[data-theme] body:not(.dark-mode) #upOverlay .up-hero h1::after{background:linear-gradient(90deg,transparent,var(--t-ln1) 28%,var(--t-ln2) 50%,var(--t-ln1) 72%,transparent)}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-hero p,html[data-theme] body:not(.dark-mode) #upOverlay .up-hero p{color:var(--t-hero-tx)}
 html[data-theme] body:not(.dark-mode) #spOverlay .sp-back,html[data-theme] body:not(.dark-mode) #upOverlay .up-back{color:var(--t-hero-tx);background:var(--t-hero-in);border-color:var(--t-hero-bd)}
+/* කාල / වස් ගණනයන් (vinaya.js — #vnOverlay): අරුණ පිටුව මෙන් තේමාවේ වර්ණ, පසුබිම සහ hero */
+html[data-theme] body #vnOverlay{--vbg:var(--t-bg);--vcard:var(--t-card);--vc2:var(--t-elev);--vtx:var(--t-tx);--vtx2:var(--t-tx2);--vmu:var(--t-mu);--vbd:var(--t-bd);--vrobe:var(--t-ac);--vsaf:var(--t-ac);--vgold:var(--t-ln1);--vgold2:var(--t-ln2);--vmar:var(--t-ac2);--vsh:0 6px 22px var(--t-sh2);--vbtn:var(--t-btn);--vbtx:var(--t-btn-tx);--vhtx:var(--t-hero-tx);--vhbd:var(--t-hero-bd);--vhin:var(--t-hero-in);--vwheel:var(--t-ln1)}
+html[data-theme] body:not(.dark-mode) #vnOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/damask.webp) center top/360px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
+html[data-theme] body.dark-mode #vnOverlay{--vcard:var(--t-cardA);--vc2:rgba(255,255,255,.05);--vmar:var(--t-ac);--vsh:0 8px 28px rgba(0,0,0,.45);background:var(--t-rbg)}
+html[data-theme] body #vnOverlay .vn-hero::before{display:none}
+html[data-theme] body:not(.dark-mode) #vnOverlay .vn-hero{border:1px solid var(--t-hero-bd);background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/gold.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal;box-shadow:0 12px 26px var(--t-sh),inset 0 0 0 5px var(--t-hero-in),inset 0 0 0 6px var(--t-hero-ring)}
+html[data-theme="cream"] body:not(.dark-mode) #vnOverlay .vn-hero{background:linear-gradient(rgba(255,248,228,.5),rgba(255,240,205,.36)),url(../img/bg/gold.webp) center/cover}
+html[data-theme] body.dark-mode #vnOverlay .vn-hero{border:1px solid var(--t-bd);background:var(--t-dhero),url(../img/bg/gold.webp) center/cover}
+html[data-theme] body.dark-mode #vnOverlay .vn-hero h1{color:var(--t-ac)}
+html[data-theme] body:not(.dark-mode) #vnOverlay .vn-hero h1{text-shadow:none}
 
 /* ================= සජ්ඣායනා පිටුව (chanting.js) ================= */
 html[data-theme] body #chOverlay{--m50:var(--s50);--m100:var(--s100);--m200:var(--s200);--m300:var(--s300);--m400:var(--s400);--m500:var(--s500);--m600:var(--s600);--m700:var(--s700);--m800:var(--s800);--m900:var(--s900);--m950:var(--s950);
@@ -96,17 +106,17 @@ html[data-theme] body #chOverlay{--m50:var(--s50);--m100:var(--s100);--m200:var(
 html[data-theme] body.dark-mode #chOverlay{--bg:var(--t-bg);--card:var(--t-card);--elev:var(--t-elev);--subtle:var(--t-subtle);--tint:var(--t-tint);--pali-bg:var(--t-pali);
  --tx:var(--t-tx);--tx2:var(--t-tx2);--muted:var(--t-mu);--bd:var(--t-bds);--bd2:var(--t-bds2);--sh:0 4px 14px rgba(0,0,0,.5);--shs:0 1px 4px rgba(0,0,0,.45);
  --g700:var(--q700);--g600:var(--q600);--g500:var(--q500);--g400:var(--q400);--m700:var(--k700);--m600:var(--k600);--m500:var(--k500);--m800:var(--k800);--m900:var(--k900)}
-html[data-theme] body:not(.dark-mode) #chOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/swirl.webp) center top/620px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
+html[data-theme] body:not(.dark-mode) #chOverlay{background:linear-gradient(var(--t-page-wash),var(--t-page-wash)),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/swirl.webp) center top/620px auto,var(--t-bg);background-blend-mode:normal,var(--t-blend),normal,normal}
 html[data-theme] body.dark-mode #chOverlay{background:var(--t-bg)}
 /* කළු තේමාව: සජ්ඣායනා පෙළ සුදු පැහැයෙන් (ඉස්මතු වර්ණය බොත්තම් / රාමුවලට පමණයි) */
 html[data-theme="charcoal"] body.dark-mode #chOverlay{--m200:#ffffff;--tx:#ffffff;--tx2:#f2f2f2;--muted:#cfcfcf}
 html[data-theme="charcoal"] body.dark-mode #chOverlay :is(.ch-pali,.pm-pali,.ch-nm,.ch-namo-pali,.ch-namo-t,.ch-head h2,.pm-sub,.pm-vh b,.pm-cat span,.ch-mean,.pm-meaning,.ch-pk-t){color:#fff}
 html[data-theme] body:not(.dark-mode) #chOverlay .ch-hero{color:var(--t-hero-tx);border-bottom:1px solid var(--t-hero-bd);
- background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(bg/flowers.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal}
-html[data-theme="cream"] body:not(.dark-mode) #chOverlay .ch-hero{background:linear-gradient(rgba(255,248,228,.45),rgba(250,236,200,.4)),url(bg/flowers.webp) center/cover}
+ background:var(--t-hero-wash),linear-gradient(var(--t-tintc),var(--t-tintc)),url(../img/bg/flowers.webp) center/cover;background-blend-mode:normal,var(--t-blend),normal}
+html[data-theme="cream"] body:not(.dark-mode) #chOverlay .ch-hero{background:linear-gradient(rgba(255,248,228,.45),rgba(250,236,200,.4)),url(../img/bg/flowers.webp) center/cover}
 html[data-theme] body:not(.dark-mode) #chOverlay .ch-hero::after{background:linear-gradient(90deg,transparent,var(--t-ln1),var(--t-ln2),var(--t-ln1),transparent)}
 html[data-theme] body:not(.dark-mode) #chOverlay .ch-hero p{color:var(--t-hero-tx)}
-html[data-theme] body.dark-mode #chOverlay .ch-hero{background:radial-gradient(ellipse 85% 75% at 50% 24%,rgba(255,176,64,.2),rgba(80,40,10,.12) 55%,transparent 80%),var(--t-hero-wash),url(bg/flowers.webp) center/cover}
+html[data-theme] body.dark-mode #chOverlay .ch-hero{background:radial-gradient(ellipse 85% 75% at 50% 24%,rgba(255,176,64,.2),rgba(80,40,10,.12) 55%,transparent 80%),var(--t-hero-wash),url(../img/bg/flowers.webp) center/cover}
 
 /* ================= තොරතුරු පිටුව (info.js) ================= */
 html[data-theme] body #infoOverlay{--mint-bg:var(--t-bg);--mint-card:var(--t-card);--mint-deep:var(--s700);--mint-mid:var(--s500);--mint-soft:var(--s100);--mint-line:var(--s200);
@@ -246,3 +256,42 @@ html.theme-dark #setOverlay .st-fs{color:var(--t-ac)}
  #setOverlay .st-col{min-width:0}
  #setOverlay .st-sec{margin:12px 0 8px}#setOverlay .st-sub{margin:6px 0 5px}
  #setOverlay .st-sw{padding:5px 2px 4px;gap:3px;flex-direction:row;justify-content:center;gap:6px}#setOverlay .st-dot{width:22px;height:22px}#setOverlay .st-swl{font-size:.7rem;text-align:left}}
+
+
+/* ================================================================
+   දිලිසෙන (glossy) බොත්තම් — අරුණ, පෝය, කාල / වස් ගණනයන්, සිහිකැඳවීම්, QR පිටු
+   (සජ්ඣායනා පිටුවට අදාළ නැත). වර්ණ තේමාවේ --s* පරාසයෙන්; රිදී දාරය; වම් පස රවුම් අයිකනය.
+   ================================================================ */
+html[data-theme] body .sp-btn:not(.sm),html[data-theme] body #upOverlay .up-go,html[data-theme] body #upOverlay .up-dl,
+html[data-theme] body .vn-btn,html[data-theme] body #remOv .rm-btn,html[data-theme] body .qr-make-btn{
+  --g1:var(--s950,#1d2b3a);--g2:var(--s800,#24405e);--g3:var(--s600,#2f7fb8);--gl:var(--s300,#7fd6ff);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:5px 18px 5px 8px!important;border-radius:999px!important;
+  border:3px solid transparent!important;color:#fff!important;font-weight:800!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;letter-spacing:.01em;
+  background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.12) 47%,rgba(255,255,255,0) 50.5%) padding-box,
+    radial-gradient(120% 78% at 50% 115%,var(--gl) 0%,rgba(0,0,0,0) 64%) padding-box,
+    linear-gradient(180deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%) padding-box,
+    linear-gradient(180deg,#ffffff 0%,#d3d8dd 34%,#7d868f 58%,#f1f3f5 100%) border-box!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  transition:transform .12s,filter .12s}
+html[data-theme] body .sp-btn:not(.sm):active,html[data-theme] body #upOverlay .up-go:active,html[data-theme] body #upOverlay .up-dl:active,
+html[data-theme] body .vn-btn:active,html[data-theme] body #remOv .rm-btn:active,html[data-theme] body .qr-make-btn:active{transform:translateY(1px);filter:brightness(1.1)}
+/* වම් පස රවුම් අයිකනය */
+html[data-theme] body .sp-btn:not(.sm)>svg:first-child,html[data-theme] body #upOverlay .up-go>svg:first-child,html[data-theme] body #upOverlay .up-dl>svg:first-child,
+html[data-theme] body .vn-btn>svg:first-child,html[data-theme] body #remOv .rm-btn>svg:first-child{
+  box-sizing:content-box!important;flex:none;padding:8px!important;margin:-3px 1px -3px -3px;border-radius:50%;color:#fff;stroke:currentColor;
+  background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 115%,var(--gl) 0,var(--g2) 60%,var(--g1) 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 2px 6px rgba(0,0,0,.5);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* ඉවත් කිරීමේ බොත්තම — රතු */
+html[data-theme] body .vn-btn.del{--g1:#3a0505;--g2:#7d1212;--g3:#c23a2c;--gl:#ff9d8c}
+/* අඳුරු තේමා: රිදී දාරය මඳක් අඳුරු කර බොත්තම පසුබිමට ගැලපේ */
+html[data-theme] body.dark-mode .sp-btn:not(.sm),html[data-theme] body.dark-mode #upOverlay .up-go,html[data-theme] body.dark-mode #upOverlay .up-dl,
+html[data-theme] body.dark-mode .vn-btn,html[data-theme] body.dark-mode #remOv .rm-btn,html[data-theme] body.dark-mode .qr-make-btn{
+  --g1:#0b0b0b;--g2:var(--s900,#333);--g3:var(--s700,#777);--gl:var(--s400,#ccc)}
+/* අරුණ පිටුවේ ඉහළ බොත්තම් — පේළියකට දෙකක් */
+html[data-theme] body #spOverlay .sp-brow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm){width:100%;min-width:0;white-space:normal;line-height:1.2;font-size:.84rem;text-align:left;padding:5px 12px 5px 6px!important;gap:8px}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm)>span{min-width:0}
+html[data-theme] body #spOverlay .sp-brow #spLoc{grid-column:1/-1;justify-content:center;text-align:center}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:last-child:nth-child(even){grid-column:1/-1;justify-content:center}

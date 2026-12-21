@@ -16,14 +16,14 @@
  "id": "pirith",
  "meaningToggle": true,
  "meaningInline": true,
- "meaningSrc": "pirith-meaning.js",
+ "meaningSrc": "data/pirith-meaning.js",
  "meaningLangs": {
-  "en": "pirith-meaning-en.js",
-  "hi": "pirith-meaning-hi.js",
-  "zh": "pirith-meaning-zh.js",
-  "my": "pirith-meaning-my.js",
-  "th": "pirith-meaning-th.js",
-  "vi": "pirith-meaning-vi.js"
+  "en": "data/pirith-meaning-en.js",
+  "hi": "data/pirith-meaning-hi.js",
+  "zh": "data/pirith-meaning-zh.js",
+  "my": "data/pirith-meaning-my.js",
+  "th": "data/pirith-meaning-th.js",
+  "vi": "data/pirith-meaning-vi.js"
  },
  "hidePaliLabel": true,
  "title": {
