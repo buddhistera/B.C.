@@ -19,8 +19,8 @@ function wrap(n, f) { var o = W[n]; if (typeof o !== 'function') return; W[n] = 
 
 /* ---------- lazy load (never blocks first paint) ---------- */
 function go() { (W.requestIdleCallback || setTimeout)(function () {
-  if (W.THREE) return init(); var ex = doc.querySelector('script[src="three.min.js"]'); if (ex) { ex.addEventListener('load', init); return; } // sunpage/uposatha දැනටමත් load කරමින් නම් දෙවරක් parse නොකරයි
-  var s = doc.createElement('script'); s.src = 'three.min.js'; s.onload = init; doc.head.appendChild(s); }); }
+  if (W.THREE) return init(); var ex = doc.querySelector('script[src="lib/three.min.js"]'); if (ex) { ex.addEventListener('load', init); return; } // sunpage/uposatha දැනටමත් load කරමින් නම් දෙවරක් parse නොකරයි
+  var s = doc.createElement('script'); s.src = 'lib/three.min.js'; s.onload = init; doc.head.appendChild(s); }); }
 if (doc.readyState === 'complete') setTimeout(go, 400); else W.addEventListener('load', function () { setTimeout(go, 400); });
 
 function init() {
@@ -61,7 +61,7 @@ var MF = 'uniform vec3 uL;uniform mat3 uR;uniform float uEs;varying vec3 vP;' +
 
 /* real Moon surface (NASA SVS CGI Moon Kit, LROC colour map — equirectangular, lon 0 at the centre, east to the right, north up).
    Same lighting model as MF; the surface point is turned into selenographic lon/lat using the real libration. */
-var MOON_SRC = 'moon.jpg';
+var MOON_SRC = 'img/moon.jpg';
 var MFT = 'uniform sampler2D uM;uniform vec3 uLb,uVb;uniform mat3 uR;uniform float uEs,uG,uK;uniform vec2 uD;varying vec3 vP;' +
 'float lu(vec2 u){return dot(texture2D(uM,u).rgb,vec3(.299,.587,.114));}' +
 'void main(){vec3 N=normalize(vP),q=uR*N;float la=asin(clamp(q.y,-1.,1.));vec2 uv=vec2(atan(q.x,q.z)/6.2831853+.5,la/3.1415927+.5);' +

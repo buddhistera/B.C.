@@ -1298,10 +1298,10 @@
  ],
  "meaningInline": true,
  "meaningLangs": {
-  "hi": "vandana-meaning-hi.js",
-  "my": "vandana-meaning-my.js",
-  "th": "vandana-meaning-th.js",
-  "zh": "vandana-meaning-zh.js",
-  "vi": "vandana-meaning-vi.js"
+  "hi": "data/vandana-meaning-hi.js",
+  "my": "data/vandana-meaning-my.js",
+  "th": "data/vandana-meaning-th.js",
+  "zh": "data/vandana-meaning-zh.js",
+  "vi": "data/vandana-meaning-vi.js"
  }
 };

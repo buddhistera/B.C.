@@ -250,8 +250,8 @@ var LFP = null;
 function loadLf() {
   if (W.L && W.L.map) return Promise.resolve(); if (LFP) return LFP;
   LFP = new Promise(function (ok, no) {
-    var c = doc.createElement('link'); c.rel = 'stylesheet'; c.href = 'leaflet/leaflet.css'; doc.head.appendChild(c);
-    var s = doc.createElement('script'); s.src = 'leaflet/leaflet.js'; s.onload = function () { ok(); }; s.onerror = function () { LFP = null; c.remove(); s.remove(); no(); }; doc.head.appendChild(s);
+    var c = doc.createElement('link'); c.rel = 'stylesheet'; c.href = 'lib/leaflet/leaflet.css'; doc.head.appendChild(c);
+    var s = doc.createElement('script'); s.src = 'lib/leaflet/leaflet.js'; s.onload = function () { ok(); }; s.onerror = function () { LFP = null; c.remove(); s.remove(); no(); }; doc.head.appendChild(s);
   });
   return LFP;
 }
@@ -474,7 +474,7 @@ function build() {
 function openVin() {
   if (typeof W.openVinaya === 'function') return W.openVinaya();
   var b = $('spVin'); if (b) b.disabled = true;
-  var s = doc.createElement('script'); s.src = 'vinaya.js';
+  var s = doc.createElement('script'); s.src = 'js/vinaya.js';
   s.onload = function () { if (b) b.disabled = false; if (typeof W.openVinaya === 'function' && P && P.open) W.openVinaya(); };
   s.onerror = function () { if (b) b.disabled = false; };
   doc.head.appendChild(s);
@@ -634,9 +634,9 @@ function zodHtml(body, d, l) {
     '</div>'; }
 
 /* ---------- 3D: Earth fixed in the middle, you on top; Sun & Moon move around it (as we see them) ---------- */
-function needSky() { if (W.SKY || doc.querySelector('script[src="sky-data.js"]')) return; var s = doc.createElement('script'); s.src = 'sky-data.js';
+function needSky() { if (W.SKY || doc.querySelector('script[src="data/sky-data.js"]')) return; var s = doc.createElement('script'); s.src = 'data/sky-data.js';
   s.addEventListener('load', function () { if (RC && RC.sc && !RC.sky) RC.sky = skyObjs(RC.sc); if (R && P && P.open) upd(true); }); doc.head.appendChild(s); }
-function need(cb) { needSky(); if (W.THREE) { T = W.THREE; return cb(); } var s = doc.querySelector('script[src="three.min.js"]'), nw = !s; if (nw) { s = doc.createElement('script'); s.src = 'three.min.js'; } // one download/parse even if visuals3d.js is loading it too
+function need(cb) { needSky(); if (W.THREE) { T = W.THREE; return cb(); } var s = doc.querySelector('script[src="lib/three.min.js"]'), nw = !s; if (nw) { s = doc.createElement('script'); s.src = 'lib/three.min.js'; } // one download/parse even if visuals3d.js is loading it too
   s.addEventListener('load', function () { T = W.THREE; cb(); }); s.addEventListener('error', function () { var b = $('spStage'); if (b) b.style.display = 'none'; }); if (nw) doc.head.appendChild(s); }
 function start3d() { if (R) return go3d(); need(function () { if (!P || !P.open || R) return; try { if (RC && !RC.lost) attach3d(); else { drop3d(); init3d(); } } catch (e) { go3d(); console.error(e); var b = $('spStage'); if (b) b.style.display = 'none'; } }); }
 function glowTex(c) { var cv = doc.createElement('canvas'); cv.width = cv.height = 128; var x = cv.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);

@@ -11,12 +11,12 @@
      TABS — නව කොටසක් එක් කරන්නේ මෙතැනයි
      ------------------------------------------------------------------ */
   var TABS = [
-    { id: 'recitation',   icon: '🗓️', title: { si: 'බුද්ධ වර්ෂය',    en: 'Buddha Year' },  src: 'buddha-recitation.js' },
-    { id: 'vandana',      icon: '🙏', title: { si: 'බුද්ධ වන්දනාව',  en: ' Daily Chanting' }, src: 'buddha-vandana-data.js' },
-    { id: 'pirith',       icon: '📖', title: { si: 'පිරිත්',        en: 'Paritta' },       src: 'pirith-data.js' },
-    { id: 'patimokkha',   icon: '🪷', title: { si: 'ප්‍රාතිමෝක්ෂය',   en: 'Pātimokkha' },   src: 'patimokkha-data.js', adapt: adaptPatimokkha },
-    { id: 'patthana',     icon: '✨', title: { si: 'පට්ඨානය',       en: 'Paṭṭhāna' },     src: 'patthana-data.js' },
-    { id: 'satipatthana', icon: '🧘', title: { si: 'සතිපට්ඨාන',     en: 'Satipaṭṭhāna' }, src: 'satipatthana-data.js' }
+    { id: 'recitation',   icon: '🗓️', title: { si: 'බුද්ධ වර්ෂය',    en: 'Buddha Year' },  src: 'js/buddha-recitation.js' },
+    { id: 'vandana',      icon: '🙏', title: { si: 'බුද්ධ වන්දනාව',  en: ' Daily Chanting' }, src: 'data/buddha-vandana-data.js' },
+    { id: 'pirith',       icon: '📖', title: { si: 'පිරිත්',        en: 'Paritta' },       src: 'data/pirith-data.js' },
+    { id: 'patimokkha',   icon: '🪷', title: { si: 'ප්‍රාතිමෝක්ෂය',   en: 'Pātimokkha' },   src: 'data/patimokkha-data.js', adapt: adaptPatimokkha },
+    { id: 'patthana',     icon: '✨', title: { si: 'පට්ඨානය',       en: 'Paṭṭhāna' },     src: 'data/patthana-data.js' },
+    { id: 'satipatthana', icon: '🧘', title: { si: 'සතිපට්ඨාන',     en: 'Satipaṭṭhāna' }, src: 'data/satipatthana-data.js' }
   ];
 
   var STORE_KEY = 'chantingTab';

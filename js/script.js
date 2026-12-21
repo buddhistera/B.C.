@@ -12,7 +12,7 @@
 //      රෝම (IAST) අකුරින්ම ('iast' — වියට්නාම් ථෙරවාද (Nam tông) වන්දනා පොත්වල සම්මතය); උපෝසථ දින ශ්‍රී ලංකා / තායි ලෙසම.
     const APP_LANGS = ['si', 'en', 'hi', 'my', 'th', 'zh', 'vi'];
     const LANG_NAMES = { si: 'සිංහල', en: 'English', hi: 'हिन्दी', my: 'မြန်မာ', th: 'ไทย', zh: '简体中文', vi: 'Tiếng Việt' };
-    const LANG_FILES = { hi: ['pali-script.js', 'lang/hi.js'], my: ['pali-script.js', 'lang/my.js'], th: ['pali-script.js', 'lang/th.js'], zh: ['pali-script.js', 'lang/zh.js'], vi: ['pali-script.js', 'lang/vi.js'] };
+    const LANG_FILES = { hi: ['js/pali-script.js', 'lang/hi.js'], my: ['js/pali-script.js', 'lang/my.js'], th: ['js/pali-script.js', 'lang/th.js'], zh: ['js/pali-script.js', 'lang/zh.js'], vi: ['js/pali-script.js', 'lang/vi.js'] };
     const LANG_DICT = { hi: 'HI_DICT', my: 'MY_DICT', th: 'TH_DICT', zh: 'ZH_DICT', vi: 'VI_DICT' };   // ඉංග්‍රීසි යතුර → එම භාෂාවේ පෙළ
     const LANG_SCRIPT = { hi: 'deva', my: 'mymr', th: 'thai', zh: 'iast', vi: 'iast' };          // පාළිය ලියන අක්ෂර මාලාව
     let currentLang = localStorage.getItem('appLang') || 'en';
@@ -2387,7 +2387,7 @@ document.addEventListener('click', function (e) {
 /* ---- Android ඇප් එක: සිහි කැඳවීම් (දැනුම්දීම්) සහ මුල් තිරයේ widget — reminders.js ----
    වෙබ් අඩවියේ / Windows ඇප් එකේ load නොවේ (ගොනුව Android ඇප් එක ඇතුළේ පමණි — .vercelignore). */
 if (isNativeApp()) {
-  const loadRem = function () { const s = document.createElement('script'); s.src = 'reminders.js'; document.head.appendChild(s); };
+  const loadRem = function () { const s = document.createElement('script'); s.src = 'js/reminders.js'; document.head.appendChild(s); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadRem); else loadRem();
 }
 

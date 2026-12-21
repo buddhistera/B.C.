@@ -17,12 +17,12 @@
 
     <link rel="apple-touch-icon" href="./icon-192x192.png">
     <link rel="manifest" href="./manifest.json">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
     <meta name="theme-color" content="#fbf4e4">
     <!-- වර්ණ තේමාව: පිටුව පෙන්වීමට පෙර යොදයි (defer නැත) -->
     <script>try{if(window.__TAURI__||window.__TAURI_INTERNALS__||/Tauri/i.test(navigator.userAgent)){document.documentElement.classList.add('is-desktop-app');}}catch(e){}</script>
-    <script src="theme.js"></script>
+    <script src="js/theme.js"></script>
 
     <!-- අකුරු: fonts/ ෆෝල්ඩරයේ ඇති ඒවාම (style.css @font-face) — අන්තර්ජාලය අවශ්‍ය නැත -->
 
@@ -44,19 +44,19 @@
     <script>
       /* හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරා ඇත්නම් පමණක්, අනෙක් ගොනුවලට පෙර භාෂා ගොනු load කරයි (අනෙක් අයට කිසිදු බරක් නැත) */
       try { var _l = localStorage.getItem('appLang'); if (_l) document.documentElement.lang = _l;
-        if (_l === 'hi' || _l === 'my' || _l === 'th' || _l === 'zh' || _l === 'vi') document.write('<script src="pali-script.js"><\/script><script src="lang/' + _l + '.js"><\/script>'); } catch (e) {}
+        if (_l === 'hi' || _l === 'my' || _l === 'th' || _l === 'zh' || _l === 'vi') document.write('<script src="js/pali-script.js"><\/script><script src="lang/' + _l + '.js"><\/script>'); } catch (e) {}
     </script>
-    <script src="astronomy.browser.min.js" defer></script>
-    <script src="mm-poya.js" defer></script>
-    <script src="script.js" defer></script>
-    <script src="calculation.js" defer></script>
-    <script src="info.js" defer></script>
-    <script src="chanting.js" defer></script>
-    <script src="visuals3d.js" defer></script>
-    <script src="sunpage.js" defer></script>
-    <script src="uposatha.js" defer></script>
-    <script src="calendar.js" defer></script>
-    <script src="guide.js" defer></script>
+    <script src="lib/astronomy.browser.min.js" defer></script>
+    <script src="js/mm-poya.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/calculation.js" defer></script>
+    <script src="js/info.js" defer></script>
+    <script src="js/chanting.js" defer></script>
+    <script src="js/visuals3d.js" defer></script>
+    <script src="js/sunpage.js" defer></script>
+    <script src="js/uposatha.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="js/guide.js" defer></script>
 
     <title>Buddhist Era | බුද්ධ වර්ෂය</title>
 <style id="navIconStyle">

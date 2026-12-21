@@ -31,8 +31,8 @@ if (existsSync(join(root, '.vercelignore'))) {
 
 function walk(dir, out) {
   for (const name of readdirSync(dir)) {
-    if (SKIP.has(name) || name.startsWith('.')) continue;
-    const full = join(dir, name);
+    const full = join(dir, name), rel = relative(root, full).split(sep).join('/');
+    if (SKIP.has(name) || SKIP.has(rel) || name.startsWith('.')) continue;   // .vercelignore: 'js/reminders.js', 'lib/leaflet' වැනි path ද
     if (statSync(full).isDirectory()) walk(full, out);
     else out.push('/' + relative(root, full).split(sep).join('/'));
   }
