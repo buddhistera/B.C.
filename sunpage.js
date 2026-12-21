@@ -445,7 +445,7 @@ function build() {
   ov.innerHTML = '<div class="sp-sky"><i class="sp-st l1"></i><i class="sp-st l2"></i><i class="sp-st l3"></i></div><div class="sp-wrap">' +
   '<header class="sp-hero"><button class="sp-back" id="spBack" type="button" aria-label="Back">' + ic('chev', 24) + '</button><h1 data-k="title"></h1><p id="spSub"></p>' +
   '<div class="sp-pl off"><i class="dot"></i><div id="spStat"></div></div>' +
-  '<div class="sp-brow"><button class="sp-btn" id="spVin" type="button">' + ic('book', 18) + '<span data-k="vin"></span></button><button class="sp-btn gold" id="spLoc" type="button">' + ic('pin', 18) + '<span data-k="loc"></span></button><button class="sp-btn" id="spDate" type="button"></button>' +
+  '<div class="sp-brow"><button class="sp-btn gold" id="spLoc" type="button">' + ic('pin', 18) + '<span data-k="loc"></span></button><button class="sp-btn" id="spVin" type="button">' + ic('book', 18) + '<span data-k="vin"></span></button><button class="sp-btn" id="spDate" type="button"></button>' +
   (typeof isNativeApp === 'function' && isNativeApp() ? '<button class="sp-btn" id="spRem" type="button">' + ic('bell', 18) + '<span data-k="rem"></span></button>' : '') +
   '<button class="sp-btn" id="spChart" type="button">' + ic('cal', 18) + '<span data-k="chart"></span></button></div></header>' +
   '<section class="sp-card">' + sh('rise', 'hTimes') + '<div class="sp-tiles">' + tile('dawn', 'dawn', 'dawn') + tile('sunrise', 'rise', 'sunrise') + tile('noon', 'sun', 'noon') + tile('sunset', 'set', 'sunset') + '</div>' +

@@ -21,19 +21,19 @@ const RESET = 1;
 
 // අනිවාර්ය ගොනු — එකක් හෝ නොලැබුණොත් update එක අත්හැර පැරණි අනුවාදයම දිගටම ක්‍රියා කරයි
 const CORE_FILES = {
-  '/': '2ed6b2582f',                              // index.html
+  '/': '7f3e237e53',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '3f6135b9bd',
-  '/theme.css': '9b721ae4bf',
+  '/theme.css': '52d83c616d',
   '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
   '/script.js': 'a6730dbc85',
   '/calculation.js': '8d27a903c8',
-  '/info.js': '58873d2484',
+  '/info.js': '63bb3c4f18',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
-  '/sunpage.js': 'aff0bcb10d',
+  '/sunpage.js': 'b41fd12811',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': '23f95b49c6'
 };
@@ -82,7 +82,8 @@ const OPTIONAL_FILES = {
   '/satipatthana-meaning-zh.js': '846db58d58',
   '/vinaya.js': '22134cd3fa',
   '/dawn-noon.html': 'd6489508b6',
-  '/html2canvas.min.js': 'e87e550794'
+  '/html2canvas.min.js': 'e87e550794',
+  '/guide.js': 'b569b9b38c'
 };
 
 // හින්දි / බුරුම / තායි / චීන / වියට්නාම් තෝරාගත් අයට පමණක් — පළමු භාවිතයේදී cache වේ.

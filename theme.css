@@ -313,3 +313,5 @@ html[data-theme] body.dark-mode .vn-btn,html[data-theme] body.dark-mode #remOv .
 html[data-theme] body #spOverlay .sp-brow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm){width:100%;min-width:0;white-space:normal;line-height:1.2;font-size:.84rem;text-align:left;padding:5px 12px 5px 6px!important;gap:8px}
 html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm)>span{min-width:0}
+html[data-theme] body #spOverlay .sp-brow #spLoc{grid-column:1/-1;justify-content:center;text-align:center}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:last-child:nth-child(even){grid-column:1/-1;justify-content:center}

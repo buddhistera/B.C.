@@ -1174,12 +1174,20 @@ body.dark-mode #infoOverlay .rate-btn{background:linear-gradient(180deg,#ffd54f,
     var cl = typeof currentLang !== 'undefined' && COPYRIGHT[currentLang] ? currentLang : l;
     var page = HTML.replace('<!--COPYRIGHT-->', '© ' + (COPYRIGHT[cl] || COPYRIGHT.en));
     if (TRP[l]) page = page.replace('<!-- QR (shared, not language-specific) -->', '<div data-lang="' + l + '">' + window[TRP[l] + '_INFO_HTML'].replace(/\$\{PLAY_WEB\}/g, PLAY_WEB) + '</div>\n  <!-- QR (shared, not language-specific) -->');
+    /* 📘 යෙදුම භාවිත කරන ආකාරය — guide.js (සිංහල / English; අනෙක් භාෂාවලට English) */
+    var G = window.APP_GUIDE, gl = l === 'si' ? 'si' : 'en';
+    if (G) {
+      page = page.replace('<!-- QR (shared, not language-specific) -->', '<style>' + G.css + '</style><div class="guide" id="infoGuide">' + G[gl] + '</div>\n  <!-- QR (shared, not language-specific) -->');
+      page = page.replace('<!-- ================= SINHALA ================= -->', '<button type="button" class="gd-jump" id="gdJump">' + G.jump[gl] + '</button>\n  <!-- ================= SINHALA ================= -->');
+    }
     ov.innerHTML =
       '<button class="info-close" type="button" aria-label="' + (l === 'si' ? 'ඉවත් වන්න' : TRCLOSE[l] || 'Close') + '">&times;</button>' + page;
     ov.querySelectorAll('[data-lang]').forEach(function (el) {
       el.classList.toggle('active', el.getAttribute('data-lang') === l);
     });
     ov.querySelector('.info-close').addEventListener('click', closeInfo);
+    var gj = ov.querySelector('#gdJump'), gd = ov.querySelector('#infoGuide');
+    if (gj && gd) gj.addEventListener('click', function () { gd.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     ov.scrollTop = 0;
     drawQR(ov);
     initMaker(ov, l);
