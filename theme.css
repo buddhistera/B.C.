@@ -277,3 +277,39 @@ html.theme-dark #setOverlay .st-fs{color:var(--t-ac)}
  #setOverlay .st-sec{margin:12px 0 8px}#setOverlay .st-sub{margin:6px 0 5px}
  #setOverlay .st-sw{padding:5px 2px 4px;gap:3px;flex-direction:row;justify-content:center;gap:6px}#setOverlay .st-dot{width:22px;height:22px}#setOverlay .st-swl{font-size:.7rem;text-align:left}}
 
+
+/* ================================================================
+   දිලිසෙන (glossy) බොත්තම් — අරුණ, පෝය, කාල / වස් ගණනයන්, සිහිකැඳවීම්, QR පිටු
+   (සජ්ඣායනා පිටුවට අදාළ නැත). වර්ණ තේමාවේ --s* පරාසයෙන්; රිදී දාරය; වම් පස රවුම් අයිකනය.
+   ================================================================ */
+html[data-theme] body .sp-btn:not(.sm),html[data-theme] body #upOverlay .up-go,html[data-theme] body #upOverlay .up-dl,
+html[data-theme] body .vn-btn,html[data-theme] body #remOv .rm-btn,html[data-theme] body .qr-make-btn{
+  --g1:var(--s950,#1d2b3a);--g2:var(--s800,#24405e);--g3:var(--s600,#2f7fb8);--gl:var(--s300,#7fd6ff);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;padding:5px 18px 5px 8px!important;border-radius:999px!important;
+  border:3px solid transparent!important;color:#fff!important;font-weight:800!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;letter-spacing:.01em;
+  background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.12) 47%,rgba(255,255,255,0) 50.5%) padding-box,
+    radial-gradient(120% 78% at 50% 115%,var(--gl) 0%,rgba(0,0,0,0) 64%) padding-box,
+    linear-gradient(180deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%) padding-box,
+    linear-gradient(180deg,#ffffff 0%,#d3d8dd 34%,#7d868f 58%,#f1f3f5 100%) border-box!important;
+  box-shadow:0 5px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  transition:transform .12s,filter .12s}
+html[data-theme] body .sp-btn:not(.sm):active,html[data-theme] body #upOverlay .up-go:active,html[data-theme] body #upOverlay .up-dl:active,
+html[data-theme] body .vn-btn:active,html[data-theme] body #remOv .rm-btn:active,html[data-theme] body .qr-make-btn:active{transform:translateY(1px);filter:brightness(1.1)}
+/* වම් පස රවුම් අයිකනය */
+html[data-theme] body .sp-btn:not(.sm)>svg:first-child,html[data-theme] body #upOverlay .up-go>svg:first-child,html[data-theme] body #upOverlay .up-dl>svg:first-child,
+html[data-theme] body .vn-btn>svg:first-child,html[data-theme] body #remOv .rm-btn>svg:first-child{
+  box-sizing:content-box!important;flex:none;padding:8px!important;margin:-3px 1px -3px -3px;border-radius:50%;color:#fff;stroke:currentColor;
+  background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.8) 0,rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 115%,var(--gl) 0,var(--g2) 60%,var(--g1) 100%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75),0 2px 6px rgba(0,0,0,.5);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* ඉවත් කිරීමේ බොත්තම — රතු */
+html[data-theme] body .vn-btn.del{--g1:#3a0505;--g2:#7d1212;--g3:#c23a2c;--gl:#ff9d8c}
+/* අඳුරු තේමා: රිදී දාරය මඳක් අඳුරු කර බොත්තම පසුබිමට ගැලපේ */
+html[data-theme] body.dark-mode .sp-btn:not(.sm),html[data-theme] body.dark-mode #upOverlay .up-go,html[data-theme] body.dark-mode #upOverlay .up-dl,
+html[data-theme] body.dark-mode .vn-btn,html[data-theme] body.dark-mode #remOv .rm-btn,html[data-theme] body.dark-mode .qr-make-btn{
+  --g1:#0b0b0b;--g2:var(--s900,#333);--g3:var(--s700,#777);--gl:var(--s400,#ccc)}
+/* අරුණ පිටුවේ ඉහළ බොත්තම් — පේළියකට දෙකක් */
+html[data-theme] body #spOverlay .sp-brow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm){width:100%;min-width:0;white-space:normal;line-height:1.2;font-size:.84rem;text-align:left;padding:5px 12px 5px 6px!important;gap:8px}
+html[data-theme] body #spOverlay .sp-brow .sp-btn:not(.sm)>span{min-width:0}

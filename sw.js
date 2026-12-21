@@ -24,7 +24,7 @@ const CORE_FILES = {
   '/': '2ed6b2582f',                              // index.html
   '/manifest.json': '469ab2e27b',
   '/style.css': '3f6135b9bd',
-  '/theme.css': '65cbde84a6',
+  '/theme.css': '9b721ae4bf',
   '/theme.js': '86ac2f4909',
   '/astronomy.browser.min.js': 'd1b3ab4b86',
   '/mm-poya.js': 'f67d310aa6',
@@ -33,7 +33,7 @@ const CORE_FILES = {
   '/info.js': '58873d2484',
   '/chanting.js': 'f916255680',
   '/visuals3d.js': 'ac9f6b0b5d',
-  '/sunpage.js': '728344c375',
+  '/sunpage.js': 'aff0bcb10d',
   '/uposatha.js': 'd0e88ab5a3',
   '/calendar.js': '23f95b49c6'
 };
