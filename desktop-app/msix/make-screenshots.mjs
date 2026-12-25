@@ -31,7 +31,7 @@ const SHOTS = [
   { name: '7-night-theme', theme: 'midnight' },
 ];
 const browser = await chromium.launch();
-for (const lang of langs) {
+await Promise.all(langs.map(async (lang) => {   // භාෂා සමාන්තරව
   const dir = join(here, 'store', 'screenshots', lang); mkdirSync(dir, { recursive: true });
   for (const s of SHOTS) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 810 }, deviceScaleFactor: 4 / 3, timezoneId: 'Asia/Colombo', locale: 'en-US' });
@@ -50,5 +50,5 @@ for (const lang of langs) {
     await ctx.close();
     console.log(lang, s.name);
   }
-}
+}));
 await browser.close(); server.close();

@@ -12,7 +12,7 @@ for f in OUT.glob('*.png'):
     f.unlink()
 
 # කොඩි වළල්ල දිගේ කපා පිටත පසුබිම විනිවිද පෙනෙන ලෙස සකසයි
-CX, CY, R = 255, 255.5, 226.5
+CX, CY, R = 255, 255.5, 225
 SS = 8
 mask = Image.new('L', (512 * SS, 512 * SS), 0)
 ImageDraw.Draw(mask).ellipse([(CX - R) * SS, (CY - R) * SS, (CX + R) * SS, (CY + R) * SS], fill=255)
