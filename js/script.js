@@ -2527,7 +2527,8 @@ if ('serviceWorker' in navigator && !isNativeApp() && !isDesktopApp()) {
     function check() {
         if (navigator.onLine === false) return;
         getJson('app-build.json', 4000)
-            .then(local => getJson(VERSION_URL + '?t=' + Date.now(), 8000).then(remote => [local, remote]))
+            .then(local => (local && local.store) ? [local, null]   // Microsoft Store (MSIX): යාවත්කාලීන කරන්නේ Store එකයි
+                : getJson(VERSION_URL + '?t=' + Date.now(), 8000).then(remote => [local, remote]))
             .then(([local, remote]) => {
                 // app-build.json හි platform: 'mac' නම් app-version.json හි mac කොටස, නැත්නම් windows
                 const isMac = !!(local && local.platform === 'mac');
