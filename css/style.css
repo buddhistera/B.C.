@@ -1190,6 +1190,8 @@ html.is-desktop-app .app-container,html.is-desktop-app body .app-container{max-w
 html.is-desktop-app #upOverlay .up-wrap,html.is-desktop-app #spOverlay .sp-wrap,html.is-desktop-app #chOverlay .ch-main,html.is-desktop-app #infoOverlay .wrap,html.is-desktop-app #gnOverlay main{max-width:none;width:100%;box-sizing:border-box;padding-left:clamp(12px,3vw,48px);padding-right:clamp(12px,3vw,48px)}
 html.is-desktop-app #upOverlay .up-shc,html.is-desktop-app #upOverlay .up-pvc{max-width:none}
 html.is-desktop-app #infoOverlay .platform-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+/* Microsoft Store (MSIX) build only (set-version.mjs → <html data-store>): no links to download the app elsewhere */
+html[data-store] #infoOverlay .platform-grid,html[data-store] #infoOverlay .section-heading:has(+ .platform-grid),html[data-store] #infoOverlay :has(> .rate-btn){display:none!important}
 /* Larger screens: scale the whole page (text, spacing, icons) so it stays comfortably readable */
 @media (min-width:1280px){html{zoom:1.1}}
 @media (min-width:1600px){html{zoom:1.25}}
