@@ -43,7 +43,7 @@ const OPTIONAL_FILES = {
   '/data/patthana-data.js': '603d04d0b6',
   '/data/pirith-data.js': 'dda6558403',
   '/js/buddha-recitation.js': 'cc5f00f346',
-  '/data/buddha-vandana-data.js': '6f7498c499',
+  '/data/buddha-vandana-data.js': '7f67d60e34',
   '/data/satipatthana-data.js': 'cced0e9bbd',
   '/data/patimokkha-data.js': '2f271186af',
   '/lib/three.min.js': 'a9d81ea63f',
