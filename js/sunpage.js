@@ -345,6 +345,16 @@ function twa() { return (doc.referrer || '').indexOf('android-app://') === 0; }
 function inApp() { if (typeof isNativeApp === 'function' && isNativeApp()) return false; return /FBAN|FBAV|Instagram|Viber|Line\/|; wv\)/i.test(navigator.userAgent || ''); }
 function once(opts, lim) { return new Promise(function (ok, no) { var done = false, t = setTimeout(function () { if (!done) { done = true; no({ code: 3 }); } }, lim);
   navigator.geolocation.getCurrentPosition(function (p) { if (!done) { done = true; clearTimeout(t); ok(p); } }, function (e) { if (!done) { done = true; clearTimeout(t); no(e); } }, opts); }); }
+/* Android ඇප් එක: ආසන්න ස්ථානය native plugin එකෙන් (CoarseLocationPlugin.java). දන්නා මෑත ස්ථානයක් ඇත්නම් වහාම, නැතිනම් තත්පර 20ක් තෙක් සොයයි.
+   අවසර නැත (1) / Location OFF (2) → දෝෂයම පෙන්වයි; plugin එක නැති පැරණි ඇප් හෝ කාලය ඉක්මවීම → null (WebView ක්‍රමයෙන් නැවත උත්සාහ කරයි). */
+async function nativeLoc() {
+  var pl = W.Capacitor && W.Capacitor.Plugins && W.Capacitor.Plugins.CoarseLocation, t = 0; if (!pl) return null;
+  try {
+    var r = await Promise.race([pl.getLocation({ maxAge: 600000, maxStale: 7200000, timeout: 20000 }), new Promise(function (ok, no) { t = setTimeout(function () { no({ code: '3' }); }, 90000); })]);
+    if (!r || !isFinite(r.latitude) || !isFinite(r.longitude)) return null;
+    return { coords: { latitude: r.latitude, longitude: r.longitude, accuracy: r.accuracy } };
+  } catch (e) { var c = +(e && e.code); if (c === 1 || c === 2) throw { code: c }; return null; } finally { clearTimeout(t); }
+}
 function locErr(err) {
   var c = err && err.code, saved = !!(LS.getItem('userLat') && LS.getItem('userLng')), m;
   if (desk() && !winOS()) {   // macOS ඇප් එක
@@ -368,6 +378,7 @@ function locErr(err) {
   if (saved) m += tr('\nපෙර සුරැකි ස්ථානය තවමත් භාවිතා වේ.', '\nThe last saved location is still being used.');
   setStat(m, true);
 }
+var rvN = 0;
 async function revName() { // BigDataCloud first (as location.js), OpenStreetMap as a fallback
   var l = loc(); if (!l.ok || !navigator.onLine || LS.getItem('userLocManual') === '1') return;   // අතින් දැමූ නම ආරක්ෂා කරයි
   var lang = typeof currentLang !== 'undefined' ? currentLang : (en() ? 'en' : 'si');
@@ -387,7 +398,13 @@ async function revName() { // BigDataCloud first (as location.js), OpenStreetMap
       return { city: j.city || j.locality || '', dist: cleanDist(((dd.length ? dd : ad).slice(-1)[0] || {}).name), cc: j.countryCode || '', prov: j.principalSubdivision || '' };
     }).catch(function () { return null; });
   }
-  var res = await Promise.all(pts.map(one)), c0 = res[0];
+  // මධ්‍ය ලක්ෂ්‍යයේ නම ලැබුණු විගස පෙන්වයි ("X අවට"); අනෙක් ලක්ෂ්‍ය 4 පසුව ලැබී නම තහවුරු කරයි — මන්දගාමී ඉල්ලීමක් නිසා නම ප්‍රමාද නොවේ
+  var my = ++rvN; function stop() { var n = loc(); return my !== rvN || n.lat !== l.lat || n.lng !== l.lng || LS.getItem('userLocManual') === '1'; }   // ස්ථානය මාරු වී / නම අතින් දමා ඇත්නම්
+  function put(nm) { LS.setItem('userLocName', nm); showName(); if (P && P.open && !$('spNmIn') && !$('spMvY') && !busy) setStat(); }   // නම ලියමින් සිටින විට කොටුව මකන්නේ නැත
+  var jobs = pts.map(one), c0 = await jobs[0]; if (stop()) return;
+  if (c0 && c0.city && !LS.getItem('userLocName')) put(fmtName(c0.city, '', pts.length > 1));
+  var res = await Promise.all(jobs); if (stop()) return;
+  if (!c0 || (!c0.city && !c0.dist)) c0 = res.filter(function (x) { return x && x.city; })[0] || c0;   // මධ්‍ය ලක්ෂ්‍යය අසාර්ථක නම් අසල ලක්ෂ්‍යයක නම
   if (!c0 || (!c0.city && !c0.dist)) {   // OpenStreetMap: මධ්‍ය ලක්ෂ්‍යයට පමණි (එහි නීති අනුව එකවර ඉල්ලීම් බොහොමයක් නොයවයි)
     c0 = null; try { var k = await tryGet('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&addressdetails=1&accept-language=' + (lang === 'en' ? 'en' : lang + ',en') + '&lat=' + pts[0][0] + '&lon=' + pts[0][1]); var a = k.address || {};
       c0 = { city: a.city || a.town || a.village || a.suburb || '', dist: cleanDist(a.state_district || a.county), cc: '', prov: a.state || '' }; } catch (e) {}
@@ -400,20 +417,24 @@ async function revName() { // BigDataCloud first (as location.js), OpenStreetMap
   ok.forEach(function (x) { cities[x.city] = 1; if (x.dist) dists[x.dist] = 1; var f = fmtName(x.city, x.dist, false); if (cands.indexOf(f) < 0) cands.push(f); });
   var oneCity = Object.keys(cities).length === 1 && ok.length >= Math.min(3, pts.length), oneDist = Object.keys(dists).length === 1;
   var nm = c0.city ? fmtName(c0.city, oneDist ? c0.dist : '', !oneCity) : fmtName('', oneDist ? c0.dist : '', false) || c0.prov;
-  if (!nm || LS.getItem('userLocManual') === '1') return;
-  LS.setItem('userLocName', nm); try { LS.setItem('userLocCands', JSON.stringify(cands.length > 1 ? cands : [])); } catch (e) {}
-  showName();
-  if (P && P.open) setStat();
+  if (!nm || stop()) return;
+  try { LS.setItem('userLocCands', JSON.stringify(cands.length > 1 ? cands : [])); } catch (e) {}
+  put(nm);
 }
 async function fetchLoc() {
   if (busy) return; var btn = $('spLoc') || $('getLocationBtn');
   if (!navigator.geolocation) { setStat(tr('GPS පහසුකමට සහාය නොදක්වයි.', 'GPS not supported.')); return; }
   busy = true; if (btn) btn.disabled = true; setStat(tr('ස්ථානය සොයමින් පවතී (කරුණාකර රැඳී සිටින්න)...', 'Detecting location (please wait)...'));
   try {
-    try { if (navigator.permissions && navigator.permissions.query) { var pm = await navigator.permissions.query({ name: 'geolocation' }); if (pm.state === 'denied') { locErr({ code: 1 }); return; } } } catch (e) {}
-    var pos;
-    try { pos = await once({ enableHighAccuracy: desk(), timeout: desk() ? 15000 : 8000, maximumAge: 120000 }, 33000); }   // පැරණි (මිනිත්තු 10ක්) ස්ථානය වෙනුවට මිනිත්තු 2ක් ඇතුළත එකක් පමණි
-    catch (e1) { if (e1 && e1.code === 1) throw e1; setStat(tr('GPS මගින් සොයමින් පවතී (තත්පර 30ක් පමණ ගත විය හැක)...', 'Trying GPS (may take up to 30 seconds)...')); pos = await once({ enableHighAccuracy: !(typeof isNativeApp === 'function' && isNativeApp()),   /* Android ඇප් එක ආසන්න ස්ථානය පමණක් ඉල්ලයි → GPS නොඉල්ලයි */ timeout: 30000, maximumAge: 0 }, 55000); }
+    var pos = null, app = typeof isNativeApp === 'function' && isNativeApp();
+    if (app) pos = await nativeLoc();   // Android ඇප් එක: පද්ධතියෙන් කෙලින්ම; null → පහත WebView ක්‍රමය
+    // Android WebView හි permissions.query විශ්වාස කළ නොහැකි නිසා ඇප් එකේ එය නොබලයි (අවසර නැත්නම් ඉල්ලීමම code 1 දෙයි)
+    else { try { if (navigator.permissions && navigator.permissions.query) { var pm = await navigator.permissions.query({ name: 'geolocation' }); if (pm.state === 'denied') { locErr({ code: 1 }); return; } } } catch (e) {} }
+    if (!pos) {
+      // මිනිත්තු 10ක් ඇතුළත ලැබුණු ස්ථානයක් ප්‍රමාණවත්: ආසන්න ස්ථානය Android අලුත් කරන්නේ මිනිත්තු 10කට වරක් පමණ නිසා ඊට අඩු සීමාවක් timeout වීමට හේතු වේ
+      try { pos = await once({ enableHighAccuracy: desk(), timeout: desk() ? 15000 : 8000, maximumAge: desk() ? 120000 : 600000 }, 33000); }
+      catch (e1) { if (e1 && e1.code === 1) throw e1; setStat(app ? tr('ස්ථානය සොයමින් පවතී (කරුණාකර රැඳී සිටින්න)...', 'Detecting location (please wait)...') : tr('GPS මගින් සොයමින් පවතී (තත්පර 30ක් පමණ ගත විය හැක)...', 'Trying GPS (may take up to 30 seconds)...')); pos = await once({ enableHighAccuracy: !app,   /* Android ඇප් එක ආසන්න ස්ථානය පමණක් ඉල්ලයි → GPS නොඉල්ලයි */ timeout: 30000, maximumAge: app ? 600000 : 0 }, 55000); }
+    }
     var la = pos.coords.latitude, lo = pos.coords.longitude, oLa = parseFloat(LS.getItem('userLat')), oLo = parseFloat(LS.getItem('userLng'));
     // සිතියමෙන් තේරූ ස්ථානය: අලුත් (ආසන්න) ස්ථානය එයට ළඟ නම් → සිතියමේ ස්ථානයම තබා ගනී (එය වඩා නිවැරදියි)
     if (desk() && LS.getItem('userLocPicked') === '1' && isFinite(oLa) && isFinite(oLo) && km(oLa, oLo, la, lo) < Math.max(3, (pos.coords.accuracy || 0) / 1000 * 1.5)) {
@@ -425,7 +446,7 @@ async function fetchLoc() {
     setGlobals(la, lo); LS.setItem('userLat', la); LS.setItem('userLng', lo); LS.setItem('userLocAcc', Math.round(pos.coords.accuracy || 0));
     if (!keep) { LS.removeItem('userLocName'); LS.removeItem('userLocManual'); }
     if (P) { P.tmp = false; P.rv = true; } showName();
-    if (typeof updateSunTimes === 'function') { try { updateSunTimes(); } catch (e) {} } if (P && P.open) { setStat(); refresh(); } if (!keep) revName();
+    if (typeof updateSunTimes === 'function') { try { updateSunTimes(); } catch (e) {} } if (P && P.open) { setStat(); refresh(); } busy = false; if (!keep) revName();
     if (W.BEReminders) W.BEReminders.sync();   // නව ස්ථානයට අරුණෝදය / මධ්‍යහ්න සිහි කැඳවීම් නැවත ගණනය
   } catch (err) { locErr(err); } finally { busy = false; if (btn) btn.disabled = false; }
 }
